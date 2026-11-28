@@ -5,6 +5,8 @@ import { inquiriesRouter } from './inquiries.routes';
 import { questionNodesRouter } from './question-nodes.routes';
 import { staminaRouter } from './stamina.routes';
 import { voiceRouter } from './voice.routes';
+import { sourcesRouter } from './sources.routes';
+import { communityRouter } from './community.routes';
 
 /**
  * Root router. Product routes mount under /api/v1 (docs/API_CONTRACTS.md);
@@ -20,5 +22,7 @@ v1Router.use('/inquiries', inquiriesRouter);
 v1Router.use('/question-nodes', questionNodesRouter);
 v1Router.use('/stamina', staminaRouter);
 v1Router.use('/voice', voiceRouter);
+v1Router.use('/sources', sourcesRouter);
+v1Router.use('/community', communityRouter);
 
 rootRouter.use('/api/v1', v1Router);

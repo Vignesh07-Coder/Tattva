@@ -1,652 +1,585 @@
-﻿'use client';
+'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
-  ArrowRight,
-  BookOpen,
-  Clock,
   GitBranch,
   Heart,
+  Link2,
+  Loader2,
   MessageSquare,
   Plus,
   Search,
   Sparkles,
   X,
 } from 'lucide-react';
-import type { CommunityArticle } from '../../types/thinkforge';
-import { INITIAL_COMMUNITY_ARTICLES } from '../../data/communityArticles';
+import type { CommunityComment, CommunityCategory, CommunityPost } from '@tattva/contracts';
+import {
+  createCommunityComment,
+  createCommunityPost,
+  ingestCommunityContent,
+  listCommunityComments,
+  listCommunityPosts,
+  toggleCommunitySpark,
+} from '../../lib/api-client';
 import { FormattedArticleReader } from './FormattedArticleReader';
 
 interface CommunityViewProps {
-  onForkArticleToStudio?: (article: CommunityArticle) => void;
-  onOpenSourceInStudio?: (sourceId: string) => void;
-  // Legacy optional props to prevent breaking callers
-  journeys?: unknown[];
-  onToggleSpark?: (journeyId: string) => void;
-  onExtendJourney?: (
-    journeyId: string,
-    targetNodeId: string,
-    question: string,
-    insight: string,
-  ) => Promise<string | null>;
-  onForkJourney?: (journeyId: string) => void;
+  onForkPostToInquiry?: (post: CommunityPost) => void;
 }
 
-export const CommunityView: React.FC<CommunityViewProps> = ({
-  onForkArticleToStudio,
-  onOpenSourceInStudio,
-}) => {
-  const [articles, setArticles] = useState<CommunityArticle[]>(() => INITIAL_COMMUNITY_ARTICLES);
-  const [selectedArticleId, setSelectedArticleId] = useState<string | null>(null);
-  const [selectedCategory, setSelectedCategory] = useState<string>('All');
-  const [searchQuery, setSearchQuery] = useState<string>('');
+const CATEGORIES: Array<'All' | CommunityCategory> = ['All', 'Maths for ML', 'COA', 'Systems', 'AI'];
 
-  // New Article Posting Modal State
-  const [isPostingModalOpen, setIsPostingModalOpen] = useState(false);
-  const [newTitle, setNewTitle] = useState('');
-  const [newSubtitle, setNewSubtitle] = useState('');
-  const [newCategory, setNewCategory] = useState<CommunityArticle['category']>('Cybersecurity');
-  const [newHighlights, setNewHighlights] = useState(['', '', '']);
-  const [newContent, setNewContent] = useState('');
+export const CommunityView: React.FC<CommunityViewProps> = ({ onForkPostToInquiry }) => {
+  const [posts, setPosts] = useState<CommunityPost[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [selectedPostId, setSelectedPostId] = useState<string | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<'All' | CommunityCategory>('All');
+  const [searchQuery, setSearchQuery] = useState('');
 
-  // Comment input state for full article reader
+  // Ingestion modal state
+  const [isIngestOpen, setIsIngestOpen] = useState(false);
+  const [ingestMode, setIngestMode] = useState<'markdown' | 'url'>('markdown');
+  const [ingestCategory, setIngestCategory] = useState<CommunityCategory>('Maths for ML');
+  const [rawText, setRawText] = useState('');
+  const [sourceUrl, setSourceUrl] = useState('');
+  const [isExtracting, setIsExtracting] = useState(false);
+  const [isPublishing, setIsPublishing] = useState(false);
+  const [ingestError, setIngestError] = useState<string | null>(null);
+
+  // Extracted draft fields
+  const [draftTitle, setDraftTitle] = useState('');
+  const [draftSubtitle, setDraftSubtitle] = useState('');
+  const [draftTags, setDraftTags] = useState<string[]>([]);
+  const [draftHighlights, setDraftHighlights] = useState<string[]>([]);
+  const [draftContent, setDraftContent] = useState('');
+  const [draftSourceUrl, setDraftSourceUrl] = useState<string | null>(null);
+  const [hasExtracted, setHasExtracted] = useState(false);
+
+  // Comments
+  const [comments, setComments] = useState<CommunityComment[]>([]);
   const [commentInput, setCommentInput] = useState('');
-  const [articleComments, setArticleComments] = useState<Record<string, { author: string; text: string; time: string }[]>>({
-    'art-cyber-01': [
-      { author: 'Neha Gupta', text: 'Hybrid ML-KEM with X25519 is already being tested in Chrome 124 canary. Great breakdown of HNDL!', time: '2 hours ago' },
-      { author: 'Kiran Dev', text: 'Does zero-RTT early data require session caches on both edges or can ticket keys handle it?', time: 'Yesterday' }
-    ],
-    'art-aiml-01': [
-      { author: 'Tanmay Bhatt', text: 'Online softmax accumulator equations are identical to Welford algorithm for running variance. Beautiful parallel!', time: '1 day ago' }
-    ]
-  });
 
-  const categories = ['All', 'Cybersecurity', 'AIML', 'AIDS', 'Computer Science'];
-
-  const filteredArticles = useMemo(() => {
-    return articles.filter((art) => {
-      const matchCat = selectedCategory === 'All' || art.category === selectedCategory;
-      const matchQuery =
-        !searchQuery.trim() ||
-        art.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        art.subtitle.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        art.authorName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        art.tags.some((t) => t.toLowerCase().includes(searchQuery.toLowerCase())) ||
-        art.highlights.some((h) => h.toLowerCase().includes(searchQuery.toLowerCase()));
-      return matchCat && matchQuery;
-    });
-  }, [articles, selectedCategory, searchQuery]);
-
-  const activeArticle = useMemo(() => {
-    if (!selectedArticleId) return null;
-    return articles.find((a) => a.id === selectedArticleId) || null;
-  }, [articles, selectedArticleId]);
-
-  // Toggle like/spark
-  const handleToggleSpark = (articleId: string, e?: React.MouseEvent) => {
-    if (e) e.stopPropagation();
-    setArticles((prev) =>
-      prev.map((art) => {
-        if (art.id !== articleId) return art;
-        const isStarred = !art.starredByUser;
-        return {
-          ...art,
-          starredByUser: isStarred,
-          sparks: isStarred ? art.sparks + 1 : Math.max(0, art.sparks - 1),
-        };
-      }),
-    );
-  };
-
-  // Add comment
-  const handleAddComment = (articleId: string, e: React.FormEvent) => {
-    e.preventDefault();
-    if (!commentInput.trim()) return;
-
-    setArticleComments((prev) => ({
-      ...prev,
-      [articleId]: [
-        ...(prev[articleId] || []),
-        { author: 'Bhoomika Naval', text: commentInput.trim(), time: 'Just now' },
-      ],
-    }));
-
-    setArticles((prev) =>
-      prev.map((a) => (a.id === articleId ? { ...a, commentsCount: a.commentsCount + 1 } : a)),
-    );
-    setCommentInput('');
-  };
-
-  // Publish new article
-  const handlePostArticle = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newTitle.trim() || !newContent.trim()) return;
-
-    const validHighlights = newHighlights.filter((h) => h.trim().length > 0);
-    const createdArticle: CommunityArticle = {
-      id: `art-${Date.now().toString(36)}`,
-      title: newTitle.trim(),
-      subtitle: newSubtitle.trim() || 'Technical Deep Dive published to ThinkForge Community.',
-      category: newCategory,
-      tags: [newCategory, 'Engineering', 'Architecture'],
-      authorName: 'Bhoomika Naval',
-      authorHandle: '@bhoomika_naval',
-      authorRole: 'Engineering Fellow · Curiominds',
-      publishedAt: 'Today',
-      readTime: `${Math.max(3, Math.ceil(newContent.split(' ').length / 180))} min read`,
-      sparks: 1,
-      starredByUser: true,
-      commentsCount: 0,
-      connectedGraphNodesCount: 4,
-      highlights:
-        validHighlights.length > 0
-          ? validHighlights
-          : ['Core theoretical invariant established', 'Empirical performance bounds verified', 'Production architecture best practices outlined'],
-      content: newContent.trim(),
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      try {
+        const res = await listCommunityPosts();
+        if (active) setPosts(res.data);
+      } catch (err) {
+        if (active) setError(err instanceof Error ? err.message : 'Could not load community posts.');
+      } finally {
+        if (active) setLoading(false);
+      }
+    })();
+    return () => {
+      active = false;
     };
+  }, []);
 
-    setArticles([createdArticle, ...articles]);
-    setIsPostingModalOpen(false);
-    setNewTitle('');
-    setNewSubtitle('');
-    setNewHighlights(['', '', '']);
-    setNewContent('');
-    setSelectedArticleId(createdArticle.id);
+  const selectedPost = useMemo(
+    () => posts.find((p) => p.id === selectedPostId) ?? null,
+    [posts, selectedPostId],
+  );
+
+  useEffect(() => {
+    if (!selectedPostId) {
+      setComments([]);
+      return;
+    }
+    let active = true;
+    listCommunityComments(selectedPostId)
+      .then((res) => {
+        if (active) setComments(res.data);
+      })
+      .catch(() => {
+        if (active) setComments([]);
+      });
+    return () => {
+      active = false;
+    };
+  }, [selectedPostId]);
+
+  const filteredPosts = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return posts.filter((p) => {
+      if (selectedCategory !== 'All' && p.category !== selectedCategory) return false;
+      if (!q) return true;
+      return (
+        p.title.toLowerCase().includes(q) ||
+        p.subtitle.toLowerCase().includes(q) ||
+        p.tags.some((t) => t.toLowerCase().includes(q))
+      );
+    });
+  }, [posts, selectedCategory, searchQuery]);
+
+  const resetIngestModal = () => {
+    setIngestError(null);
+    setRawText('');
+    setSourceUrl('');
+    setDraftTitle('');
+    setDraftSubtitle('');
+    setDraftTags([]);
+    setDraftHighlights([]);
+    setDraftContent('');
+    setDraftSourceUrl(null);
+    setHasExtracted(false);
   };
 
-  // ----------------------------------------------------
-  // FULL ARTICLE READER VIEW (When an article is clicked)
-  // ----------------------------------------------------
-  if (activeArticle) {
-    const comments = articleComments[activeArticle.id] || [];
+  const handleExtract = async () => {
+    setIngestError(null);
+    setIsExtracting(true);
+    try {
+      const res = await ingestCommunityContent({
+        mode: ingestMode,
+        category: ingestCategory,
+        ...(ingestMode === 'markdown' ? { rawText } : { url: sourceUrl }),
+      });
+      setDraftTitle(res.data.title);
+      setDraftSubtitle(res.data.subtitle);
+      setDraftTags(res.data.tags);
+      setDraftHighlights(res.data.highlights);
+      setDraftContent(res.data.contentMarkdown);
+      setDraftSourceUrl(res.data.sourceUrl);
+      setHasExtracted(true);
+    } catch (err) {
+      setIngestError(err instanceof Error ? err.message : 'Ingestion failed.');
+    } finally {
+      setIsExtracting(false);
+    }
+  };
 
+  const handlePublish = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIngestError(null);
+    setIsPublishing(true);
+    try {
+      const res = await createCommunityPost({
+        title: draftTitle,
+        subtitle: draftSubtitle,
+        category: ingestCategory,
+        tags: draftTags,
+        highlights: draftHighlights.filter((h) => h.trim().length > 0),
+        contentMarkdown: draftContent,
+        sourceUrl: draftSourceUrl,
+      });
+      setPosts((prev) => [res.data, ...prev]);
+      setIsIngestOpen(false);
+      resetIngestModal();
+    } catch (err) {
+      setIngestError(err instanceof Error ? err.message : 'Could not publish post.');
+    } finally {
+      setIsPublishing(false);
+    }
+  };
+
+  const handleSpark = async (postId: string) => {
+    try {
+      const res = await toggleCommunitySpark(postId);
+      setPosts((prev) =>
+        prev.map((p) =>
+          p.id === postId
+            ? { ...p, sparksCount: res.data.sparksCount, starredByUser: res.data.starredByUser }
+            : p,
+        ),
+      );
+    } catch {
+      // ignore transient error
+    }
+  };
+
+  const handleAddComment = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!selectedPost || !commentInput.trim()) return;
+    try {
+      const res = await createCommunityComment(selectedPost.id, commentInput.trim());
+      setComments((prev) => [...prev, res.data]);
+      setPosts((prev) =>
+        prev.map((p) => (p.id === selectedPost.id ? { ...p, commentsCount: p.commentsCount + 1 } : p)),
+      );
+      setCommentInput('');
+    } catch {
+      // ignore
+    }
+  };
+
+  if (selectedPost) {
     return (
-      <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8 space-y-8 animate-fadeIn">
-        {/* Top Navigation */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-primary)] pb-4">
+      <div className="mx-auto max-w-4xl space-y-6 px-4 py-8 sm:px-6 lg:px-8 text-fg">
+        <div className="flex items-center justify-between gap-3">
           <button
             type="button"
-            onClick={() => setSelectedArticleId(null)}
-            className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-primary)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--text-secondary)] hover:bg-[var(--border-subtle)] hover:text-[var(--text-primary)] transition cursor-pointer"
+            onClick={() => setSelectedPostId(null)}
+            className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-1 px-3 py-1.5 text-xs font-mono text-fg-muted hover:text-fg cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to Community Articles</span>
+            <span>Back to Community</span>
           </button>
 
-          <div className="flex items-center gap-3">
+          {onForkPostToInquiry && selectedPost.learningSourceId && (
             <button
               type="button"
-              onClick={() => handleToggleSpark(activeArticle.id)}
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-1.5 text-xs font-bold transition cursor-pointer ${
-                activeArticle.starredByUser
-                  ? 'border-trap bg-trap-wash text-trap'
-                  : 'border-[var(--border-primary)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:bg-trap-wash hover:text-trap'
-              }`}
+              onClick={() => onForkPostToInquiry(selectedPost)}
+              className="inline-flex items-center gap-2 rounded-xl bg-gold px-4 py-2 text-xs font-mono font-bold text-gold-ink hover:bg-gold-hover cursor-pointer"
             >
-              <Heart
-                className={`w-4 h-4 ${
-                  activeArticle.starredByUser ? 'fill-trap text-trap' : ''
-                }`}
-              />
-              <span>{activeArticle.sparks} Sparks</span>
+              <GitBranch className="w-3.5 h-3.5" />
+              <span>Fork to Knowledge Graph</span>
             </button>
+          )}
+        </div>
 
-            {(onForkArticleToStudio || onOpenSourceInStudio) && (
-              <button
-                type="button"
-                onClick={() => {
-                  if (onForkArticleToStudio) {
-                    onForkArticleToStudio(activeArticle);
-                  } else if (onOpenSourceInStudio) {
-                    const matchedSource =
-                      activeArticle.category === 'Cybersecurity'
-                        ? 'source-rsa-crypto'
-                        : activeArticle.category === 'AIML'
-                        ? 'source-transformers'
-                        : activeArticle.category === 'AIDS'
-                        ? 'source-pca'
-                        : 'source-os-sync';
-                    onOpenSourceInStudio(matchedSource);
-                  }
-                }}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-gold hover:bg-gold-hover text-gold-ink px-3.5 py-1.5 text-xs font-bold transition shadow-xs cursor-pointer"
-                title="Fork a copy of this article into your Personal Workspaces Studio"
+        <article className="rounded-2xl border border-line bg-surface-1 p-6 sm:p-8 space-y-6">
+          <div className="space-y-2 border-b border-line pb-5">
+            <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-fg-muted">
+              <span className="px-2 py-0.5 rounded bg-surface-2 text-gold border border-gold-line">
+                {selectedPost.category}
+              </span>
+              <span>{selectedPost.authorName}</span>
+              <span>·</span>
+              <span>{new Date(selectedPost.createdAt).toLocaleDateString()}</span>
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-normal text-fg">{selectedPost.title}</h1>
+            <p className="text-sm text-fg-muted">{selectedPost.subtitle}</p>
+            {selectedPost.sourceUrl && (
+              <a
+                href={selectedPost.sourceUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-mono text-gold hover:underline"
               >
-                <GitBranch className="w-3.5 h-3.5 text-gold-ink" />
-                <span>Fork in Studio</span>
-              </button>
+                <Link2 className="w-3.5 h-3.5" />
+                <span>Original Source ↗</span>
+              </a>
             )}
           </div>
-        </div>
 
-        {/* Main Article Container with Defined Light Stroke */}
-        <div className="rounded-2xl border border-line bg-surface-2 p-6 sm:p-12 shadow-2xl space-y-8 text-fg">
-          {/* Article Header */}
-          <div className="space-y-4 border-b border-line pb-6">
-            <div className="flex items-center gap-2">
-              <span className="rounded font-mono text-xs font-bold text-fg-muted bg-surface-2 px-2.5 py-0.5">
-                {activeArticle.category}
-              </span>
-              <span className="text-xs text-fg-muted">·</span>
-              <span className="text-xs font-mono text-fg-muted flex items-center gap-1">
-                <Clock className="w-3.5 h-3.5" />
-                {activeArticle.readTime}
-              </span>
-              <span className="text-xs text-fg-muted">·</span>
-              <span className="text-xs font-mono text-fg-muted">{activeArticle.publishedAt}</span>
+          {selectedPost.highlights.length > 0 && (
+            <div className="rounded-xl border border-line-strong bg-surface-2 p-4 space-y-2">
+              <p className="font-mono text-xs font-bold text-gold">Key Highlights</p>
+              <ul className="space-y-1.5 text-xs sm:text-sm text-fg-body list-disc pl-4">
+                {selectedPost.highlights.map((h, idx) => (
+                  <li key={idx}>{h}</li>
+                ))}
+              </ul>
             </div>
+          )}
 
-            <h1 className="font-display text-2xl sm:text-4xl font-normal text-fg tracking-tight leading-tight">
-              {activeArticle.title}
-            </h1>
+          <FormattedArticleReader content={selectedPost.contentMarkdown} />
+        </article>
 
-            <p className="text-sm sm:text-base text-fg-muted leading-relaxed font-sans">
-              {activeArticle.subtitle}
-            </p>
-
-            {/* Author Profile */}
-            <div className="flex items-center gap-3 pt-2">
-              <div className="w-9 h-9 rounded-full bg-surface-1 border border-line text-fg font-bold flex items-center justify-center text-xs shadow-inner font-mono">
-                {activeArticle.authorName.charAt(0)}
-              </div>
-              <div>
-                <div className="text-xs font-bold text-fg">{activeArticle.authorName}</div>
-                <div className="text-xs font-mono text-fg-muted">
-                  {activeArticle.authorHandle} · {activeArticle.authorRole}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Highlights Box in Dark Imperial Gold */}
-          <div className="rounded-xl border border-line-strong bg-surface-2 p-5 space-y-2.5">
-            <div className="flex items-center gap-2 text-fg-muted">
-              <Sparkles className="w-4 h-4 fill-current" />
-              <h3 className="font-mono text-xs font-bold ">
-                Key Article Takeaways &amp; Core Invariants
-              </h3>
-            </div>
-
-            <ul className="space-y-2">
-              {activeArticle.highlights.map((highlight, idx) => (
-                <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-fg leading-relaxed font-sans">
-                  <span className="w-1.5 h-1.5 rounded-full bg-fg-muted mt-2 shrink-0" />
-                  <span className="font-medium">{highlight}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* FULL FORMATTED ARTICLE BODY */}
-          <div className="pt-2 text-fg font-sans">
-            <FormattedArticleReader content={activeArticle.content} />
-          </div>
-
-          {/* Article Tags */}
-          <div className="flex flex-wrap items-center gap-2 pt-6 border-t border-line">
-            <span className="font-mono text-xs font-bold text-fg-muted ">
-              Topics:
-            </span>
-            {activeArticle.tags.map((tag, i) => (
-              <span
-                key={i}
-                className="rounded font-mono bg-surface-2/5 text-fg-body px-2.5 py-1 text-xs border border-line"
-              >
-                #{tag}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* Discussion & Peer Insights */}
-        <div className="rounded-2xl border border-line bg-surface-2 p-6 space-y-6 text-fg">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <MessageSquare className="w-4 h-4 text-fg-muted" />
-              <h3 className="text-base font-bold text-fg font-sans">
-                Community Discussion ({comments.length})
-              </h3>
-            </div>
-            <span className="text-xs font-mono text-fg-muted">Peer verified answers</span>
-          </div>
-
-          {/* Add Comment Input */}
-          <form onSubmit={(e) => handleAddComment(activeArticle.id, e)} className="flex gap-2">
+        <section className="rounded-2xl border border-line bg-surface-1 p-6 space-y-4">
+          <h2 className="font-mono text-xs font-bold text-fg-muted">
+            Discussion ({comments.length})
+          </h2>
+          <form onSubmit={handleAddComment} className="flex gap-2">
             <input
               type="text"
               value={commentInput}
               onChange={(e) => setCommentInput(e.target.value)}
-              placeholder="Share an insight, question, or architectural critique..."
-              className="flex-1 rounded-xl border border-line bg-surface-1 px-4 py-2 text-xs text-fg placeholder-fg-faint focus:border-gold focus:outline-none font-sans"
+              placeholder="Add a technical note or question..."
+              className="flex-1 rounded-xl border border-line-strong bg-surface-2 px-3 py-2 text-xs text-fg placeholder-fg-faint focus:border-gold focus:outline-none"
             />
             <button
               type="submit"
-              className="rounded-xl bg-surface-2 border border-line-strong px-4 py-2 text-xs font-bold text-fg hover:bg-surface-3 transition cursor-pointer"
+              disabled={!commentInput.trim()}
+              className="rounded-xl bg-surface-3 px-4 py-2 text-xs font-semibold text-fg hover:bg-gold hover:text-gold-ink transition cursor-pointer disabled:opacity-40"
             >
-              Post Comment
+              Comment
             </button>
           </form>
 
-          {/* Comment List */}
-          <div className="space-y-3 divide-y divide-line">
-            {comments.map((c, i) => (
-              <div key={i} className="pt-3 first:pt-0 space-y-1">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-fg">{c.author}</span>
-                  <span className="font-mono text-xs text-fg-muted">{c.time}</span>
+          <div className="space-y-3">
+            {comments.map((c) => (
+              <div key={c.id} className="rounded-xl border border-line bg-surface-2 p-3 text-xs space-y-1">
+                <div className="flex items-center justify-between text-fg-muted font-mono">
+                  <span className="font-bold text-fg">{c.authorName}</span>
+                  <span>{new Date(c.createdAt).toLocaleDateString()}</span>
                 </div>
-                <p className="text-xs text-fg-muted leading-relaxed font-sans">{c.text}</p>
+                <p className="text-fg-body">{c.body}</p>
               </div>
             ))}
           </div>
-        </div>
+        </section>
       </div>
     );
   }
 
-  // ----------------------------------------------------
-  // COMMUNITY FEED VIEW (Highlights shown in front)
-  // ----------------------------------------------------
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
-      {/* Top Banner */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-[var(--border-primary)] pb-6">
-        <div>
-          <div className="flex items-center gap-2">
-            <span className="rounded-full bg-[var(--brand-sage-light)]/40 px-2.5 py-0.5 text-xs font-bold text-[var(--brand-pine)] ">
-              Peer Learning Community
-            </span>
-            <span className="text-xs text-[var(--text-muted)]">·</span>
-            <span className="text-xs font-semibold text-[var(--text-secondary)]">
-              {articles.length} Published Articles
-            </span>
-          </div>
-
-          <h1 className="mt-2 text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)] tracking-tight">
-            Engineering Articles &amp; Research Highlights
+    <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6 lg:px-8 text-fg">
+      <div className="rounded-2xl border border-line bg-surface-2 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="space-y-1.5">
+          <span className="inline-block font-mono text-xs font-bold text-gold">
+            Community Knowledge Ingestion
+          </span>
+          <h1 className="text-2xl sm:text-3xl font-normal text-fg">
+            Ingest. Distill. Fork to Inquiry.
           </h1>
-          <p className="mt-1 text-sm text-[var(--text-secondary)] max-w-2xl">
-            Read high-yield technical breakdowns across Cybersecurity, AIML, AIDS, and Systems. The key highlights are shown in front on each article—click any card to view the entire article.
+          <p className="text-xs sm:text-sm text-fg-muted max-w-2xl">
+            Paste lecture notes, technical markdown, or an article URL. Sarvam AI extracts key highlights and turns it into a forkable learning source.
           </p>
         </div>
 
-        {/* Action Button: Post an Article */}
         <button
           type="button"
-          onClick={() => setIsPostingModalOpen(true)}
-          className="inline-flex items-center gap-2 rounded-xl bg-gold hover:bg-gold-hover text-gold-ink px-4 py-2.5 text-xs font-bold shadow-xs transition shrink-0 cursor-pointer"
+          onClick={() => {
+            resetIngestModal();
+            setIsIngestOpen(true);
+          }}
+          className="inline-flex items-center gap-2 rounded-xl bg-gold px-4 py-2.5 font-mono text-xs font-bold text-gold-ink hover:bg-gold-hover cursor-pointer shrink-0"
         >
           <Plus className="w-4 h-4" />
-          <span>Post an Article</span>
+          <span>Ingest Material</span>
         </button>
       </div>
 
-      {/* Filter and Search Bar */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-        {/* Category Filter Pills */}
-        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-          {categories.map((cat) => {
-            const isSelected = selectedCategory === cat;
-            return (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setSelectedCategory(cat)}
-                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition cursor-pointer ${
-                  isSelected
-                    ? 'bg-[var(--brand-pine)] text-fg shadow-xs'
-                    : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] border border-[var(--border-primary)] hover:border-line-strong'
-                }`}
-              >
-                {cat}
-              </button>
-            );
-          })}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {CATEGORIES.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setSelectedCategory(cat)}
+              className={`rounded-full px-3.5 py-1 text-xs font-semibold transition cursor-pointer ${
+                selectedCategory === cat
+                  ? 'bg-surface-3 text-fg font-bold'
+                  : 'border border-line bg-surface-2 text-fg-muted hover:text-fg'
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
         </div>
 
-        {/* Search */}
-        <div className="relative w-full sm:w-72">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-fg-muted" />
+        <div className="relative w-full sm:w-64">
+          <Search className="w-3.5 h-3.5 text-fg-muted absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search articles, topics, or authors..."
-            className="w-full rounded-xl border border-[var(--border-primary)] bg-[var(--bg-surface)] pl-9 pr-4 py-2 text-xs text-[var(--text-primary)] placeholder-fg-faint focus:border-gold focus:outline-none"
+            placeholder="Filter posts..."
+            className="w-full rounded-xl border border-line bg-surface-1 pl-8 pr-3 py-1.5 text-xs text-fg placeholder-fg-faint focus:border-gold focus:outline-none"
           />
         </div>
       </div>
 
-      {/* Feed of Article Cards with Highlights shown in Front */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {filteredArticles.map((article) => (
-          <div
-            key={article.id}
-            onClick={() => setSelectedArticleId(article.id)}
-            className="group flex flex-col justify-between rounded-2xl border border-line bg-surface-2 p-6 shadow-xl hover:border-line-strong transition-all duration-200 cursor-pointer"
-          >
-            <div className="space-y-4">
-              {/* Header: Domain, Read Time, Date */}
-              <div className="flex items-center justify-between gap-2">
-                <span className="rounded font-mono text-xs font-bold text-fg-muted bg-surface-2 px-2.5 py-0.5">
-                  {article.category}
-                </span>
-
-                <div className="flex items-center gap-2 text-xs text-fg-muted font-mono">
-                  <span className="flex items-center gap-1">
-                    <Clock className="w-3 h-3" />
-                    {article.readTime}
-                  </span>
-                  <span>·</span>
-                  <span>{article.publishedAt}</span>
+      {loading ? (
+        <div className="py-12 text-center text-sm text-fg-muted">Loading community feed…</div>
+      ) : error ? (
+        <div className="rounded-xl border border-trap/30 bg-trap-wash p-4 text-xs text-trap">{error}</div>
+      ) : filteredPosts.length === 0 ? (
+        <div className="rounded-2xl border border-line bg-surface-1 p-12 text-center space-y-3">
+          <p className="text-sm text-fg-body">No ingested community notes yet.</p>
+          <p className="text-xs text-fg-muted">
+            Click &ldquo;Ingest Material&rdquo; to extract highlights from a technical URL or markdown note.
+          </p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          {filteredPosts.map((post) => (
+            <div
+              key={post.id}
+              className="rounded-2xl border border-line bg-surface-1 p-5 flex flex-col justify-between gap-4 hover:border-line-strong transition"
+            >
+              <div className="space-y-2 cursor-pointer" onClick={() => setSelectedPostId(post.id)}>
+                <div className="flex items-center justify-between font-mono text-xs text-fg-muted">
+                  <span className="px-2 py-0.5 rounded bg-surface-2 text-gold">{post.category}</span>
+                  <span>{new Date(post.createdAt).toLocaleDateString()}</span>
                 </div>
-              </div>
-
-              {/* Title & Subtitle */}
-              <div>
-                <h2 className="font-display text-xl font-normal text-fg transition line-clamp-2 leading-snug">
-                  {article.title}
-                </h2>
-                <p className="mt-1 text-xs text-fg-muted line-clamp-2 leading-relaxed font-sans">
-                  {article.subtitle}
-                </p>
-              </div>
-
-              {/* HIGHLIGHT OF THAT ARTICLE IN FRONT (As requested) */}
-              <div className="rounded-xl border border-line-strong bg-surface-2 p-4 space-y-2">
-                <div className="flex items-center gap-1.5 text-fg-muted">
-                  <Sparkles className="w-3.5 h-3.5 fill-current" />
-                  <span className="font-mono text-xs font-bold ">
-                    Key Highlights &amp; Discoveries
-                  </span>
-                </div>
-
-                <ul className="space-y-1.5 font-sans">
-                  {article.highlights.slice(0, 3).map((highlight, idx) => (
-                    <li key={idx} className="flex items-start gap-2 text-xs text-fg leading-snug">
-                      <span className="w-1.5 h-1.5 rounded-full bg-fg-muted mt-1.5 shrink-0" />
-                      <span className="font-medium line-clamp-2">{highlight}</span>
-                    </li>
+                <h2 className="text-lg font-medium text-fg leading-snug">{post.title}</h2>
+                <p className="text-xs text-fg-muted line-clamp-2">{post.subtitle}</p>
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {post.tags.slice(0, 4).map((t) => (
+                    <span key={t} className="font-mono text-xs px-2 py-0.5 rounded bg-surface-2 text-fg-muted">
+                      #{t}
+                    </span>
                   ))}
-                </ul>
-              </div>
-
-              {/* Tags */}
-              <div className="flex flex-wrap gap-1.5 font-mono">
-                {article.tags.slice(0, 3).map((tag, idx) => (
-                  <span
-                    key={idx}
-                    className="text-xs px-2 py-0.5 rounded bg-surface-2/5 border border-line text-fg-muted"
-                  >
-                    #{tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Card Footer */}
-            <div className="mt-5 pt-4 border-t border-line flex items-center justify-between">
-              {/* Author info */}
-              <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-full bg-surface-1 border border-line text-fg font-bold flex items-center justify-center text-xs font-mono">
-                  {article.authorName.charAt(0)}
-                </div>
-                <div className="text-xs">
-                  <span className="font-bold text-fg">{article.authorName}</span>
                 </div>
               </div>
 
-              {/* Actions */}
-              <div className="flex items-center gap-3 text-xs">
-                <button
-                  type="button"
-                  onClick={(e) => handleToggleSpark(article.id, e)}
-                  className={`inline-flex items-center gap-1 rounded px-2 py-0.5 font-mono transition ${
-                    article.starredByUser
-                      ? 'bg-trap-wash border border-trap/50 text-trap'
-                      : 'text-fg-muted hover:text-trap'
-                  }`}
-                >
-                  <Heart
-                    className={`w-3.5 h-3.5 ${
-                      article.starredByUser ? 'fill-trap text-trap' : ''
+              <div className="pt-3 border-t border-line flex items-center justify-between text-xs font-mono text-fg-muted">
+                <div className="flex items-center gap-4">
+                  <button
+                    type="button"
+                    onClick={() => void handleSpark(post.id)}
+                    className={`inline-flex items-center gap-1 cursor-pointer ${
+                      post.starredByUser ? 'text-gold' : 'hover:text-fg'
                     }`}
-                  />
-                  <span>{article.sparks}</span>
-                </button>
+                  >
+                    <Heart className={`w-3.5 h-3.5 ${post.starredByUser ? 'fill-current' : ''}`} />
+                    <span>{post.sparksCount}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedPostId(post.id)}
+                    className="inline-flex items-center gap-1 hover:text-fg cursor-pointer"
+                  >
+                    <MessageSquare className="w-3.5 h-3.5" />
+                    <span>{post.commentsCount}</span>
+                  </button>
+                </div>
 
-                <span className="inline-flex items-center gap-1 text-fg-muted font-mono">
-                  <MessageSquare className="w-3.5 h-3.5" />
-                  <span>{article.commentsCount}</span>
-                </span>
-
-                <span className="font-bold text-fg-muted group-hover:text-fg group-hover:translate-x-0.5 transition-transform flex items-center gap-1 font-mono text-xs">
-                  <span>Read Article</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </span>
+                {onForkPostToInquiry && post.learningSourceId && (
+                  <button
+                    type="button"
+                    onClick={() => onForkPostToInquiry(post)}
+                    className="inline-flex items-center gap-1 text-gold hover:underline cursor-pointer"
+                  >
+                    <GitBranch className="w-3.5 h-3.5" />
+                    <span>Inquire</span>
+                  </button>
+                )}
               </div>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
 
-      {/* MODAL: POST AN ARTICLE */}
-      {isPostingModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-bg/80 backdrop-blur-xs p-4">
-          <div className="w-full max-w-2xl rounded-2xl border border-line bg-surface-2 p-6 sm:p-8 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto text-fg">
+      {isIngestOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-bg/80 backdrop-blur-xs"
+          onClick={() => setIsIngestOpen(false)}
+        >
+          <div
+            className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border border-line-strong bg-surface-1 p-6 space-y-5 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="flex items-center justify-between border-b border-line pb-3">
-              <div className="flex items-center gap-2">
-                <BookOpen className="w-5 h-5 text-fg-muted" />
-                <h3 className="text-base font-bold text-fg font-sans">
-                  Publish Article to TATTVA Community
-                </h3>
-              </div>
+              <h2 className="text-base font-semibold text-fg">Ingest Technical Material</h2>
               <button
                 type="button"
-                onClick={() => setIsPostingModalOpen(false)}
-                className="text-fg-muted hover:text-fg cursor-pointer"
+                onClick={() => setIsIngestOpen(false)}
+                className="p-1 rounded-lg text-fg-muted hover:text-fg cursor-pointer"
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handlePostArticle} className="space-y-4">
-              <div>
-                <label className="block text-xs font-mono text-fg-muted">Article Title</label>
-                <input
-                  type="text"
-                  value={newTitle}
-                  onChange={(e) => setNewTitle(e.target.value)}
-                  placeholder="e.g., Zero-Knowledge Proofs in Post-Quantum Cryptography"
-                  className="mt-1 w-full rounded-xl border border-line bg-surface-1 px-3.5 py-2 text-xs text-fg focus:border-gold focus:outline-none"
-                  required
-                />
+            {ingestError && (
+              <div className="rounded-lg border border-trap/40 bg-trap-wash px-3 py-2 text-xs text-trap">
+                {ingestError}
               </div>
+            )}
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {!hasExtracted ? (
+              <div className="space-y-4">
+                <div className="flex items-center gap-2 font-mono text-xs">
+                  {(['markdown', 'url'] as const).map((m) => (
+                    <button
+                      key={m}
+                      type="button"
+                      onClick={() => setIngestMode(m)}
+                      className={`rounded-lg px-3 py-1.5 cursor-pointer ${
+                        ingestMode === m ? 'bg-surface-3 text-fg font-bold' : 'bg-surface-2 text-fg-muted'
+                      }`}
+                    >
+                      {m === 'markdown' ? 'Paste Markdown / Notes' : 'Import from URL'}
+                    </button>
+                  ))}
+                </div>
+
                 <div>
-                  <label className="block text-xs font-mono text-fg-muted">Category</label>
+                  <label className="block font-mono text-xs text-fg-muted mb-1">Track / Category</label>
                   <select
-                    value={newCategory}
-                    onChange={(e) => setNewCategory(e.target.value as CommunityArticle['category'])}
-                    className="mt-1 w-full rounded-xl border border-line bg-surface-1 px-3 py-2 text-xs text-fg focus:border-gold focus:outline-none"
+                    value={ingestCategory}
+                    onChange={(e) => setIngestCategory(e.target.value as CommunityCategory)}
+                    className="w-full rounded-xl border border-line-strong bg-surface-2 px-3 py-2 text-xs text-fg"
                   >
-                    <option value="Cybersecurity">Cybersecurity</option>
-                    <option value="AIML">AI &amp; Machine Learning (AIML)</option>
-                    <option value="AIDS">AI &amp; Data Science (AIDS)</option>
-                    <option value="Computer Science">Computer Science Core</option>
+                    <option value="Maths for ML">Maths for ML</option>
+                    <option value="COA">COA</option>
+                    <option value="Systems">Systems</option>
+                    <option value="AI">AI</option>
                   </select>
                 </div>
 
-                <div>
-                  <label className="block text-xs font-mono text-fg-muted">Subtitle</label>
-                  <input
-                    type="text"
-                    value={newSubtitle}
-                    onChange={(e) => setNewSubtitle(e.target.value)}
-                    placeholder="Short architectural one-liner..."
-                    className="mt-1 w-full rounded-xl border border-line bg-surface-1 px-3.5 py-2 text-xs text-fg focus:border-gold focus:outline-none"
+                {ingestMode === 'markdown' ? (
+                  <textarea
+                    rows={7}
+                    value={rawText}
+                    onChange={(e) => setRawText(e.target.value)}
+                    placeholder="Paste lecture notes, proofs, or technical markdown (min 40 characters)..."
+                    className="w-full rounded-xl border border-line-strong bg-surface-2 p-3 text-xs text-fg placeholder-fg-faint focus:border-gold focus:outline-none"
                   />
-                </div>
-              </div>
-
-              {/* Highlights Inputs (Shown in front!) */}
-              <div className="space-y-2 rounded-xl bg-surface-1 border border-line p-4">
-                <label className="block text-xs font-mono font-bold text-fg-muted">
-                  ⚡ 3 Key Highlights (Displayed in front on the card)
-                </label>
-                <p className="text-xs text-fg-muted">
-                  Summarize the breakthrough takeaways so readers immediately understand the value.
-                </p>
-
-                {newHighlights.map((hl, idx) => (
+                ) : (
                   <input
-                    key={idx}
-                    type="text"
-                    value={hl}
-                    onChange={(e) => {
-                      const updated = [...newHighlights];
-                      updated[idx] = e.target.value;
-                      setNewHighlights(updated);
-                    }}
-                    placeholder={`Highlight #${idx + 1}...`}
-                    className="w-full rounded-lg border border-line bg-surface-2 px-3 py-1.5 text-xs text-fg focus:border-gold focus:outline-none"
+                    type="url"
+                    value={sourceUrl}
+                    onChange={(e) => setSourceUrl(e.target.value)}
+                    placeholder="https://..."
+                    className="w-full rounded-xl border border-line-strong bg-surface-2 px-3 py-2.5 text-xs text-fg placeholder-fg-faint focus:border-gold focus:outline-none"
                   />
-                ))}
-              </div>
+                )}
 
-              {/* Full Content */}
-              <div>
-                <label className="block text-xs font-mono text-fg-muted">
-                  Full Article Content (Markdown, equations, and code blocks)
-                </label>
-                <textarea
-                  rows={8}
-                  value={newContent}
-                  onChange={(e) => setNewContent(e.target.value)}
-                  placeholder="Write the complete article breakdown..."
-                  className="mt-1 w-full rounded-xl border border-line bg-surface-1 px-3.5 py-2.5 text-xs text-fg focus:border-gold focus:outline-none font-mono"
-                  required
-                />
-              </div>
-
-              <div className="flex justify-end gap-3 pt-2">
                 <button
                   type="button"
-                  onClick={() => setIsPostingModalOpen(false)}
-                  className="rounded-xl border border-line px-4 py-2 text-xs font-medium text-fg-muted hover:text-fg cursor-pointer"
+                  disabled={isExtracting || (ingestMode === 'markdown' ? rawText.trim().length < 40 : !sourceUrl.trim())}
+                  onClick={() => void handleExtract()}
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gold py-2.5 font-mono text-xs font-bold text-gold-ink hover:bg-gold-hover cursor-pointer disabled:opacity-50"
                 >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="rounded-xl bg-gold px-5 py-2 text-xs font-bold text-gold-ink hover:bg-gold-hover transition cursor-pointer"
-                >
-                  Publish Article
+                  {isExtracting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>Extracting highlights with Sarvam AI…</span>
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles className="w-4 h-4" />
+                      <span>Extract Highlights &amp; Preview</span>
+                    </>
+                  )}
                 </button>
               </div>
-            </form>
+            ) : (
+              <form onSubmit={handlePublish} className="space-y-4">
+                <div>
+                  <label className="block font-mono text-xs text-fg-muted mb-1">Title</label>
+                  <input
+                    type="text"
+                    required
+                    value={draftTitle}
+                    onChange={(e) => setDraftTitle(e.target.value)}
+                    className="w-full rounded-xl border border-line-strong bg-surface-2 px-3 py-2 text-xs text-fg"
+                  />
+                </div>
+                <div>
+                  <label className="block font-mono text-xs text-fg-muted mb-1">Subtitle</label>
+                  <input
+                    type="text"
+                    required
+                    value={draftSubtitle}
+                    onChange={(e) => setDraftSubtitle(e.target.value)}
+                    className="w-full rounded-xl border border-line-strong bg-surface-2 px-3 py-2 text-xs text-fg"
+                  />
+                </div>
+                <div>
+                  <label className="block font-mono text-xs text-fg-muted mb-1">Extracted Highlights</label>
+                  <textarea
+                    rows={4}
+                    value={draftHighlights.join('\n')}
+                    onChange={(e) => setDraftHighlights(e.target.value.split('\n'))}
+                    className="w-full rounded-xl border border-line-strong bg-surface-2 p-3 text-xs text-fg"
+                  />
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setHasExtracted(false)}
+                    className="rounded-xl border border-line px-4 py-2 text-xs text-fg-muted hover:text-fg cursor-pointer"
+                  >
+                    Back
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={isPublishing}
+                    className="flex-1 rounded-xl bg-gold py-2.5 font-mono text-xs font-bold text-gold-ink hover:bg-gold-hover cursor-pointer disabled:opacity-50"
+                  >
+                    {isPublishing ? 'Publishing…' : 'Publish & Create Learning Source'}
+                  </button>
+                </div>
+              </form>
+            )}
           </div>
         </div>
       )}

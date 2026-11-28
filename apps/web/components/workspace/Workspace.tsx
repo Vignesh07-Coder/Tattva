@@ -177,7 +177,7 @@ export function Workspace({
       data-research-mode={researchMode}
       className={`flex h-full w-full min-h-0 flex-col text-fg transition-colors ${researchMode ? 'bg-surface-1' : 'bg-bg'}`}
     >
-      <div className="flex shrink-0 items-center justify-between gap-2 border-b border-line px-4 py-2">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-line px-4 py-2">
         <div className="flex min-w-0 items-center gap-2">
           {inquiries && inquiries.length > 0 && onOpenInquirySwitcher && (
             <button
@@ -198,7 +198,7 @@ export function Workspace({
           )}
         </div>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
           <div className="hidden sm:block">
             <StaminaDisplay stamina={stamina} researchMode={researchMode} />
           </div>
@@ -309,11 +309,11 @@ export function Workspace({
       </div>
 
       <div className="grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-2">
-        <div className={`min-h-0 ${activeMobileScreen === 'source' ? 'block' : 'hidden'} lg:block`}>
+        <div className={`min-h-0 min-w-0 ${activeMobileScreen === 'source' ? 'block' : 'hidden'} lg:block`}>
           <SourceViewer source={source} body={sourceBody} />
         </div>
 
-        <div className={`min-h-0 flex-col overflow-hidden ${activeMobileScreen === 'inquiry' ? 'flex' : 'hidden'} lg:flex`}>
+        <div className={`min-h-0 min-w-0 flex-col overflow-hidden ${activeMobileScreen === 'inquiry' ? 'flex' : 'hidden'} lg:flex`}>
           <div ref={inquiryScrollRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto px-5 py-4">
             {selectedNode ? (
               <NodeDetailPanel

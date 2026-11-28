@@ -1,7 +1,8 @@
 import type { CreateQuestionNodeRequest, Inquiry, InquiryDetail, QuestionNode } from '@tattva/contracts';
 import { createRequestScopedClient, getAdminClient, isSupabaseAdminConfigured } from '../integrations/supabase/client';
 import { ApiError } from '../types/api';
-import { findLearningSourceById } from '../repositories/learningSourceRepository';
+import { ensureCuratedSourceExists, findLearningSourceById } from '../repositories/learningSourceRepository';
+import { ensureLectureChapterContent } from './lectureChapterService';
 import {
   createInquiry as createInquiryRow,
   deleteInquiryById,
@@ -38,7 +39,10 @@ export async function createInquiryForUser(
 ): Promise<Inquiry> {
   const client = createRequestScopedClient(accessToken);
 
-  const source = await findLearningSourceById(client, learningSourceId);
+  let source = await findLearningSourceById(client, learningSourceId);
+  if (!source) {
+    source = await ensureCuratedSourceExists(learningSourceId);
+  }
   if (!source) {
     throw new ApiError(404, 'learning_source_not_found', 'The referenced learning source does not exist');
   }
@@ -73,7 +77,7 @@ export async function createQuestionNodeForUser(
 
   let effectiveTitle = inqTitle || source.title;
   let effectiveDescription = source.description;
-  let effectiveContent = source.content;
+  let effectiveContent = await ensureLectureChapterContent(source.id, source.content);
 
   if (isTransformerQuestion) {
     const attentionSource = await findLearningSourceById(client, '22222222-2222-4222-8222-222222222222');
@@ -221,13 +225,15 @@ export async function getInquiryDetail(
     throw new ApiError(404, 'learning_source_not_found', 'The inquiry references a missing learning source');
   }
 
-  const [nodes, conceptGraph] = await Promise.all([
+  const [nodes, conceptGraph, enrichedContent] = await Promise.all([
     listNodesForInquiry(client, inquiry.id),
     loadConceptGraphSafely(client, inquiry.id),
+    ensureLectureChapterContent(source.id, source.content),
   ]);
 
   const tailoredSource = {
     ...source,
+    content: enrichedContent,
     title: inquiry.title || source.title,
   };
 

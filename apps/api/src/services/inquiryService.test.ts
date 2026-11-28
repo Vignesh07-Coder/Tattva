@@ -1,6 +1,9 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 
-const { findLearningSourceById } = vi.hoisted(() => ({ findLearningSourceById: vi.fn() }));
+const { findLearningSourceById, ensureCuratedSourceExists } = vi.hoisted(() => ({
+  findLearningSourceById: vi.fn(),
+  ensureCuratedSourceExists: vi.fn().mockResolvedValue(null),
+}));
 const { createInquiry, findInquiryByIdForUser, listInquiriesForUser } = vi.hoisted(() => ({
   createInquiry: vi.fn(),
   findInquiryByIdForUser: vi.fn(),
@@ -17,7 +20,7 @@ const { listConceptGraphForInquiry, attachNodeConcepts } = vi.hoisted(() => ({
 const { createRequestScopedClient } = vi.hoisted(() => ({ createRequestScopedClient: vi.fn() }));
 const { generateQuestionNode } = vi.hoisted(() => ({ generateQuestionNode: vi.fn() }));
 
-vi.mock('../repositories/learningSourceRepository', () => ({ findLearningSourceById }));
+vi.mock('../repositories/learningSourceRepository', () => ({ findLearningSourceById, ensureCuratedSourceExists }));
 vi.mock('../repositories/inquiryRepository', () => ({
   createInquiry,
   findInquiryByIdForUser,

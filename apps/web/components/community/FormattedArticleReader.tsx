@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React from 'react';
 
@@ -6,11 +6,96 @@ interface FormattedArticleReaderProps {
   content: string;
 }
 
+const MATH_CHAR_MAP: Record<string, string> = {
+  '\\mathcal{D}': '𝒟',
+  '\\mathcal{X}': '𝒳',
+  '\\mathcal{Y}': '𝒴',
+  '\\mathcal{S}': '𝒮',
+  '\\mathcal{H}': 'ℋ',
+  '\\mathcal{A}': '𝒜',
+  '\\mathcal{F}': 'ℱ',
+  '\\mathcal{N}': '𝒩',
+  '\\mathbb{E}': '𝔼',
+  '\\mathbb{R}': 'ℝ',
+  '\\mathbb{P}': 'ℙ',
+  '\\mathbb{N}': 'ℕ',
+  '\\mathbb{Z}': 'ℤ',
+  '\\ell': 'ℓ',
+  '\\to': '→',
+  '\\rightarrow': '→',
+  '\\leftarrow': '←',
+  '\\Rightarrow': '⇒',
+  '\\Leftrightarrow': '⇔',
+  '\\in': '∈',
+  '\\notin': '∉',
+  '\\sim': '∼',
+  '\\sum': '∑',
+  '\\prod': '∏',
+  '\\int': '∫',
+  '\\nabla': '∇',
+  '\\partial': '∂',
+  '\\infty': '∞',
+  '\\alpha': 'α',
+  '\\beta': 'β',
+  '\\gamma': 'γ',
+  '\\delta': 'δ',
+  '\\epsilon': 'ε',
+  '\\varepsilon': 'ε',
+  '\\theta': 'θ',
+  '\\lambda': 'λ',
+  '\\mu': 'μ',
+  '\\sigma': 'σ',
+  '\\phi': 'φ',
+  '\\psi': 'ψ',
+  '\\omega': 'ω',
+  '\\Delta': 'Δ',
+  '\\Sigma': 'Σ',
+  '\\Omega': 'Ω',
+  '\\leq': '≤',
+  '\\le': '≤',
+  '\\geq': '≥',
+  '\\ge': '≥',
+  '\\neq': '≠',
+  '\\ne': '≠',
+  '\\approx': '≈',
+  '\\times': '×',
+  '\\cdot': '·',
+  '\\pm': '±',
+  '\\forall': '∀',
+  '\\exists': '∃',
+  '\\subset': '⊂',
+  '\\subseteq': '⊆',
+};
+
+function formatMathText(raw: string): string {
+  let out = raw;
+  for (const [tex, uni] of Object.entries(MATH_CHAR_MAP)) {
+    out = out.split(tex).join(uni);
+  }
+  out = out
+    .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '($1) / ($2)')
+    .replace(/\\sqrt\{([^{}]+)\}/g, '√($1)')
+    .replace(/\\(?:mathbf|mathrm|text|operatorname|mathcal|mathbb)\{([^{}]+)\}/g, '$1')
+    .replace(/\\left([(\[{|])/g, '$1')
+    .replace(/\\right([)\]}|])/g, '$1')
+    .replace(/\\\{/g, '{')
+    .replace(/\\\}/g, '}')
+    .replace(/\\_/g, '_')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return out;
+}
+
 /**
  * Parses markdown text into formatted inline elements (bold, code, math, italics)
  */
 function renderInlineFormatting(text: string): React.ReactNode[] {
-  const tokens = text.split(/(`[^`]+`|\$[^$]+\$|\*\*[^*]+\*\*|\*[^*]+\*)/g);
+  // Normalize `$ `...` $` or `$`...`$` into clean `$...$` or `` `...` `` so stray `$` never leaks
+  const normalized = text
+    .replace(/\$\s*`([^`]+)`\s*\$/g, '$$$1$$')
+    .replace(/`([^`]+)`/g, (_m, inner: string) => `\`${formatMathText(inner)}\``);
+
+  const tokens = normalized.split(/(`[^`]+`|\$\$[^$]+\$\$|\$[^$]+\$|\*\*[^*]+\*\*|\*[^*]+\*)/g);
 
   return tokens.map((part, idx) => {
     if (!part) return null;
@@ -20,21 +105,22 @@ function renderInlineFormatting(text: string): React.ReactNode[] {
       return (
         <code
           key={idx}
-          className="rounded bg-surface-1 text-fg border border-line px-1.5 py-0.5 font-mono text-xs font-semibold"
+          className="rounded bg-surface-2 text-fg border border-line px-1.5 py-0.5 font-mono text-xs font-medium"
         >
           {part.slice(1, -1)}
         </code>
       );
     }
 
-    // Inline math $...$
-    if (part.startsWith('$') && part.endsWith('$')) {
+    // Display or inline math $$...$$ / $...$ (strip all $ delimiters and format cleanly)
+    if ((part.startsWith('$$') && part.endsWith('$$')) || (part.startsWith('$') && part.endsWith('$'))) {
+      const inner = part.startsWith('$$') ? part.slice(2, -2) : part.slice(1, -1);
       return (
         <span
           key={idx}
-          className="rounded bg-surface-2 text-fg border border-line-strong px-1.5 py-0.5 font-mono text-xs font-medium"
+          className="rounded bg-surface-2 text-fg border border-line px-1.5 py-0.5 font-mono text-xs font-medium"
         >
-          {part.slice(1, -1)}
+          {formatMathText(inner)}
         </span>
       );
     }
@@ -57,7 +143,7 @@ function renderInlineFormatting(text: string): React.ReactNode[] {
       );
     }
 
-    return part;
+    return part.replace(/\$/g, '');
   });
 }
 

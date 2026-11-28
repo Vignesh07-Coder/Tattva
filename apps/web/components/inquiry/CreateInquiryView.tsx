@@ -1,17 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
-import {
-  ArrowLeft,
-  ArrowRight,
-  BookOpen,
-  Sparkles,
-} from 'lucide-react';
-import { DEMO_LEARNING_SOURCE_ID } from '../../lib/workspace-bootstrap';
+import { ArrowLeft, ArrowRight, BookOpen, Sparkles } from 'lucide-react';
+import { NPTEL_LECTURES } from '../../data/nptelPlaylists';
 import { useResearchModeAttribute } from '../../lib/useResearchModeAttribute';
-
-export const GENERAL_LEARNING_SOURCE_ID = '33333333-3333-4333-8333-333333333333';
-export const ATTENTION_LEARNING_SOURCE_ID = '22222222-2222-4222-8222-222222222222';
 
 export function deriveTitleFromQuestion(q: string): string {
   const trimmed = q.trim();
@@ -43,36 +35,6 @@ export interface CreateInquiryViewProps {
   isSubmitting?: boolean;
 }
 
-const CURATED_SOURCES = [
-  {
-    id: GENERAL_LEARNING_SOURCE_ID,
-    title: 'Custom Engineering & Systems Inquiry',
-    duration: '40 min',
-    sourceType: 'document',
-    topic: 'Any CS, AI, or Engineering Topic',
-    description: 'Explore any technical domain (databases, operating systems, networking, algorithms, distributed systems) with its own isolated knowledge graph and dedicated context.',
-    sampleQuestion: 'How do LSM-Trees achieve high write throughput compared to B-Trees, and what is write amplification?',
-  },
-  {
-    id: ATTENTION_LEARNING_SOURCE_ID,
-    title: 'Attention Is All You Need: Transformers & Multi-Head Attention',
-    duration: '45 min',
-    sourceType: 'document',
-    topic: 'Deep Learning & Neural Architectures',
-    description: 'The foundational 2017 paper by Vaswani et al. introducing the Transformer architecture, self-attention mechanisms, and parallelized sequence transduction.',
-    sampleQuestion: 'How does multi-head self-attention allow the model to jointly attend to information from different representation subspaces, and why does this outperform recurrence?',
-  },
-  {
-    id: DEMO_LEARNING_SOURCE_ID,
-    title: 'Memory Arena Allocators: Design and Trade-offs',
-    duration: '38 min',
-    sourceType: 'transcript',
-    topic: 'Systems Programming & Memory Management',
-    description: 'A dense walkthrough of arena/bump allocators, free-list strategies, and fragmentation trade-offs.',
-    sampleQuestion: 'What is a bump pointer and how does arena allocation work?',
-  },
-];
-
 export const CreateInquiryView: React.FC<CreateInquiryViewProps> = ({
   initialQuestion = '',
   initialSourceId,
@@ -80,41 +42,31 @@ export const CreateInquiryView: React.FC<CreateInquiryViewProps> = ({
   onCancel,
   isSubmitting = false,
 }) => {
-  const [selectedSourceId, setSelectedSourceId] = useState<string>(initialSourceId || GENERAL_LEARNING_SOURCE_ID);
+  const [selectedSourceId, setSelectedSourceId] = useState<string>(
+    initialSourceId || NPTEL_LECTURES[0]!.learningSourceId,
+  );
+  const [trackFilter, setTrackFilter] = useState<'All' | 'Maths for ML' | 'COA'>('All');
   const [question, setQuestion] = useState<string>(initialQuestion);
   const [inquiryTitle, setInquiryTitle] = useState<string>(() => deriveTitleFromQuestion(initialQuestion));
   const [userEditedTitle, setUserEditedTitle] = useState<boolean>(false);
   const [researchMode, setResearchMode] = useState<boolean>(false);
   useResearchModeAttribute(researchMode);
 
-  const selectedSource = CURATED_SOURCES.find((s) => s.id === selectedSourceId) ?? CURATED_SOURCES[0];
+  const visibleLectures = NPTEL_LECTURES.filter(
+    (lec) => trackFilter === 'All' || lec.track === trackFilter,
+  );
+  const selectedLecture =
+    NPTEL_LECTURES.find((s) => s.learningSourceId === selectedSourceId) ?? NPTEL_LECTURES[0]!;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!question.trim() || isSubmitting) return;
 
-    const qLower = question.toLowerCase();
-    let resolvedSourceId = selectedSourceId;
-    let finalTitle = inquiryTitle.trim() || deriveTitleFromQuestion(question);
-
-    if (qLower.includes('transformer') || qLower.includes('attention is all you need') || qLower.includes('multi-head attention')) {
-      resolvedSourceId = ATTENTION_LEARNING_SOURCE_ID;
-      if (!finalTitle) finalTitle = 'Attention & Transformers Architecture';
-    } else if (qLower.includes('arena') || qLower.includes('bump pointer')) {
-      resolvedSourceId = DEMO_LEARNING_SOURCE_ID;
-      if (!finalTitle) finalTitle = 'Memory Arena Allocators';
-    } else {
-      if (resolvedSourceId === ATTENTION_LEARNING_SOURCE_ID || resolvedSourceId === DEMO_LEARNING_SOURCE_ID) {
-        resolvedSourceId = GENERAL_LEARNING_SOURCE_ID;
-      }
-      if (!finalTitle) {
-        finalTitle = 'Technical Systems Inquiry';
-      }
-    }
+    const finalTitle = inquiryTitle.trim() || deriveTitleFromQuestion(question) || selectedLecture.title;
 
     onCreateInquiry({
       question: question.trim(),
-      learningSourceId: resolvedSourceId,
+      learningSourceId: selectedSourceId,
       title: finalTitle,
       researchMode,
     });
@@ -122,7 +74,6 @@ export const CreateInquiryView: React.FC<CreateInquiryViewProps> = ({
 
   return (
     <div className="mx-auto max-w-3xl space-y-8 px-4 py-10 sm:px-6 lg:px-8 text-fg">
-      {/* Header Bar */}
       <div className="flex items-center justify-between border-b border-line pb-4">
         <button
           type="button"
@@ -135,36 +86,49 @@ export const CreateInquiryView: React.FC<CreateInquiryViewProps> = ({
         </button>
 
         <span className="font-mono text-xs font-bold text-fg-muted bg-surface-2 px-2.5 py-0.5 rounded-[6px]">
-          PRD §1 &middot; Process of Inquiry
+          NPTEL Curriculum Inquiry
         </span>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-6">
         <div>
-          <h1 className="text-3xl text-fg font-normal">
-            Launch Technical Inquiry
-          </h1>
+          <h1 className="text-3xl text-fg font-normal">Launch Technical Inquiry</h1>
           <p className="mt-1 text-xs sm:text-sm text-fg-muted font-sans leading-relaxed">
-            Attach your inquiry to a verified, high-friction technical source (&ge;25 min baseline). Asking your root question begins your branching Knowledge Graph.
+            Attach your inquiry to a curated NPTEL lecture from Maths for ML or Computer Organization &amp; Architecture.
           </p>
         </div>
 
-        {/* Step 1: Select Curated Source */}
         <div className="space-y-3">
-          <label className="block font-mono text-xs font-bold text-fg-body ">
-            1. Select Curated Learning Source (&ge; 25 min)
-          </label>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <label className="block font-mono text-xs font-bold text-fg-body">
+              1. Select NPTEL Lecture Source
+            </label>
+            <div className="flex items-center gap-1.5 font-mono text-xs">
+              {(['All', 'Maths for ML', 'COA'] as const).map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => setTrackFilter(t)}
+                  className={`rounded-md px-2.5 py-1 transition cursor-pointer ${
+                    trackFilter === t ? 'bg-surface-3 text-fg font-bold' : 'bg-surface-1 text-fg-muted hover:text-fg'
+                  }`}
+                >
+                  {t}
+                </button>
+              ))}
+            </div>
+          </div>
 
-          <div className="space-y-2">
-            {CURATED_SOURCES.map((src) => {
-              const isSelected = src.id === selectedSourceId;
+          <div className="max-h-72 overflow-y-auto space-y-2 pr-1">
+            {visibleLectures.map((lec) => {
+              const isSelected = lec.learningSourceId === selectedSourceId;
               return (
                 <div
-                  key={src.id}
-                  onClick={() => setSelectedSourceId(src.id)}
-                  className={`rounded-xl border p-4 cursor-pointer transition ${
+                  key={lec.id}
+                  onClick={() => setSelectedSourceId(lec.learningSourceId)}
+                  className={`rounded-xl border p-3.5 cursor-pointer transition ${
                     isSelected
-                      ? 'border-fg bg-surface-2 shadow-md shadow-black/40'
+                      ? 'border-gold bg-surface-2 shadow-md shadow-black/30'
                       : 'border-line bg-surface-1 hover:border-line-strong'
                   }`}
                 >
@@ -172,25 +136,14 @@ export const CreateInquiryView: React.FC<CreateInquiryViewProps> = ({
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
                         <span className="font-mono text-xs text-fg-muted bg-surface-2 px-2 py-0.5 rounded-[6px]">
-                          {src.topic}
+                          {lec.track} · {lec.difficulty}
                         </span>
-                        <span className="font-mono text-xs text-fg-muted">
-                          {src.duration}
-                        </span>
+                        <span className="font-mono text-xs text-fg-muted">{lec.duration}</span>
                       </div>
-                      <h3 className="text-sm font-semibold text-fg">
-                        {src.title}
-                      </h3>
-                      <p className="text-xs text-fg-muted leading-relaxed">
-                        {src.description}
-                      </p>
+                      <h3 className="text-sm font-semibold text-fg">{lec.title}</h3>
+                      <p className="text-xs text-fg-muted leading-relaxed">{lec.description}</p>
                     </div>
-
-                    <BookOpen
-                      className={`w-5 h-5 shrink-0 ${
-                        isSelected ? 'text-fg' : 'text-fg-muted'
-                      }`}
-                    />
+                    <BookOpen className={`w-4 h-4 shrink-0 ${isSelected ? 'text-gold' : 'text-fg-muted'}`} />
                   </div>
                 </div>
               );
@@ -198,35 +151,29 @@ export const CreateInquiryView: React.FC<CreateInquiryViewProps> = ({
           </div>
         </div>
 
-        {/* Step 2: Formulate Root Question */}
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <label className="block font-mono text-xs font-bold text-fg-body ">
-              2. Formulate Your Root Question / Technical Excerpt
+            <label className="block font-mono text-xs font-bold text-fg-body">
+              2. Formulate Your Root Question
             </label>
-            <div className="flex items-center gap-3">
-              <span className={`font-mono text-xs ${question.length > 5500 ? 'text-trap font-bold' : 'text-fg-muted'}`}>
-                {question.length.toLocaleString()} / 6,000
-              </span>
-              {selectedSource?.sampleQuestion && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setQuestion(selectedSource.sampleQuestion);
-                    if (!userEditedTitle) {
-                      setInquiryTitle(selectedSource.title);
-                    }
-                  }}
-                  className="text-xs font-mono text-fg-muted hover:text-fg hover:underline cursor-pointer"
-                >
-                  Use sample prompt
-                </button>
-              )}
-            </div>
+            {selectedLecture?.suggestedInquiryQuestion && (
+              <button
+                type="button"
+                onClick={() => {
+                  setQuestion(selectedLecture.suggestedInquiryQuestion);
+                  if (!userEditedTitle) {
+                    setInquiryTitle(selectedLecture.title);
+                  }
+                }}
+                className="text-xs font-mono text-gold hover:underline cursor-pointer"
+              >
+                Use lecture starter question
+              </button>
+            )}
           </div>
 
           <textarea
-            rows={5}
+            rows={4}
             value={question}
             onChange={(e) => {
               const newQ = e.target.value;
@@ -237,20 +184,14 @@ export const CreateInquiryView: React.FC<CreateInquiryViewProps> = ({
             }}
             disabled={isSubmitting}
             maxLength={3000}
-            placeholder="Paste your technical passage or formulate the foundational mechanism / trade-off you want to explore..."
+            placeholder="Ask a conceptual question, derivation step, or hardware trade-off..."
             className="w-full rounded-xl border border-line-strong bg-surface-1 px-4 py-3 text-sm text-fg placeholder-fg-faint focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold disabled:opacity-50 font-sans leading-relaxed"
           />
 
-          {/* Inquiry Heading Input */}
           <div className="space-y-1.5 pt-1">
-            <div className="flex items-center justify-between">
-              <label className="block font-mono text-xs font-bold text-fg-body ">
-                Inquiry Heading (auto-generated from your question)
-              </label>
-              <span className="text-xs font-mono text-fg-muted">
-                Displayed in Knowledge Graph & Switcher
-              </span>
-            </div>
+            <label className="block font-mono text-xs font-bold text-fg-body">
+              Inquiry Heading
+            </label>
             <input
               type="text"
               value={inquiryTitle}
@@ -259,19 +200,16 @@ export const CreateInquiryView: React.FC<CreateInquiryViewProps> = ({
                 setUserEditedTitle(true);
               }}
               disabled={isSubmitting}
-              placeholder="e.g. LSM Trees: Write Amplification & Compaction"
+              placeholder="e.g. KL Divergence Asymmetry in ML"
               className="w-full rounded-xl border border-line-strong bg-surface-1 px-4 py-2.5 text-xs text-fg placeholder-fg-faint focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold disabled:opacity-50 font-sans"
             />
           </div>
         </div>
 
-        {/* Step 3: Research Mode Toggle */}
         <div className="rounded-xl border border-line bg-surface-1 p-4 flex items-center justify-between gap-4">
           <div className="space-y-0.5">
             <div className="flex items-center gap-2">
-              <span className="font-mono text-xs font-bold text-fg ">
-                Research Mode
-              </span>
+              <span className="font-mono text-xs font-bold text-fg">Research Mode</span>
               <span
                 className={`font-mono text-xs px-2 py-0.5 rounded border ${
                   researchMode
@@ -283,7 +221,7 @@ export const CreateInquiryView: React.FC<CreateInquiryViewProps> = ({
               </span>
             </div>
             <p className="text-xs text-fg-muted leading-relaxed">
-              Enforces Socratic responses, citation-backed primary proofs, and adversarial traps.
+              Enforces Socratic guidance, primary proof pointers, and adversarial traps.
             </p>
           </div>
 
@@ -304,7 +242,6 @@ export const CreateInquiryView: React.FC<CreateInquiryViewProps> = ({
           </button>
         </div>
 
-        {/* Action Button */}
         <div className="pt-2">
           <button
             type="submit"

@@ -99,6 +99,7 @@ export async function generateQuestionNode(input: {
     try {
       decoded = JSON.parse(content);
     } catch {
+      shortenTo = EXPLANATION_TARGET_WORDS;
       continue;
     }
     if (decoded && typeof decoded === 'object' && typeof (decoded as { explanation?: unknown }).explanation === 'string') {

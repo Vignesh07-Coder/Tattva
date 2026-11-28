@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from 'react';
 import { AuthNotConfiguredError } from '../lib/auth';
-import { ensureDemoInquiry, type DemoInquirySession } from '../lib/workspace-bootstrap';
+import { bootstrapSession, type WorkspaceSession } from '../lib/workspace-bootstrap';
 
 type Status =
   | { kind: 'loading' }
-  | { kind: 'ready'; session: DemoInquirySession }
+  | { kind: 'ready'; session: WorkspaceSession }
   | { kind: 'not_configured' }
   | { kind: 'error'; message: string };
 
@@ -24,7 +24,7 @@ export function SessionStatus() {
   useEffect(() => {
     let cancelled = false;
 
-    ensureDemoInquiry()
+    bootstrapSession()
       .then((session) => {
         if (!cancelled) setStatus({ kind: 'ready', session });
       })
@@ -51,8 +51,8 @@ export function SessionStatus() {
       {status.kind === 'loading' && <span>Establishing session…</span>}
       {status.kind === 'ready' && (
         <span>
-          Session {status.session.isAnonymous ? '(anonymous)' : ''} · inquiry {status.session.inquiryId.slice(0, 8)}
-          … persisted
+          Session {status.session.isAnonymous ? '(anonymous)' : ''} ·{' '}
+          {status.session.inquiryId ? `inquiry ${status.session.inquiryId.slice(0, 8)}… persisted` : 'ready'}
         </span>
       )}
       {status.kind === 'not_configured' && <span>Demo mode — Supabase not configured, fixtures only</span>}

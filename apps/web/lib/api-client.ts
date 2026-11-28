@@ -17,11 +17,24 @@ import {
   trapAttemptResponseSchema,
   staminaResponseSchema,
   voiceQueryResponseSchema,
+  listSourcesResponseSchema,
+  listCommunityPostsResponseSchema,
+  ingestCommunityResponseSchema,
+  communityPostResponseSchema,
+  sparkCommunityPostResponseSchema,
+  listCommunityCommentsResponseSchema,
+  communityCommentResponseSchema,
   type CreateQuestionNodeResponse,
   type TrapAttemptResponse,
   type StaminaResponse,
   type VoiceQueryRequest,
   type VoiceQueryResponse,
+  type ListSourcesResponse,
+  type IngestCommunityRequest,
+  type IngestCommunityResponse,
+  type CreateCommunityPostRequest,
+  type CommunityPost,
+  type CommunityComment,
 } from '@tattva/contracts';
 import { getAccessToken } from './auth';
 
@@ -166,5 +179,45 @@ export function sendVoiceQuery(payload: VoiceQueryRequest): Promise<VoiceQueryRe
   return authedRequest('/api/v1/voice/ask', voiceQueryResponseSchema, {
     method: 'POST',
     body: JSON.stringify(payload),
+  });
+}
+
+export function listSources(category?: string): Promise<ListSourcesResponse> {
+  const qs = category && category !== 'All' ? `?category=${encodeURIComponent(category)}` : '';
+  return authedRequest(`/api/v1/sources${qs}`, listSourcesResponseSchema);
+}
+
+export function listCommunityPosts(): Promise<{ data: CommunityPost[] }> {
+  return authedRequest('/api/v1/community/posts', listCommunityPostsResponseSchema);
+}
+
+export function ingestCommunityContent(payload: IngestCommunityRequest): Promise<IngestCommunityResponse> {
+  return authedRequest('/api/v1/community/ingest', ingestCommunityResponseSchema, {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function createCommunityPost(payload: CreateCommunityPostRequest): Promise<{ data: CommunityPost }> {
+  return authedRequest('/api/v1/community/posts', communityPostResponseSchema, {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export function toggleCommunitySpark(postId: string): Promise<{ data: { postId: string; sparksCount: number; starredByUser: boolean } }> {
+  return authedRequest(`/api/v1/community/posts/${postId}/spark`, sparkCommunityPostResponseSchema, {
+    method: 'POST',
+  });
+}
+
+export function listCommunityComments(postId: string): Promise<{ data: CommunityComment[] }> {
+  return authedRequest(`/api/v1/community/posts/${postId}/comments`, listCommunityCommentsResponseSchema);
+}
+
+export function createCommunityComment(postId: string, body: string): Promise<{ data: CommunityComment }> {
+  return authedRequest(`/api/v1/community/posts/${postId}/comments`, communityCommentResponseSchema, {
+    method: 'POST',
+    body: JSON.stringify({ body }),
   });
 }

@@ -6,3 +6,4 @@ export * from './question-node';
 export * from './concept-graph';
 export * from './inquiry';
 export * from './voice';
+export * from './community';
