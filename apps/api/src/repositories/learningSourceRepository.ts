@@ -66,7 +66,7 @@ export async function ensureCuratedSourceExists(id: string): Promise<LearningSou
 
   if (isSupabaseAdminConfigured()) {
     const admin = getAdminClient();
-    await admin
+    const { error } = await admin
       .from('learning_sources')
       .upsert(
         {
@@ -77,9 +77,20 @@ export async function ensureCuratedSourceExists(id: string): Promise<LearningSou
           source_type: curated.sourceType,
           source_reference: curated.sourceReference,
           duration_minutes: curated.durationMinutes,
+          category: curated.category,
+          playlist_id: curated.playlistId,
+          playlist_title: curated.playlistTitle,
+          youtube_id: curated.youtubeId,
+          difficulty: curated.difficulty,
+          sequence_order: curated.sequenceOrder,
+          key_concepts: curated.keyConcepts,
         },
         { onConflict: 'id', ignoreDuplicates: true },
       );
+    // Without the row, creating the inquiry would fail later on the foreign key.
+    if (error) {
+      throw new Error(`Failed to add curated learning source ${id}: ${error.message}`);
+    }
   }
   return curated;
 }

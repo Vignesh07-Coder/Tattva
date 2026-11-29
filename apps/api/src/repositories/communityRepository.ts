@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { CommunityComment, CommunityPost } from '@tattva/contracts';
 import { getAdminClient, isSupabaseAdminConfigured } from '../integrations/supabase/client';
+import { ApiError } from '../types/api';
 import { createLearningSource } from './learningSourceRepository';
 
 interface CommunityPostRow {
@@ -27,6 +28,22 @@ interface CommunityCommentRow {
   author_name: string;
   body: string;
   created_at: string;
+}
+
+/**
+ * Community writes go through the service role only: browsers have no insert,
+ * update or delete policy (migration 20261129120000), so author names and spark
+ * counts are always set here. Callers pass identities from the verified token.
+ */
+function writeClient(): SupabaseClient {
+  if (!isSupabaseAdminConfigured()) {
+    throw new ApiError(
+      503,
+      'admin_database_not_configured',
+      'Set SUPABASE_SERVICE_ROLE_KEY in apps/api/.env.local to enable community writes.',
+    );
+  }
+  return getAdminClient();
 }
 
 function mapPost(
@@ -89,7 +106,6 @@ export async function listCommunityPosts(
 }
 
 export async function createCommunityPost(
-  client: SupabaseClient,
   input: {
     authorId: string;
     authorName: string;
@@ -103,22 +119,19 @@ export async function createCommunityPost(
     sourceUrl: string | null;
   },
 ): Promise<CommunityPost> {
+  const db = writeClient();
   // Also create a real `learning_sources` row so any Community post can be
   // forked directly into a Socratic Inquiry Workspace.
-  let learningSourceId: string | null = null;
-  if (isSupabaseAdminConfigured()) {
-    const source = await createLearningSource({
-      title: input.title,
-      description: input.subtitle,
-      content: input.contentMarkdown,
-      sourceType: 'document',
-      sourceReference: input.sourceUrl ?? `community/${input.category.toLowerCase().replace(/\s+/g, '-')}`,
-      durationMinutes: 30,
-    });
-    learningSourceId = source.id;
-  }
+  const source = await createLearningSource({
+    title: input.title,
+    description: input.subtitle,
+    content: input.contentMarkdown,
+    sourceType: 'document',
+    sourceReference: input.sourceUrl ?? `community/${input.category.toLowerCase().replace(/\s+/g, '-')}`,
+    durationMinutes: 30,
+  });
 
-  const { data, error } = await client
+  const { data, error } = await db
     .from('community_posts')
     .insert({
       author_id: input.authorId,
@@ -131,7 +144,7 @@ export async function createCommunityPost(
       highlights: input.highlights,
       content_markdown: input.contentMarkdown,
       source_url: input.sourceUrl,
-      learning_source_id: learningSourceId,
+      learning_source_id: source.id,
     })
     .select('*')
     .single();
@@ -144,37 +157,39 @@ export async function createCommunityPost(
 }
 
 export async function toggleCommunitySpark(
-  client: SupabaseClient,
   postId: string,
   userId: string,
 ): Promise<{ postId: string; sparksCount: number; starredByUser: boolean }> {
-  const { data: existing } = await client
+  const db = writeClient();
+  const { data: existing, error: readError } = await db
     .from('community_sparks')
     .select('post_id')
     .eq('post_id', postId)
     .eq('user_id', userId)
     .maybeSingle();
+  if (readError) throw new Error(`Failed to read spark: ${readError.message}`);
 
-  let starredByUser: boolean;
-  if (existing) {
-    await client.from('community_sparks').delete().eq('post_id', postId).eq('user_id', userId);
-    starredByUser = false;
-  } else {
-    await client.from('community_sparks').insert({ post_id: postId, user_id: userId });
-    starredByUser = true;
-  }
+  const starredByUser = !existing;
+  const { error: writeError } = existing
+    ? await db.from('community_sparks').delete().eq('post_id', postId).eq('user_id', userId)
+    : await db.from('community_sparks').insert({ post_id: postId, user_id: userId });
+  if (writeError) throw new Error(`Failed to toggle spark: ${writeError.message}`);
 
-  const db = isSupabaseAdminConfigured() ? getAdminClient() : client;
-  const { data: post } = await db
+  // Counted from the spark rows (not incremented), so concurrent toggles cannot drift it.
+  const { count, error: countError } = await db
+    .from('community_sparks')
+    .select('post_id', { count: 'exact', head: true })
+    .eq('post_id', postId);
+  if (countError) throw new Error(`Failed to count sparks: ${countError.message}`);
+
+  const sparksCount = count ?? 0;
+  const { error: updateError } = await db
     .from('community_posts')
-    .select('sparks_count')
-    .eq('id', postId)
-    .single();
+    .update({ sparks_count: sparksCount })
+    .eq('id', postId);
+  if (updateError) throw new Error(`Failed to update spark count: ${updateError.message}`);
 
-  const nextCount = Math.max(0, ((post as { sparks_count?: number } | null)?.sparks_count ?? 0) + (starredByUser ? 1 : -1));
-  await db.from('community_posts').update({ sparks_count: nextCount }).eq('id', postId);
-
-  return { postId, sparksCount: nextCount, starredByUser };
+  return { postId, sparksCount, starredByUser };
 }
 
 export async function listCommunityComments(
@@ -202,10 +217,9 @@ export async function listCommunityComments(
 }
 
 export async function createCommunityComment(
-  client: SupabaseClient,
   input: { postId: string; authorId: string; authorName: string; body: string },
 ): Promise<CommunityComment> {
-  const { data, error } = await client
+  const { data, error } = await writeClient()
     .from('community_comments')
     .insert({
       post_id: input.postId,

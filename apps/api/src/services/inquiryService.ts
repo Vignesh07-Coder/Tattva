@@ -1,8 +1,14 @@
-import type { CreateQuestionNodeRequest, Inquiry, InquiryDetail, QuestionNode } from '@tattva/contracts';
+import type { SupabaseClient } from '@supabase/supabase-js';
+import type {
+  CreateQuestionNodeRequest,
+  Inquiry,
+  InquiryDetail,
+  LearningSourceSummary,
+  QuestionNode,
+} from '@tattva/contracts';
 import { createRequestScopedClient, getAdminClient, isSupabaseAdminConfigured } from '../integrations/supabase/client';
 import { ApiError } from '../types/api';
 import { ensureCuratedSourceExists, findLearningSourceById } from '../repositories/learningSourceRepository';
-import { ensureLectureChapterContent } from './lectureChapterService';
 import {
   createInquiry as createInquiryRow,
   deleteInquiryById,
@@ -16,6 +22,10 @@ import { buildConceptPromptContext, buildGraphContext, formatGraphContext, Graph
 import { dropCyclicPrerequisites, resolveAgainstKnown } from './conceptExtraction';
 import { logger } from '../utils/logger';
 import type { ConceptGraph } from '@tattva/contracts';
+
+/** The two original demo sources, which also back inquiries on custom topics. */
+const ARENA_SOURCE_ID = '11111111-1111-4111-8111-111111111111';
+const ATTENTION_SOURCE_ID = '22222222-2222-4222-8222-222222222222';
 
 /** The concept layer is enrichment: failing to read it must not block a learner's question. */
 async function loadConceptGraphSafely(client: Parameters<typeof listConceptGraphForInquiry>[0], inquiryId: string): Promise<ConceptGraph> {
@@ -52,66 +62,64 @@ export async function createInquiryForUser(
     : createInquiryRow(client, userId, learningSourceId);
 }
 
+/**
+ * Picks the text an answer is grounded in. A lecture or community source the
+ * learner chose is used as it is. The two legacy demo sources also back
+ * inquiries on unrelated custom topics, so for those the topic decides.
+ */
+async function resolveSourceContext(
+  client: SupabaseClient,
+  source: LearningSourceSummary,
+  inquiryTitle: string | null,
+  question: string,
+): Promise<{ title: string; description: string; content: string }> {
+  if (source.id !== ARENA_SOURCE_ID && source.id !== ATTENTION_SOURCE_ID) {
+    return { title: source.title, description: source.description, content: source.content };
+  }
+
+  const title = inquiryTitle ?? '';
+  const mentions = (text: string, terms: string[]) =>
+    terms.some((term) => text.toLowerCase().includes(term));
+
+  const isTransformer =
+    mentions(question, ['transformer', 'vaswani', 'multi-head attention', 'self-attention']) ||
+    mentions(title, ['transformer', 'attention is all you need']);
+  const isArena =
+    mentions(question, ['arena', 'bump pointer']) ||
+    (mentions(question, ['allocator']) && mentions(question, ['malloc'])) ||
+    mentions(title, ['arena']);
+
+  if (isTransformer || isArena) {
+    const demoId = isTransformer ? ATTENTION_SOURCE_ID : ARENA_SOURCE_ID;
+    const demo = (await findLearningSourceById(client, demoId)) ?? source;
+    return { title: title || demo.title, description: demo.description, content: demo.content };
+  }
+
+  // Isolated, dedicated context for this specific technical inquiry
+  const topic = title || question.slice(0, 80);
+  return {
+    title: topic,
+    description: `First-principles technical analysis and systems mechanics for: ${topic}`,
+    content: `Domain: Computer Science, Software Engineering, AI & Systems Architecture.
+Topic: ${topic}
+Learner Question: ${question}
+
+Foundational Analysis:
+Analyze the fundamental mechanisms, algorithmic invariants, architectural trade-offs, and failure domains for ${topic}.
+All follow-up questions must be strictly, uniquely focused on ${topic}.`,
+  };
+}
+
 export async function createQuestionNodeForUser(
   accessToken: string, userId: string, inquiryId: string, input: CreateQuestionNodeRequest,
 ): Promise<QuestionNode> {
   const client = createRequestScopedClient(accessToken);
   const inquiry = await findInquiryByIdForUser(client, inquiryId, userId);
   if (!inquiry) throw new ApiError(404, 'inquiry_not_found', 'Inquiry not found');
-  let source = await findLearningSourceById(client, inquiry.learningSourceId);
+  const source = await findLearningSourceById(client, inquiry.learningSourceId);
   if (!source) throw new ApiError(404, 'learning_source_not_found', 'The inquiry references a missing learning source');
 
-  // Dynamic source resolution: Never force Memory Arena or Transformers as a static fallback for other topics.
-  // Resolve appropriate context based on the user's specific inquiry topic and question.
-  const qLower = input.question.toLowerCase();
-  const inqTitle = inquiry.title || '';
-  const inqTitleLower = inqTitle.toLowerCase();
-
-  const isTransformerQuestion =
-    (qLower.includes('transformer') || qLower.includes('vaswani') || qLower.includes('multi-head attention') || qLower.includes('self-attention')) ||
-    (inqTitleLower.includes('transformer') || inqTitleLower.includes('attention is all you need'));
-
-  const isArenaQuestion =
-    (qLower.includes('arena') || qLower.includes('bump pointer') || (qLower.includes('allocator') && qLower.includes('malloc'))) ||
-    inqTitleLower.includes('arena');
-
-  let effectiveTitle = inqTitle || source.title;
-  let effectiveDescription = source.description;
-  let effectiveContent = await ensureLectureChapterContent(source.id, source.content);
-
-  if (isTransformerQuestion) {
-    const attentionSource = await findLearningSourceById(client, '22222222-2222-4222-8222-222222222222');
-    effectiveTitle = inqTitle || attentionSource?.title || 'Attention Is All You Need: Transformers & Multi-Head Attention';
-    effectiveDescription =
-      attentionSource?.description ??
-      'The foundational 2017 paper by Vaswani et al. analyzing sequence modeling, recurrence elimination, and self-attention mechanisms.';
-    effectiveContent =
-      attentionSource?.content ??
-      `The Transformer is the first transduction model relying entirely on self-attention to compute representations of its input and output without using sequence-aligned RNNs or convolution.
-Multi-Head Attention allows the model to jointly attend to information from different representation subspaces at different positions.
-In the decoder, the self-attention sub-layer is modified to prevent positions from attending to subsequent positions. This masking, combined with the fact that output embeddings are offset by one position, ensures that predictions for position i can depend only on known outputs at positions less than i.`;
-  } else if (isArenaQuestion) {
-    const arenaSource = await findLearningSourceById(client, '11111111-1111-4111-8111-111111111111');
-    effectiveTitle = inqTitle || arenaSource?.title || 'Memory Arena Allocators: Design and Trade-offs';
-    effectiveDescription =
-      arenaSource?.description ??
-      'A dense walkthrough of arena/bump allocators, free-list strategies, and the fragmentation trade-offs systems engineers accept when they trade general-purpose malloc for a custom allocator.';
-    effectiveContent =
-      arenaSource?.content ??
-      `Arena allocation trades flexibility for throughput. Instead of tracking individual block metadata the way a general-purpose allocator does, an arena allocator reserves one contiguous region up front and satisfies allocations by advancing a single bump pointer. Freeing is batched: the whole arena is reset or released at once, never per-object.`;
-  } else {
-    // Isolated, dedicated context for this specific technical inquiry
-    const topicHeading = inqTitle || input.question.slice(0, 80);
-    effectiveTitle = topicHeading;
-    effectiveDescription = `First-principles technical analysis and systems mechanics for: ${topicHeading}`;
-    effectiveContent = `Domain: Computer Science, Software Engineering, AI & Systems Architecture.
-Topic: ${topicHeading}
-Learner Question: ${input.question}
-
-Foundational Analysis:
-Analyze the fundamental mechanisms, algorithmic invariants, architectural trade-offs, and failure domains for ${topicHeading}.
-All follow-up questions must be strictly, uniquely focused on ${topicHeading}.`;
-  }
+  const context = await resolveSourceContext(client, source, inquiry.title, input.question);
   const existingNodes = await listNodesForInquiry(client, inquiryId);
 
   if (input.selectedFollowUpId) {
@@ -149,9 +157,9 @@ All follow-up questions must be strictly, uniquely focused on ${topicHeading}.`;
     knownConcepts: conceptContext.knownConcepts,
     knownConceptSlugs: conceptContext.knownConceptSlugs,
     question: input.question,
-    sourceTitle: effectiveTitle,
-    sourceDescription: effectiveDescription,
-    sourceContent: effectiveContent,
+    sourceTitle: context.title,
+    sourceDescription: context.description,
+    sourceContent: context.content,
     researchMode: input.researchMode,
   });
   const admin = getAdminClient();
@@ -225,15 +233,13 @@ export async function getInquiryDetail(
     throw new ApiError(404, 'learning_source_not_found', 'The inquiry references a missing learning source');
   }
 
-  const [nodes, conceptGraph, enrichedContent] = await Promise.all([
+  const [nodes, conceptGraph] = await Promise.all([
     listNodesForInquiry(client, inquiry.id),
     loadConceptGraphSafely(client, inquiry.id),
-    ensureLectureChapterContent(source.id, source.content),
   ]);
 
   const tailoredSource = {
     ...source,
-    content: enrichedContent,
     title: inquiry.title || source.title,
   };
 
