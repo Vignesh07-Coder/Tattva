@@ -114,7 +114,7 @@ The learner's raw question text is interpolated into the prompt sent to Sarvam. 
 Covered in §4. No Sarvam output reaches the database or the frontend without passing the dedicated Sarvam-response Zod schema (shape, follow-up count, boolean fields). A validation failure is a handled error path (§7), not a silent pass-through with defaults invented by the backend.
 
 ### 6.8 Rate limiting
-Every Sarvam-calling route (`POST /inquiries/:id/nodes`, `POST /question-nodes/:id/trap-attempts`, `POST /voice/ask`, `POST /inquiries/:id/connections/discover`) passes three layers, in this order:
+Every Sarvam-calling route (`POST /inquiries/:id/nodes`, `POST /question-nodes/:id/trap-attempts`, `POST /voice/ask`, `POST /inquiries/:id/connections/discover`, `POST /community/ingest`) passes three layers, in this order. Community ingestion uses the question quota. Lecture chapters are generated offline (`scripts/enrich-nptel-chapters.ts`), never inside a request:
 
 1. **Per-IP burst** (`middleware/rateLimit.ts`, before auth): 30 requests/minute per client IP across these routes. `trust proxy` is set to one hop so `req.ip` is the real client.
 2. **Per-user burst** (after auth): questions 5/min anonymous, 8/min signed in; trap answers 8/12; voice 3/5; connection searches 2/4. In-memory, per API instance.
@@ -128,6 +128,8 @@ Every Sarvam-calling route (`POST /inquiries/:id/nodes`, `POST /question-nodes/:
 | Connection searches (`POST /inquiries/:id/connections/discover`) | 10 | 30 |
 
 A global ceiling, `AI_DAILY_GLOBAL_LIMIT` (default 5000 requests/day, all kinds), blocks everyone once reached; it is the hard cost cap. Responses: `429 rate_limited` (with `Retry-After`), `429 daily_quota_exceeded`, `429 service_at_capacity`. If the quota check itself fails, production returns `503 quota_unavailable` (fail closed); development skips it with a warning. Request bodies are capped at 100 KB except `/voice/ask` (15 MB audio); questions are capped at 3000 characters (1000 in the in-workspace composer).
+
+Community posts, comments and sparks share a separate per-user burst cap (10/min anonymous, 20/min signed in). Ingesting a URL goes through `utils/safeFetch.ts`: only public addresses on default ports, checked at DNS resolution and again on every redirect, with response size and time limits.
 
 ### 6.9 Stamina manipulation prevention
 - Client never supplies `base_points`, `multiplier`, or `final_points` — the Stamina service computes all three server-side from the persisted `research_mode` state and the configured point table ([DATABASE.md §6](DATABASE.md#6-pending-product-decisions-do-not-guess)).

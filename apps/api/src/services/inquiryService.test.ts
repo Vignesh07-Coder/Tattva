@@ -218,3 +218,31 @@ describe('createQuestionNodeForUser learning-path context', () => {
     expect(created.id).toBe(NEW_ID);
   });
 });
+
+describe('createQuestionNodeForUser source grounding', () => {
+  const NEW_ID = '00000000-0000-4000-8000-000000000004';
+
+  async function askAbout(sourceId: string, question: string) {
+    findInquiryByIdForUser.mockResolvedValue({ id: 'inq-1', userId: 'user-1', learningSourceId: sourceId, title: 'My heading', createdAt: 'now', updatedAt: 'now' });
+    findLearningSourceById.mockResolvedValue({ ...SOURCE, id: sourceId, title: 'Source title', description: 'desc', content: 'source text' });
+    listNodesForInquiry.mockResolvedValueOnce([]).mockResolvedValueOnce([{ id: NEW_ID }]);
+    generateQuestionNode.mockResolvedValue({ explanation: 'e', followUps: ['a', 'b', 'c'], isTrap: false, trapMetadata: null, conceptExtraction: NO_CONCEPTS });
+    createNodeAtomically.mockResolvedValue(NEW_ID);
+    await createQuestionNodeForUser('token', 'user-1', 'inq-1', { question, researchMode: false });
+    return generateQuestionNode.mock.calls[0]![0] as { sourceTitle: string; sourceContent: string };
+  }
+
+  it('grounds a chosen lecture in its own text, even when the question names a demo topic', async () => {
+    const call = await askAbout('10000000-0000-4000-8000-000000000053', 'How does self-attention relate to kernels?');
+
+    expect(call).toMatchObject({ sourceTitle: 'Source title', sourceContent: 'source text' });
+    expect(findLearningSourceById).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps the topic-specific context for custom questions on a legacy demo source', async () => {
+    const call = await askAbout('11111111-1111-4111-8111-111111111111', 'What is a B-tree?');
+
+    expect(call.sourceTitle).toBe('My heading');
+    expect(call.sourceContent).toContain('Topic: My heading');
+  });
+});

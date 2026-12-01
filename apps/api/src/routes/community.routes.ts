@@ -13,6 +13,7 @@ import {
 } from '@tattva/contracts';
 import { requireAuth } from '../middleware/auth.middleware';
 import { limitAiBurst, limitAiRequestsByIp } from '../middleware/rateLimit';
+import { requireAiQuota } from '../middleware/aiQuota';
 import { createRequestScopedClient } from '../integrations/supabase/client';
 import { ApiError } from '../types/api';
 import { ingestCommunityContent } from '../services/communityIngestionService';
@@ -28,6 +29,9 @@ const postIdParamsSchema = z.object({ postId: z.string().uuid() });
 
 export const communityRouter = Router();
 
+/** Burst cap shared by every community write (posts, comments, sparks). */
+const limitCommunityWrites = limitAiBurst('community_write', { anonymous: 10, signedIn: 20 });
+
 communityRouter.get('/posts', requireAuth, async (req, res) => {
   if (!req.auth) throw new ApiError(401, 'missing_token', 'Authentication required');
   const client = createRequestScopedClient(req.auth.accessToken);
@@ -39,7 +43,10 @@ communityRouter.post(
   '/ingest',
   limitAiRequestsByIp,
   requireAuth,
-  limitAiBurst('question', { anonymous: 5, signedIn: 10 }),
+  limitAiBurst('question', { anonymous: 5, signedIn: 8 }),
+  // Ingestion calls Sarvam, so it spends one unit of the daily question quota
+  // and counts towards the global daily cap.
+  requireAiQuota('question'),
   async (req, res) => {
     if (!req.auth) throw new ApiError(401, 'missing_token', 'Authentication required');
     const body = ingestCommunityRequestSchema.parse(req.body);
@@ -48,13 +55,12 @@ communityRouter.post(
   },
 );
 
-communityRouter.post('/posts', requireAuth, async (req, res) => {
+communityRouter.post('/posts', requireAuth, limitCommunityWrites, async (req, res) => {
   if (!req.auth) throw new ApiError(401, 'missing_token', 'Authentication required');
   const body = createCommunityPostRequestSchema.parse(req.body);
-  const client = createRequestScopedClient(req.auth.accessToken);
   const authorName = req.auth.isAnonymous ? 'Anonymous Researcher' : 'Tattva Member';
   const authorHandle = `@user_${req.auth.userId.slice(0, 6)}`;
-  const created = await createCommunityPost(client, {
+  const created = await createCommunityPost({
     authorId: req.auth.userId,
     authorName,
     authorHandle,
@@ -69,11 +75,10 @@ communityRouter.post('/posts', requireAuth, async (req, res) => {
   res.status(201).json(communityPostResponseSchema.parse({ data: created }));
 });
 
-communityRouter.post('/posts/:postId/spark', requireAuth, async (req, res) => {
+communityRouter.post('/posts/:postId/spark', requireAuth, limitCommunityWrites, async (req, res) => {
   if (!req.auth) throw new ApiError(401, 'missing_token', 'Authentication required');
   const { postId } = postIdParamsSchema.parse(req.params);
-  const client = createRequestScopedClient(req.auth.accessToken);
-  const result = await toggleCommunitySpark(client, postId, req.auth.userId);
+  const result = await toggleCommunitySpark(postId, req.auth.userId);
   res.status(200).json(sparkCommunityPostResponseSchema.parse({ data: result }));
 });
 
@@ -85,13 +90,12 @@ communityRouter.get('/posts/:postId/comments', requireAuth, async (req, res) => 
   res.status(200).json(listCommunityCommentsResponseSchema.parse({ data: comments }));
 });
 
-communityRouter.post('/posts/:postId/comments', requireAuth, async (req, res) => {
+communityRouter.post('/posts/:postId/comments', requireAuth, limitCommunityWrites, async (req, res) => {
   if (!req.auth) throw new ApiError(401, 'missing_token', 'Authentication required');
   const { postId } = postIdParamsSchema.parse(req.params);
   const body = createCommunityCommentRequestSchema.parse(req.body);
-  const client = createRequestScopedClient(req.auth.accessToken);
   const authorName = req.auth.isAnonymous ? 'Anonymous Researcher' : 'Tattva Member';
-  const created = await createCommunityComment(client, {
+  const created = await createCommunityComment({
     postId,
     authorId: req.auth.userId,
     authorName,

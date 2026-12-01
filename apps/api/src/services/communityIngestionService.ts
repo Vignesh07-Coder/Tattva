@@ -1,25 +1,10 @@
 import { env } from '../config/env';
 import { ApiError } from '../types/api';
+import { SafeFetchError, safeFetchText } from '../utils/safeFetch';
 import type { CommunityCategory } from '@tattva/contracts';
 
 const endpoint = 'https://api.sarvam.ai/v1/chat/completions';
 const model = 'sarvam-105b';
-
-function isBlockedHostname(hostname: string): boolean {
-  const h = hostname.toLowerCase();
-  if (h === 'localhost' || h === '127.0.0.1' || h === '0.0.0.0' || h === '::1' || h.endsWith('.local')) {
-    return true;
-  }
-  // Block private IPv4 ranges (10.x, 172.16-31.x, 192.168.x, 169.254.x)
-  const ipv4 = h.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
-  if (ipv4) {
-    const [a, b] = [Number(ipv4[1]), Number(ipv4[2])];
-    if (a === 10 || a === 127 || a === 0 || (a === 169 && b === 254) || (a === 192 && b === 168) || (a === 172 && b >= 16 && b <= 31)) {
-      return true;
-    }
-  }
-  return false;
-}
 
 function stripHtmlToText(html: string): string {
   return html
@@ -40,37 +25,16 @@ function stripHtmlToText(html: string): string {
 }
 
 export async function fetchUrlContent(urlString: string): Promise<string> {
-  let parsed: URL;
+  let page: Awaited<ReturnType<typeof safeFetchText>>;
   try {
-    parsed = new URL(urlString);
-  } catch {
-    throw new ApiError(400, 'invalid_url', 'Please provide a valid http or https URL.');
+    page = await safeFetchText(urlString);
+  } catch (error) {
+    if (!(error instanceof SafeFetchError)) throw error;
+    if (error.code === 'fetch_failed') throw new ApiError(502, 'url_fetch_failed', error.message);
+    throw new ApiError(400, error.code, error.message);
   }
 
-  if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
-    throw new ApiError(400, 'invalid_url', 'Only http and https URLs are supported.');
-  }
-  if (isBlockedHostname(parsed.hostname)) {
-    throw new ApiError(400, 'blocked_url', 'Private or local network URLs cannot be ingested.');
-  }
-
-  let res: Response;
-  try {
-    res = await fetch(parsed.toString(), {
-      headers: { 'User-Agent': 'Tattva-Ingestion/1.0' },
-      signal: AbortSignal.timeout(15_000),
-    });
-  } catch {
-    throw new ApiError(502, 'url_fetch_failed', 'Could not reach the provided URL.');
-  }
-
-  if (!res.ok) {
-    throw new ApiError(502, 'url_fetch_failed', `Target URL returned status ${res.status}.`);
-  }
-
-  const raw = await res.text();
-  const contentType = res.headers.get('content-type') || '';
-  const cleaned = contentType.includes('html') ? stripHtmlToText(raw) : raw.trim();
+  const cleaned = page.contentType.includes('html') ? stripHtmlToText(page.body) : page.body.trim();
   if (cleaned.length < 40) {
     throw new ApiError(422, 'empty_source', 'Not enough readable text could be extracted from that URL.');
   }
@@ -91,7 +55,7 @@ export async function ingestCommunityContent(input: {
   contentMarkdown: string;
   sourceUrl: string | null;
 }> {
-  let contentText = '';
+  let contentText: string;
   let sourceUrl: string | null = null;
 
   if (input.mode === 'url') {

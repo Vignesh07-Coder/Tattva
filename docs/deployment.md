@@ -11,6 +11,10 @@ The API is built locally so Vercel never compiles the workspace TypeScript packa
 
 Current production URLs: web <https://tattva-web-sepia.vercel.app>, API <https://tattva-api.vercel.app>.
 
+**GitHub pushes also trigger builds.** Both projects are connected to the repository. The API's Git build fails (`No entrypoint found`) because the project builds from the repo root with no build command, so **the API only updates through the CLI steps below**. A push can therefore leave a new website talking to an old API: deploy the API whenever `apps/api` or `packages/` changes.
+
+Apply new database migrations (`npx supabase db push`) as their header comments direct. `20261129120000_community_server_writes.sql` goes **after** the API deploy.
+
 ## Limits on Vercel (accepted trade-offs)
 
 - **Request body cap 4.5 MB.** Voice questions above ~1–2 minutes of audio are rejected by the platform before reaching the API's 15 MB limit (`docs/ARCHITECTURE.md` §6.8).

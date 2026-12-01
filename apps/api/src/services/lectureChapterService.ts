@@ -1,6 +1,6 @@
 import { env } from '../config/env';
 import { NPTEL_CURRICULUM_SOURCES } from '../data/nptelCurriculum';
-import { getAdminClient, isSupabaseAdminConfigured } from '../integrations/supabase/client';
+import { getAdminClient } from '../integrations/supabase/client';
 import { logger } from '../utils/logger';
 
 const endpoint = 'https://api.sarvam.ai/v1/chat/completions';
@@ -168,61 +168,44 @@ FORMATTING RULES:
   return content.trim();
 }
 
-const inFlightEnrichments = new Map<string, Promise<string>>();
+export type ChapterResult =
+  | { status: 'generated'; content: string; usedTranscript: boolean }
+  | { status: 'not_curated' | 'no_transcript' | 'empty' };
 
 /**
- * Ensures a curated NPTEL lecture's `learning_sources.content` has a full
- * textbook chapter, synthesizing and caching it in Supabase if it is still a stub.
+ * Generates a curated lecture's textbook chapter and saves it to
+ * `learning_sources.content`. Run offline (scripts/enrich-nptel-chapters.ts),
+ * never inside a request: it takes longer than the API's time limit and spends
+ * Sarvam credits outside the daily quotas.
+ *
+ * Without a transcript the chapter would be written from the title and summary
+ * alone, so that needs an explicit opt-in.
  */
-export async function ensureLectureChapterContent(
+export async function generateLectureChapter(
   learningSourceId: string,
-  currentContent: string,
-): Promise<string> {
-  if (!isStubLectureContent(currentContent)) {
-    return currentContent;
-  }
-
+  options: { allowWithoutTranscript?: boolean } = {},
+): Promise<ChapterResult> {
   const curated = NPTEL_CURRICULUM_SOURCES.find((s) => s.id === learningSourceId);
-  if (!curated || !curated.youtubeId) {
-    return currentContent;
-  }
+  if (!curated || !curated.youtubeId) return { status: 'not_curated' };
 
-  const existingPromise = inFlightEnrichments.get(learningSourceId);
-  if (existingPromise) {
-    return existingPromise;
-  }
+  const transcript = await fetchYoutubeTranscript(curated.youtubeId);
+  if (!transcript && !options.allowWithoutTranscript) return { status: 'no_transcript' };
 
-  const task = (async () => {
-    try {
-      const transcript = await fetchYoutubeTranscript(curated.youtubeId!);
-      const chapter = await synthesizeTextbookChapter({
-        title: curated.title,
-        description: curated.description,
-        category: curated.category,
-        playlistTitle: curated.playlistTitle,
-        difficulty: curated.difficulty,
-        transcript,
-      });
+  const chapter = await synthesizeTextbookChapter({
+    title: curated.title,
+    description: curated.description,
+    category: curated.category,
+    playlistTitle: curated.playlistTitle,
+    difficulty: curated.difficulty,
+    transcript,
+  });
+  if (!chapter) return { status: 'empty' };
 
-      if (!chapter) return currentContent;
+  const { error } = await getAdminClient()
+    .from('learning_sources')
+    .update({ content: chapter })
+    .eq('id', learningSourceId);
+  if (error) throw new Error(`Failed to save chapter for ${learningSourceId}: ${error.message}`);
 
-      curated.content = chapter;
-      if (isSupabaseAdminConfigured()) {
-        const admin = getAdminClient();
-        await admin
-          .from('learning_sources')
-          .update({ content: chapter })
-          .eq('id', learningSourceId);
-      }
-      return chapter;
-    } catch (err) {
-      logger.warn({ err, learningSourceId }, 'Lecture chapter enrichment failed; keeping existing content');
-      return currentContent;
-    } finally {
-      inFlightEnrichments.delete(learningSourceId);
-    }
-  })();
-
-  inFlightEnrichments.set(learningSourceId, task);
-  return task;
+  return { status: 'generated', content: chapter, usedTranscript: transcript !== null };
 }

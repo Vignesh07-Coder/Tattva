@@ -144,6 +144,10 @@ Same migration. Primary key `(inquiry_id, concept_a, concept_b)` with `concept_a
 
 **PREREQUISITE_OF stays acyclic.** Both write paths drop a prerequisite edge that would close a cycle before calling the RPCs (`dropCyclicPrerequisites`, `planPredictedEdges` → `acceptAcyclic`).
 
+### 3.10 Community (`community_posts`, `community_comments`, `community_sparks`)
+
+Migrations `20261127130000_community_ingestion.sql` and `20261129120000_community_server_writes.sql`. Posts and comments are readable by everyone; a user reads only their own sparks. **No browser writes:** the API writes with the service role after verifying the caller, and sets author names and spark counts itself. Each published post also creates a `learning_sources` row so it can start an inquiry. Curated NPTEL lectures are added to `learning_sources` on first use (migration `20261127120000_nptel_curriculum_sources.sql`, which also lowers the minimum duration to 1 minute).
+
 ## 4. `trap_metadata` shape (Proposed, pending UX finalization)
 
 ```json
