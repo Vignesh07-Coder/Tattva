@@ -65,6 +65,9 @@ export function Workspace({
   const [activeMobileScreen, setActiveMobileScreen] = useState<'source' | 'inquiry'>(
     initialNodes.length > 0 ? 'inquiry' : 'source',
   );
+  // The learner's heading names the inquiry; `source.title` names the source.
+  const inquiryHeading =
+    inquiries?.find((i) => i.id === inquiryId)?.title || source.title || 'Inquiry';
   const [trapSubmissions, setTrapSubmissions] = useState<Record<string, TrapSubmissionState>>({});
   const [trapFeedback, setTrapFeedback] = useState<Record<string, string>>({});
   const [retryPayload, setRetryPayload] = useState<{ question: string; parentNodeId: string | null; selectedFollowUpId: string | null } | null>(null);
@@ -188,7 +191,7 @@ export function Workspace({
             >
               <GitBranch className="w-3.5 h-3.5 shrink-0 text-fg-muted" />
               <span className="max-w-[180px] truncate font-medium">
-                {inquiries.find((i) => i.id === inquiryId)?.title || source.title || 'Inquiry'}
+                {inquiryHeading}
               </span>
               <span className="shrink-0 rounded bg-surface-3 px-1.5 font-mono text-xs font-bold text-fg-muted">
                 {inquiries.length}
@@ -411,8 +414,8 @@ export function Workspace({
       <ShareGraphModal
         isOpen={isShareModalOpen}
         onClose={() => setIsShareModalOpen(false)}
-        title={source.title}
-        rootTopic={source.title}
+        title={inquiryHeading}
+        rootTopic={inquiryHeading}
         nodeCount={nodes.length}
         shareUrl={
           typeof window !== 'undefined'

@@ -1,9 +1,7 @@
-import type { SupabaseClient } from '@supabase/supabase-js';
 import type {
   CreateQuestionNodeRequest,
   Inquiry,
   InquiryDetail,
-  LearningSourceSummary,
   QuestionNode,
 } from '@tattva/contracts';
 import { createRequestScopedClient, getAdminClient, isSupabaseAdminConfigured } from '../integrations/supabase/client';
@@ -21,11 +19,12 @@ import { generateQuestionNode, evaluateTrap } from '../integrations/sarvam/clien
 import { buildConceptPromptContext, buildGraphContext, formatGraphContext, GraphContextError } from './graphContext';
 import { dropCyclicPrerequisites, resolveAgainstKnown } from './conceptExtraction';
 import { logger } from '../utils/logger';
+import { resolveSourceForInquiry } from './sourceContext';
 import type { ConceptGraph } from '@tattva/contracts';
 
-/** The two original demo sources, which also back inquiries on custom topics. */
-const ARENA_SOURCE_ID = '11111111-1111-4111-8111-111111111111';
-const ATTENTION_SOURCE_ID = '22222222-2222-4222-8222-222222222222';
+/** What the model is told when a topic has no source text. */
+const NO_SOURCE_PROMPT =
+  'No source material is attached to this topic. Answer from established knowledge of the field. Do not claim that any source supports the answer.';
 
 /** The concept layer is enrichment: failing to read it must not block a learner's question. */
 async function loadConceptGraphSafely(client: Parameters<typeof listConceptGraphForInquiry>[0], inquiryId: string): Promise<ConceptGraph> {
@@ -62,54 +61,6 @@ export async function createInquiryForUser(
     : createInquiryRow(client, userId, learningSourceId);
 }
 
-/**
- * Picks the text an answer is grounded in. A lecture or community source the
- * learner chose is used as it is. The two legacy demo sources also back
- * inquiries on unrelated custom topics, so for those the topic decides.
- */
-async function resolveSourceContext(
-  client: SupabaseClient,
-  source: LearningSourceSummary,
-  inquiryTitle: string | null,
-  question: string,
-): Promise<{ title: string; description: string; content: string }> {
-  if (source.id !== ARENA_SOURCE_ID && source.id !== ATTENTION_SOURCE_ID) {
-    return { title: source.title, description: source.description, content: source.content };
-  }
-
-  const title = inquiryTitle ?? '';
-  const mentions = (text: string, terms: string[]) =>
-    terms.some((term) => text.toLowerCase().includes(term));
-
-  const isTransformer =
-    mentions(question, ['transformer', 'vaswani', 'multi-head attention', 'self-attention']) ||
-    mentions(title, ['transformer', 'attention is all you need']);
-  const isArena =
-    mentions(question, ['arena', 'bump pointer']) ||
-    (mentions(question, ['allocator']) && mentions(question, ['malloc'])) ||
-    mentions(title, ['arena']);
-
-  if (isTransformer || isArena) {
-    const demoId = isTransformer ? ATTENTION_SOURCE_ID : ARENA_SOURCE_ID;
-    const demo = (await findLearningSourceById(client, demoId)) ?? source;
-    return { title: title || demo.title, description: demo.description, content: demo.content };
-  }
-
-  // Isolated, dedicated context for this specific technical inquiry
-  const topic = title || question.slice(0, 80);
-  return {
-    title: topic,
-    description: `First-principles technical analysis and systems mechanics for: ${topic}`,
-    content: `Domain: Computer Science, Software Engineering, AI & Systems Architecture.
-Topic: ${topic}
-Learner Question: ${question}
-
-Foundational Analysis:
-Analyze the fundamental mechanisms, algorithmic invariants, architectural trade-offs, and failure domains for ${topic}.
-All follow-up questions must be strictly, uniquely focused on ${topic}.`,
-  };
-}
-
 export async function createQuestionNodeForUser(
   accessToken: string, userId: string, inquiryId: string, input: CreateQuestionNodeRequest,
 ): Promise<QuestionNode> {
@@ -119,8 +70,9 @@ export async function createQuestionNodeForUser(
   const source = await findLearningSourceById(client, inquiry.learningSourceId);
   if (!source) throw new ApiError(404, 'learning_source_not_found', 'The inquiry references a missing learning source');
 
-  const context = await resolveSourceContext(client, source, inquiry.title, input.question);
   const existingNodes = await listNodesForInquiry(client, inquiryId);
+  const rootQuestion = existingNodes.find((node) => node.parentNodeId === null)?.userQuestion ?? input.question;
+  const context = await resolveSourceForInquiry(client, source, inquiry.title, rootQuestion);
 
   if (input.selectedFollowUpId) {
     const parent = existingNodes.find((node) => node.id === input.parentNodeId);
@@ -159,7 +111,8 @@ export async function createQuestionNodeForUser(
     question: input.question,
     sourceTitle: context.title,
     sourceDescription: context.description,
-    sourceContent: context.content,
+    // Placeholder text is not a source, so the model is told there is none.
+    sourceContent: context.textStatus === 'none' ? NO_SOURCE_PROMPT : context.content,
     researchMode: input.researchMode,
   });
   const admin = getAdminClient();
@@ -238,12 +191,11 @@ export async function getInquiryDetail(
     loadConceptGraphSafely(client, inquiry.id),
   ]);
 
-  const tailoredSource = {
-    ...source,
-    title: inquiry.title || source.title,
-  };
+  const rootQuestion = nodes.find((node) => node.parentNodeId === null)?.userQuestion ?? '';
+  // The source keeps its own title: the inquiry heading is not the source's name.
+  const learningSource = await resolveSourceForInquiry(client, source, inquiry.title, rootQuestion);
 
-  return { id: inquiry.id, learningSource: tailoredSource, nodes, conceptGraph };
+  return { id: inquiry.id, learningSource, nodes, conceptGraph };
 }
 
 export async function deleteInquiryForUser(

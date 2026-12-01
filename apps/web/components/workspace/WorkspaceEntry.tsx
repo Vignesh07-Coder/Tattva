@@ -129,17 +129,15 @@ export function WorkspaceEntry() {
         ...n,
         status: 'ready' as const,
       }));
-      const activeInq = inquiries.find((i) => i.id === inquiryId);
-      const sourceTitle = activeInq?.title || detail.data.learningSource.title;
-
       setWorkspaceData({
         source: {
           id: detail.data.learningSource.id,
-          title: sourceTitle,
+          title: detail.data.learningSource.title,
           description: detail.data.learningSource.description,
           sourceType: detail.data.learningSource.sourceType,
           sourceReference: detail.data.learningSource.sourceReference,
           durationMinutes: detail.data.learningSource.durationMinutes,
+          textStatus: detail.data.learningSource.textStatus,
         },
         content: detail.data.learningSource.content,
         nodes,

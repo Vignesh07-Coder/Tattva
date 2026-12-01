@@ -10,6 +10,7 @@ import {
   buildLinkVerificationUserMessage,
   buildQuestionNodeSystemPrompt,
   buildQuestionNodeUserMessage,
+  buildVoiceSystemPrompt,
   countWords,
   isRefusal,
   normalizeExplanation,
@@ -479,15 +480,7 @@ export async function voiceAssistantPipeline(
   }
 
   // 2. Build educational conversation context
-  const systemPrompt = `You are Tattva's intelligent, multilingual educational voice tutor.
-Speak naturally and concisely (around 2 to 4 sentences, max 80 words) so it is clear and comfortable for the student to listen to.
-IMPORTANT: Respond in the EXACT SAME LANGUAGE and style (e.g. Hindi, Hinglish, Tamil, Telugu, Kannada, Malayalam, Bengali, English) that the learner used.
-If technical terms are discussed, use the term clearly with an intuitive explanation.
-Always answer the student's question directly, accurately, and thoroughly. If the question asks about a topic outside the provided source material, answer their question directly using your broad computer science and AI knowledge without any refusal or source mismatch disclaimer.
-${sourceContext ? `Relevant source reference:
-Title: ${sourceContext.title}
-Context:
-${sourceContext.content.slice(0, 4000)}` : ''}`;
+  const systemPrompt = buildVoiceSystemPrompt(sourceContext);
 
   const messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }> = [
     { role: 'system', content: systemPrompt },

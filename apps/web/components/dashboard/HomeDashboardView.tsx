@@ -112,7 +112,7 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
 
               const isConfirming = confirmDeleteId === inquiry.id;
               const isDeleting = deletingId === inquiry.id;
-              const isConquered = conqueredInquiryIds.includes(inquiry.id);
+              const trapsResolved = conqueredInquiryIds.includes(inquiry.id);
 
               return (
                 <div
@@ -129,11 +129,11 @@ export const HomeDashboardView: React.FC<HomeDashboardViewProps> = ({
                       <span className="font-mono text-xs text-fg-muted">
                         {formattedDate}
                       </span>
-                      {isConquered && (
+                      {trapsResolved && (
                         <>
                           <span className="text-fg-muted text-xs">·</span>
                           <span className="font-mono text-xs text-live ">
-                            Conquered
+                            Traps resolved
                           </span>
                         </>
                       )}

@@ -26,7 +26,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: 'Tattva',
-  description: 'Friction is the product. The immutable ledger of human cognitive labor.',
+  description: 'An early-stage platform for exploring technical knowledge, one question at a time.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

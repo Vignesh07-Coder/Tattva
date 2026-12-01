@@ -91,27 +91,18 @@ function computeStreakDays(createdAtTimestamps: string[]): number {
 }
 
 /**
- * An inquiry counts as "conquered" (Tattva PRD §6, scaled down from the full
- * Boss Fight/badge system) once its root question has been asked and every
- * trap raised along the way has been resolved — i.e. nothing is currently
- * blocking further progress on it.
+ * Inquiries where at least one trap was raised and every one was resolved.
+ * This is all the data shows: it is not a measure of mastery. An inquiry that
+ * never raised a trap is not listed.
  */
-function computeConqueredInquiryIds(nodes: NodeForStamina[]): string[] {
-  const byInquiry = new Map<string, NodeForStamina[]>();
+export function computeTrapsResolvedInquiryIds(nodes: NodeForStamina[]): string[] {
+  const allResolved = new Map<string, boolean>();
   for (const node of nodes) {
-    const bucket = byInquiry.get(node.inquiryId) ?? [];
-    bucket.push(node);
-    byInquiry.set(node.inquiryId, bucket);
+    if (!node.isTrap) continue;
+    const resolvedSoFar = allResolved.get(node.inquiryId) ?? true;
+    allResolved.set(node.inquiryId, resolvedSoFar && Boolean(node.trapResolvedAt));
   }
-
-  const conquered: string[] = [];
-  for (const [inquiryId, inquiryNodes] of byInquiry) {
-    const hasRoot = inquiryNodes.some((node) => node.parentNodeId === null);
-    const hasUnresolvedTrap = inquiryNodes.some((node) => node.isTrap && !node.trapResolvedAt);
-    if (hasRoot && !hasUnresolvedTrap) conquered.push(inquiryId);
-  }
-
-  return conquered;
+  return [...allResolved].filter(([, resolved]) => resolved).map(([inquiryId]) => inquiryId);
 }
 
 /**
@@ -119,7 +110,7 @@ function computeConqueredInquiryIds(nodes: NodeForStamina[]): string[] {
  * the caller's own node history for events not yet in the append-only
  * ledger and writes them (admin client, only after RLS has already scoped
  * every node to this user), then returns balance/history plus the derived
- * streak and per-inquiry "conquered" signals in one response.
+ * streak and per-inquiry "traps resolved" signals in one response.
  *
  * If the admin client isn't configured, awarding is skipped (no new ledger
  * entries can be written) but the read side and the derived signals still
@@ -142,6 +133,7 @@ export async function syncStaminaForUser(
   return {
     ...stamina,
     streakDays: computeStreakDays(nodes.map((node) => node.createdAt)),
-    conqueredInquiryIds: computeConqueredInquiryIds(nodes),
+    // The field name predates the "traps resolved" meaning; kept so web and API can deploy separately.
+    conqueredInquiryIds: computeTrapsResolvedInquiryIds(nodes),
   };
 }
