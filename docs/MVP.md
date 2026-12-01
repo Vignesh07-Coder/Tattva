@@ -1,0 +1,125 @@
+# Tattva MVP: Mathematics in depth
+
+Release scope for the current stage. Status: **agreed direction, not yet built**, except where "Today" says otherwise. Rules for building it are in [CLAUDE.md](../CLAUDE.md).
+
+## 1. Goal
+
+A learner can study a mathematics topic from verbatim, licensed source material, ask questions about it, and check every answer against that material.
+
+- **User:** a learner preparing for GATE Data Science and AI (DA) who wants to continue into machine-learning research.
+- **Subject:** mathematics, from GATE level to research depth. Other subjects (operating systems, databases and more) later reuse the same pipeline.
+- **Team:** one person, so each step is small and proven before the next.
+
+## 2. Promise and limit
+
+- Library content (definitions, theorems, proofs, examples, exercises) is shown verbatim from licensed sources. It is never AI-generated.
+- Standard material is available before the learner asks anything, with no model call.
+- AI answers cite retrieved source blocks, or say the sources do not cover the question.
+- AI text is labelled and kept apart from source text.
+- **We do not promise zero AI error.** We measure it and report it. A citation check proves a block was retrieved, not that it supports the sentence.
+
+## 3. Today
+
+- 137 curated NPTEL lectures (89 "Maths for ML", 48 Computer Organization and Architecture) play in the app. Their source text is a placeholder, so answers come from model knowledge.
+- The "Workspaces" and "Masterclass" tabs show the same lecture list.
+- Inquiry trees, concept graph, server-side AI quotas and voice work as built under the earlier PRD.
+- There are no source blocks, topic pages, exam checklists, citations or equation rendering suited to source text.
+
+## 4. Product shape
+
+One library, many views. Each topic and its source content exist once; exams are checklists that point at topics.
+
+```
+Subject -> Topic (with prerequisites)
+             |-- source blocks: definition, theorem, proof, example, exercise
+             |-- lectures
+Exam (GATE DA 2027) -> list of topic links
+```
+
+| Tab | Purpose |
+|---|---|
+| Overview | The learner's inquiries |
+| Knowledge Graph | The inquiry workspace |
+| Workspaces | All topics, filtered by Subject, Topic and Level; Masterclass is merged into it |
+| Exams | Official syllabus checklists; each entry opens the shared topic page. GATE DA first |
+| Community | Kept, no new features. Publishing must respect source rights (CLAUDE.md §3) |
+
+**Topic page:** prerequisites, source blocks with attribution and licence, related lectures, and questions with citations.
+
+**Coverage status** is computed from reviewed data, never typed by hand:
+
+- **Ready:** every required block is published and reviewed.
+- **Partial:** some are.
+- **No source yet:** none are.
+
+## 5. Syllabus scope
+
+Reference: [GATE 2027 DA syllabus](https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/DA_GATE2027_Syllabus.pdf). Show the year and link in the app.
+
+| Order | DA section | Topics |
+|---|---|---|
+| 1 | Linear Algebra | Vector spaces, subspaces; linear dependence and independence; matrices, including projection, orthogonal, idempotent and partition matrices and their properties; quadratic forms; systems of linear equations, Gaussian elimination; eigenvalues, eigenvectors; determinant, rank, nullity; projections; LU and singular value decomposition |
+| 2 | Probability and Statistics | As listed in the syllabus |
+| 3 | Calculus and Optimization | Single-variable limits, continuity, differentiability, Taylor series, maxima, minima, optimization |
+
+The other four DA sections show "No source yet". Research depth needs topics beyond DA, such as multivariable calculus and optimization. GATE CS follows after its syllabus has been read.
+
+## 6. Sources
+
+A source is imported only after its licence is confirmed **on the source itself** and recorded with author, version, official link and checksum.
+
+| Source | Planned use | Licence as checked on 2026-12-01 |
+|---|---|---|
+| [Hefferon, *Linear Algebra*](https://hefferon.net/source.html) | First | GFDL or CC BY-SA 3.0 US (author's page); LaTeX source available |
+| [*Dive into Deep Learning*](https://d2l.ai/) | ML mathematics | CC BY-SA 4.0; confirm the text licence wording |
+| [Grinstead and Snell, *Introduction to Probability*](https://textbooks.aimath.org/textbooks/approved-textbooks/grinstead-snell/) | Probability | Listed as GFDL; not yet confirmed in the book |
+| [OpenStax *Calculus*](https://openstax.org/books/calculus-volume-1/pages/preface) | Not used | CC BY-NC-SA; AI ingestion needs permission |
+| [*Mathematics for Machine Learning*](https://mml-book.github.io/) | Link only | Copyrighted; no reuse licence stated on its page |
+
+Open items: topic-by-topic coverage of Hefferon (singular value decomposition especially); sources for calculus, optimization and statistical tests; reuse rights for GATE past questions, which stay out until checked. Share-alike and attribution terms apply to imported text, including any stored in this public repository.
+
+## 7. Ingestion pipeline
+
+1. **Register** the source and its licence.
+2. **Parse** its markup into typed blocks with stable IDs and section references.
+3. **Check** numbering, missing blocks and equation rendering automatically.
+4. **Review** by hand before anything is published.
+5. **Map** blocks to topics and prerequisites.
+6. **Publish** a version. A rerun never silently overwrites published content.
+
+## 8. Build order
+
+One pull request each.
+
+| Step | Work |
+|---|---|
+| 1 | This document |
+| 2 | Stop overclaiming: "Textbook Chapter" badge, voice prompt, demo-source title swap, "conquered" |
+| 3 | Merge the Workspaces and Masterclass tabs; old `?view=masterclass` links open Workspaces |
+| 4 | Data model: topics, prerequisites, source blocks with provenance, exams |
+| 5 | Pipeline for one chapter (vector spaces), with equation rendering |
+| 6 | Topic page and Exams tab |
+| 7 | Cited answers and a 30-question test, including uncovered and false-premise questions |
+| 8 | Fill coverage in syllabus order, then CS, research depth and further subjects |
+
+Estimate the timeline only after step 7 shows the effort per chapter.
+
+## 9. Exit evidence (proposed targets)
+
+**First chapter (after step 7)**
+
+- Block counts match the book, every equation renders, and sampled blocks match the published PDF.
+- Rerunning the pipeline changes nothing unless the source changed.
+- At least 90% of citations support their sentence, scored by a person.
+- Every uncovered test question is answered with "not covered".
+
+**MVP release (DA sections 1 to 3)**
+
+- Each listed topic shows Ready, or its gap is stated openly.
+- The citation targets above still hold on a larger test set.
+- AI cost per helpful exploration is measured.
+- 5 to 10 learners have been observed using it, and at least 3 return unprompted.
+
+## 10. Not in this stage
+
+Note export, provider adapter cleanup, multilingual and heritage workflows, collaboration, institutions, billing, and new Community features. Cognitive Stamina, streaks, traps and Research Mode stay as they are until decided.

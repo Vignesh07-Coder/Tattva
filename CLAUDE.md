@@ -1,190 +1,124 @@
 # Tattva — Claude Code Instructions
 
-This is the persistent project guide for Claude Code. It contains the rules and stable decisions that should apply across tasks. The product PRD defines **what Tattva should do**; this file defines **how we should build it**. Keep this file concise. Put detailed, changing specifications in `docs/` and link them here rather than duplicating them.
+Durable rules for working in this repository. Keep this file concise; put detailed or changing specifications in `docs/` and link them here.
 
-**Architecture documentation:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (system design, security model, Golden Path), [docs/DATABASE.md](docs/DATABASE.md) (schema, RLS, ledger strategy), [docs/API_CONTRACTS.md](docs/API_CONTRACTS.md) (endpoint surface), [docs/decisions/](docs/decisions/) (ADR-001 system architecture, ADR-002 authentication, ADR-003 database model, ADR-004 permanent accounts). The original architecture task brief is preserved at `docs/architecture-brief.md`.
+**Architecture:** [ARCHITECTURE](docs/ARCHITECTURE.md), [DATABASE](docs/DATABASE.md), [API_CONTRACTS](docs/API_CONTRACTS.md), [decisions](docs/decisions/) (ADRs). Parts of these still describe the earlier hackathon PRD; where they conflict with this file, surface it.
 
-**Setup documentation:** [docs/development-setup.md](docs/development-setup.md) (install, env, running dev, Supabase CLI workflow, troubleshooting), [docs/environment-variables.md](docs/environment-variables.md) (full env var reference).
+**Setup and operations:** [development-setup](docs/development-setup.md), [environment-variables](docs/environment-variables.md), [deployment](docs/deployment.md).
 
-## 1. Product context
+## 1. What Tattva is
 
-**Tattva's principle: Friction is the product.** Tattva is a high-friction technical learning and capability-verification platform—not a generic chatbot, short-form content platform, or conventional EdTech app. It aims to make a learner's technical inquiry, reasoning, persistence, and demonstrated understanding visible and measurable.
+Tattva helps people discover, understand and connect knowledge while keeping its sources, context and uncertainty visible. It is a knowledge exploration platform, not a generic chatbot.
 
-Long-term direction: persistent branching Knowledge Graphs; AI explanations and adaptive follow-ups; adversarial misconception checks; Research Mode; Tattva 200; a server-verified Cognitive Stamina ledger; achievements and, eventually, recruiter-facing capability signals.
+It starts with technical and scientific learning (computer science, mathematics, engineering). Multilingual, research and heritage work are later ambitions, not current scope.
 
-The **Tattva PRD is the source of truth for product intent and feature behaviour**. Preserve its terminology and philosophy. Do not silently add, remove, or reinterpret product requirements.
+**Feature test:** does it help someone understand or check knowledge with more depth, context and trust than they could otherwise?
 
-## 2. Immediate objective: hackathon Crucible
+A proposal without a defined user, a verifiable source path, a rights basis, a quality test and a sustainable cost is a bounded experiment, not a product commitment.
 
-Build a small, reliable, demonstrable MVP—not the entire long-term platform. Prioritize **one complete vertical slice** over disconnected screens or partially implemented features.
+## 2. Current stage
 
-Target demo journey:
+Early. Ship one narrow workflow (one user group, one source domain, one measurable outcome) and prove it end to end before widening.
 
-**Technical source/topic → learner inquiry → AI explanation → exactly three follow-ups → persistent Knowledge Graph node → Research Mode / adversarial trap → server-verified Cognitive Stamina.**
+- [docs/MVP.md](docs/MVP.md) defines release scope: **mathematics in depth**. Confirm with the user before building outside it.
+- Cognitive Stamina, streaks, "conquered", adversarial traps, Research Mode and Community were built under the earlier PRD. The new direction does not mention them. Keep them working; do not extend or remove them without a decision.
+- Never describe a prototype, plan or aspiration as a working capability.
 
-### First-slice scope
+## 3. Trust invariants
 
-- One preselected technical topic or curated source item.
-- Split-screen workspace: source material on the left, Knowledge Graph on the right.
-- Learner inquiry sent to the backend.
-- Backend-mediated Sarvam request and validated response.
-- Explanation, exactly three adaptive follow-ups, and `is_trap` plus trap details when applicable.
-- Persistent root/child nodes with explicit parent-child relationships.
-- Research Mode with distinct AI behaviour.
-- Server-controlled Stamina transaction, including the PRD's 3× Research Mode multiplier.
-- Useful loading, empty, error, and recovery states; repeatable demo scenario.
+New work must follow these. Existing code does not yet meet all of them, so verify before claiming that it does.
 
-### Defer unless explicitly brought into scope
+1. Never invent a citation, quotation, reading, author, date or source.
+2. Store and display source material separately from AI-generated text.
+3. Label claims: from the source, AI explanation, or beyond the source.
+4. Cite only passages the server retrieved, and validate this on the server.
+5. When evidence is missing or disputed, say so. Do not fill the gap with plausible narrative.
+6. Every source records its author, origin, licence and extraction method. No rights basis means no import and no publishing.
+7. Every AI-suggested graph relation has a type and a reason, and is marked as suggested by AI.
+8. Corrections are traceable and never silently rewrite an original source record.
+9. These rules apply to voice and every other mode.
 
-Full Tattva 200 and unlock logic; public/multiplayer graphs; The Arena; recruiter dashboards and enterprise APIs; broad content marketplace/creator tools; full ingestion pipeline; billing and production-scale analytics.
+## 4. Product behaviour
 
-The PRD's 25-minute minimum for eligible learning content remains a product constraint. For the hackathon, use a pre-curated source rather than building a complete ingestion pipeline.
+- Inquiry history is a **persistent graph**, not a chat transcript. A child node keeps its parent.
+- A normal answer has **exactly three** follow-up questions, enforced by the server.
+- Value depth and user judgement. Add no engagement mechanics that reward volume over understanding.
+- AI usage limits are enforced and metered on the server. Use the smallest adequate method: stored results, deterministic code and retrieval before a model call.
+- While Stamina exists, its ledger stays append-only and server-written.
 
-## 3. Product invariants
+## 5. Technical architecture
 
-1. Learning history is a **persistent graph**, not an ephemeral chat transcript. A child node must retain its parent relationship.
-2. A normal inquiry response has **exactly three** adaptive follow-up questions. Enforce this server-side.
-3. Adversarial evaluation is a first-class state. When a trap is raised, the UI must clearly show it and enforce the intended learner action before progression.
-4. Research Mode changes the AI's behaviour: favour citations, official documentation, and Socratic questions; do not simply provide direct answers, code, or simplified summaries.
-5. Research Mode uses the PRD-defined **3× Stamina multiplier**. Apply it in trusted backend logic, never in the browser.
-6. Cognitive Stamina represents verified activity, not a client-editable balance. The `WalletTransactions` ledger is append-only from the application's perspective.
-7. Preserve the product's emphasis on rigorous learning. Do not add engagement patterns that contradict it.
-8. If a requirement is ambiguous or contradictory, surface it and record a decision; do not silently guess.
-
-## 4. Technical architecture baseline
-
-Use this baseline unless the repository already has a sound working choice or a task explicitly changes it. Do not change the stack casually. Record material changes in an ADR.
+Do not change the stack casually. Record material changes in an ADR.
 
 | Area | Default |
 |---|---|
-| Language / package manager | TypeScript / npm |
-| Repository | npm-workspace monorepo |
+| Language / package manager | TypeScript / npm workspaces |
 | Web | Next.js App Router, React, Tailwind CSS |
 | Knowledge Graph | `@xyflow/react` |
 | API | Node.js + Express |
-| Shared contracts | TypeScript + Zod workspace package |
+| Shared contracts | TypeScript + Zod |
 | Database | PostgreSQL via Supabase; SQL migrations |
 | AI | Sarvam AI, called only by the backend |
-| Tests / quality | Vitest, TypeScript strict mode, ESLint, Prettier |
+| Quality | Vitest, strict TypeScript, ESLint, Prettier |
 
-### Boundaries
+- `apps/web`: UI, graph rendering and the API client.
+- `apps/api`: HTTP, validation, business rules, AI orchestration and privileged writes.
+- `packages/contracts`: the authoritative web/API interface (Zod schemas and inferred types).
+- `packages/graph-analytics`: graph algorithms.
+- `supabase/`: migrations, seed data and configuration.
 
-- `apps/web`: UI, browser interactions, graph rendering, and frontend API client.
-- `apps/api`: HTTP API, validation, business rules, AI orchestration, persistence, and trusted Stamina operations.
-- `packages/contracts`: shared Zod schemas and inferred TypeScript types.
-- `supabase/`: SQL migrations, seed data, Supabase configuration.
-- `docs/`: setup, architecture, API/database conventions, decisions, and team ownership.
+Keep a **modular monolith**: no microservices, queues or infrastructure without a present need. Request flow: `Browser → Express API → service → model adapter and/or repository → validated response`. Keep controllers thin. Product routes use `/api/v1`.
 
-Keep this a **modular monolith**. Do not introduce microservices, queues, Kubernetes, or infrastructure the MVP does not need. Do not create empty placeholder files or abstractions without a present use.
+**Contracts:** validate HTTP input and model output on the server; do not duplicate API types between `web` and `api`.
 
-### Request flow
+**Database and identity:** versioned migrations are the schema source. Model graph relationships explicitly. Apply least privilege and RLS. Identity is the Supabase Auth user, verified by the backend on every request ([ADR-002](docs/decisions/ADR-002-authentication.md), [ADR-004](docs/decisions/ADR-004-permanent-accounts.md)).
 
-`Browser (Next.js) → Express API → service/use case → Sarvam adapter and/or Supabase repository → validated response → browser`
+**AI providers:** new model calls go through a provider adapter in `apps/api`, so knowledge data and business logic do not depend on one API. Treat output as untrusted and handle malformed output, timeouts, rate limits and provider errors. Check model names and endpoints against official documentation. Never present a mock as a live result. Do not claim quality in a language or task that has not been evaluated.
 
-The browser calls the API; it never calls Sarvam directly. The API owns business rules and privileged writes. Keep controllers thin; services own use-case logic; repositories/adapters isolate persistence and external providers. Keep layers pragmatic.
+## 6. Security and rights (non-negotiable)
 
-Use `/api/v1` for product API routes. A basic health check may be `/health`.
+- Never hardcode credentials or commit real `.env` files; commit safe `.env.example` files only.
+- Never expose `SARVAM_API_KEY`, the Supabase service-role key or private configuration to the browser, including through `NEXT_PUBLIC_*`.
+- Browser use of public Supabase keys needs correct RLS. Route privileged writes through the API.
+- Validate environment variables at each app boundary. Missing optional credentials must not break the health check.
+- Never print secrets, or unnecessary learner or source data, in logs, errors, screenshots or documentation.
+- Do not trust client-provided user IDs, usage counts, Stamina amounts, multipliers, roles or trap results.
+- Use parameterized database operations. Never weaken CORS, RLS or another safeguard to make a demo work.
+- Respect copyright, licences, consent, privacy and access restrictions.
 
-### Shared contracts
+## 7. Operations
 
-`packages/contracts` is the authoritative interface between web and API.
+- The Supabase project `tattva-hackathon-dev` is **production**. Read-only by default; back up before changing data.
+- The API deploys only through the Vercel CLI; a GitHub push does not update it.
+- Ask before committing, pushing, merging, deploying, migrating or changing live data.
+- **This repository is public.** Do not commit the internal vision document or saved session transcripts.
+- Before writing web code, follow [apps/web/AGENTS.md](apps/web/AGENTS.md).
 
-- Define runtime schemas with Zod; infer TypeScript types from them.
-- Validate untrusted HTTP input and AI output on the server.
-- Do not duplicate important API types in `web` and `api`.
-- Keep Sarvam-specific formats inside its adapter; translate to Tattva's internal contract.
-- Treat model output as untrusted. A prompt does not guarantee valid JSON or the required number of follow-ups.
-- Shared contract changes must be communicated before parallel implementation.
+## 8. Working protocol and conventions
 
-### Database and identity
+- Inspect the repository, relevant files and Git status first. Never overwrite existing work.
+- Read only the documents the task needs. For multi-file or architecture changes, give a brief plan first.
+- Separate confirmed requirements from assumptions. Surface contradictions and record decisions; do not guess.
+- Stay within the requested scope. Prefer small, reviewable changes on focused `feat/` or `fix/` branches.
+- Never delete existing work, migrations or user data without explicit authorization.
+- Prefer readable code. Use strict TypeScript and avoid `any`. Keep business logic out of React components.
+- Add a dependency only when it provides clear value; keep `package-lock.json` consistent.
+- Diagnose failures honestly. If a service or credential is unavailable, state the exact manual step; never fabricate success.
+- Report what changed, what was verified, what remains blocked and what comes next.
 
-- Supabase PostgreSQL is the persistence layer; versioned SQL migrations are the auditable schema source.
-- Model graph parent-child relationships explicitly; do not persist the graph only as an opaque frontend blob.
-- Treat Stamina ledger entries as immutable. Application code must not update/delete entries to rewrite history.
-- Award eligibility, points, multipliers, and ledger writes are trusted backend operations.
-- Apply least privilege and RLS wherever browser-accessible Supabase resources exist.
-- **Do not expose a Supabase secret/service-role key to the browser.**
-- Authentication and demo-user strategy: **[ADR-002](docs/decisions/ADR-002-authentication.md) is implemented** — Supabase anonymous sign-in (canonical identity = Supabase Auth user UUID, backend-verified token on every request, documented upgrade path and limitations). [ADR-004](docs/decisions/ADR-004-permanent-accounts.md) adds Google/email accounts linked onto the same anonymous user ID.
+## 9. Source of truth
 
-### Sarvam integration
+1. The user's latest explicit instruction.
+2. The vision document (`Tattva_Vision_Mission_and_Operating_Principles.pdf`, kept locally) for purpose and principles. It is strategy, not a list of release requirements.
+3. `docs/MVP.md` for release scope.
+4. Accepted ADRs and approved design documents.
+5. This file.
+6. Existing code, as evidence of current behaviour, not proof of intended behaviour.
 
-- All provider calls belong in `apps/api` behind a dedicated adapter.
-- Keep prompts, provider request construction, parsing, validation, retry/error handling outside React components.
-- Handle malformed output, missing fields, wrong follow-up count, timeouts, rate limits, and provider errors explicitly.
-- Verify current model names, endpoints, and capabilities against official Sarvam documentation when implementing the integration; do not guess.
-- Do not log credentials or unnecessary learner/source data.
-- A controlled demo fixture may make the trap scenario repeatable, but keep it separate from live AI behaviour and never present a mock as a live model result.
-
-## 5. Security rules — non-negotiable
-
-- Never hardcode credentials, tokens, passwords, or private keys. Never commit real `.env` files; commit safe `.env.example` files only.
-- Never expose `SARVAM_API_KEY`, Supabase secret/service-role credentials, or private configuration through `NEXT_PUBLIC_*` or browser bundles.
-- Use public Supabase keys in the browser only for explicitly intended operations protected by correct RLS. Route privileged product writes through the API.
-- Validate environment variables at the relevant app boundary. Optional integration credentials must not prevent the basic health check from starting.
-- Never print secrets in logs, errors, screenshots, or documentation.
-- Do not trust client-provided user IDs, Stamina amounts, multipliers, roles, or trap-completion claims.
-- Use parameterized database operations. Do not weaken CORS, RLS, or other safeguards just to make a demo work.
-
-## 6. Code and Git conventions
-
-- Prefer readable, conventional, maintainable code over clever abstractions.
-- Use TypeScript strict mode; avoid `any`. If unavoidable, isolate it and explain why.
-- Keep React components focused on UI; keep business logic in feature/service modules.
-- Use `camelCase` for variables/functions and `PascalCase` for components/types. Choose descriptive filenames.
-- Avoid circular dependencies, oversized files, duplicate configuration, and unrelated refactors.
-- Add dependencies only when they provide clear value; use npm workspaces and the committed `package-lock.json` consistently. The retained pnpm workspace config is for contributors whose environments approve pnpm.
-- Never delete existing work, migrations, or user data without explicit authorization.
-- Use focused feature branches, e.g. `feat/workspace-ui`, `feat/sarvam-integration`, `feat/database-ledger`, `feat/demo-content`, `fix/<description>`.
-
-## 7. Team ownership
-
-| Contributor | Primary area |
-|---|---|
-| Member 1 | Web UI, workspace, graph rendering and interaction states |
-| Member 2 | Sarvam integration, prompts/evaluation, API-side AI behaviour |
-| Member 3 | Supabase schema, migrations, RLS, repositories, Stamina ledger |
-| Member 4 | Curated seed material, test scenarios, repeatable demo, presentation |
-
-The project lead coordinates architecture, shared contracts, cross-module integration, and final review. Agree on API contracts before parallel frontend/backend work. Avoid simultaneous edits to the same files. Integrate continuously rather than waiting until the end.
-
-## 8. Claude Code working protocol
-
-### Before editing
-
-1. Inspect the actual repository, relevant files, scripts, and Git status. Never assume the repo is empty or overwrite existing work.
-2. Read only the relevant PRD sections and design docs for the task; do not reread unrelated material.
-3. Reuse sound existing conventions. For multi-file or architecture-affecting work, give a brief plan first.
-4. Separate confirmed requirements from assumptions. Make small, reversible choices only when needed; record material decisions.
-
-### During and after implementation
-
-- Work only on the requested scope; do not start the next milestone automatically.
-- When implementation is requested, make repository changes rather than stopping at advice.
-- Prefer small, reviewable changes. Diagnose command failures and make a reasonable repair attempt; do not conceal failures.
-- If an account, credential, or external service is unavailable, implement the safe boundary and state the exact manual step. Never fabricate integration success.
-- Ask only when a genuinely blocking product decision cannot be resolved from the PRD or existing code; otherwise make a conservative documented choice.
-- Run relevant tests/checks, then inspect the diff for regressions, unrelated edits, and secrets.
-- Update docs when setup, contracts, architecture, or behaviour changes.
-- Report what changed, what was actually verified, what remains blocked, and the next milestone. Never claim an unrun check passed.
-
-### Context efficiency
-
-- Keep this file focused on durable rules; put detailed/evolving specs in `docs/` and reference them here.
-- Inspect targeted files instead of dumping entire directories, lockfiles, generated output, or unrelated source.
-- Keep plans and completion reports concise and specific. Do not repeat the full product vision on every task.
-
-## 9. Source-of-truth order
-
-1. User's latest explicit instruction for the current task.
-2. Tattva PRD for product intent and behaviour.
-3. Accepted ADRs and approved technical design docs for implementation decisions.
-4. This file for persistent engineering rules and baseline architecture.
-5. Existing code as evidence of current implementation—not automatic proof of intended behaviour.
-
-If these conflict, explain the conflict and propose the smallest decision needed. Do not silently reconcile it.
+If these conflict, explain the conflict and propose the smallest decision needed.
 
 ## 10. Definition of done
 
-Work is done only when the requested scope is implemented, relevant contracts remain consistent, appropriate validation/error handling exists, relevant checks have actually been run and reported, necessary docs are updated, no secrets/unrelated changes were introduced, and another team member can understand the result.
+The requested scope works end to end; contracts are consistent; errors are handled; `npm run typecheck`, `npm test` and lint on changed files were actually run and reported; docs are updated; no secrets or unrelated changes are included. Changes to answers or sources are also checked against real source material, and the results reported.
 
-**North star:** build the smallest reliable system that proves Tattva's central idea, with clear boundaries the team can extend under hackathon time pressure.
+**North star:** build the smallest reliable workflow that takes someone from a question to understanding they can check.
