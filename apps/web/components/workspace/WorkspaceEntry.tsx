@@ -6,9 +6,11 @@ import {
   createInquiry,
   createQuestionNode,
   deleteInquiry,
+  enrollInCourse,
   getInquiry,
   getMe,
   getStamina,
+  listEnrollments,
   listInquiries,
 } from '../../lib/api-client';
 import { AuthNotConfiguredError } from '../../lib/auth';
@@ -16,13 +18,15 @@ import { consumeAuthRedirectError, getAccountIdentity, signOut } from '../../lib
 import { AccountModal, type AccountModalMode } from '../auth/AccountModal';
 import { bootstrapSession } from '../../lib/workspace-bootstrap';
 import type { LearningSource, QuestionNode, StaminaState } from '../../lib/workspace-types';
-import type { CommunityPost, ConceptGraph, Inquiry } from '@tattva/contracts';
+import type { CommunityPost, ConceptGraph, CourseKey, Inquiry } from '@tattva/contracts';
 import { TopNavBar, type TopNavView } from '../navigation/TopNavBar';
 import { ProfileView } from '../profile/ProfileView';
 import { HomeDashboardView } from '../dashboard/HomeDashboardView';
 import { CreateInquiryView } from '../inquiry/CreateInquiryView';
 import { Workspace } from './Workspace';
 import { CommunityView } from '../community/CommunityView';
+import { WorkspacesView } from '../workspaces/WorkspacesView';
+import { courseKeyForTrack } from '../../lib/workspace-courses';
 import { EngineeringVideosView } from '../masterclass/EngineeringVideosView';
 import { VideoPlayerModal } from '../masterclass/VideoPlayerModal';
 import { InquirySwitcherModal } from '../inquiry/InquirySwitcherModal';
@@ -33,6 +37,7 @@ type ViewMode = TopNavView;
 export function WorkspaceEntry() {
   const [activeView, setActiveView] = useState<ViewMode>('home');
   const [inquiries, setInquiries] = useState<Inquiry[]>([]);
+  const [enrolledCourseKeys, setEnrolledCourseKeys] = useState<CourseKey[]>([]);
   const [activeInquiryId, setActiveInquiryId] = useState<string | null>(null);
   const [currentUser, setCurrentUser] = useState<{ id: string; isAnonymous: boolean; email: string | null }>({
     id: 'anonymous',
@@ -97,6 +102,12 @@ export function WorkspaceEntry() {
 
   const handleConvertVideoToInquiry = (lecture: NptelLecture) => {
     setActiveVideo(null);
+    // Pressing Inquire enrolls the learner in the lecture's course. A failure
+    // must not block the inquiry itself.
+    const courseKey = courseKeyForTrack(lecture.track);
+    enrollInCourse(courseKey)
+      .then(() => setEnrolledCourseKeys((keys) => (keys.includes(courseKey) ? keys : [...keys, courseKey])))
+      .catch((e) => console.warn('Could not enroll in course', e));
     setCreatePrefill({
       question: lecture.suggestedInquiryQuestion,
       sourceId: lecture.learningSourceId,
@@ -180,10 +191,11 @@ export function WorkspaceEntry() {
         }
         const identity = await getAccountIdentity().catch(() => null);
 
-        const [meRes, walletRes, listRes] = await Promise.all([
+        const [meRes, walletRes, listRes, enrollRes] = await Promise.all([
           getMe().catch(() => null),
           getStamina().catch(() => null),
           listInquiries().catch(() => null),
+          listEnrollments().catch(() => null),
         ]);
 
         if (meRes?.data?.user) {
@@ -197,6 +209,9 @@ export function WorkspaceEntry() {
         }
         if (listRes?.data) {
           setInquiries(listRes.data);
+        }
+        if (enrollRes?.data) {
+          setEnrolledCourseKeys(enrollRes.data.map((e) => e.courseKey));
         }
 
         const searchParams = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
@@ -363,9 +378,12 @@ export function WorkspaceEntry() {
           </div>
         ) : activeView === 'workspaces' ? (
           <div className="h-full overflow-y-auto">
-            <EngineeringVideosView
-              onSelectVideo={(video) => setActiveVideo(video)}
-              onConvertVideoToInquiry={handleConvertVideoToInquiry}
+            <WorkspacesView
+              enrolledCourseKeys={enrolledCourseKeys}
+              inquiries={inquiries}
+              onSelectInquiry={handleSelectInquiry}
+              onAskAboutTopic={handleConvertVideoToInquiry}
+              onOpenMasterclass={() => setActiveView('masterclass')}
             />
           </div>
         ) : activeView === 'masterclass' ? (
@@ -373,6 +391,7 @@ export function WorkspaceEntry() {
             <EngineeringVideosView
               onSelectVideo={(video) => setActiveVideo(video)}
               onConvertVideoToInquiry={handleConvertVideoToInquiry}
+              enrolledCourseKeys={enrolledCourseKeys}
             />
           </div>
         ) : activeView === 'community' ? (

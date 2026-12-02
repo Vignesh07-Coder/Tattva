@@ -236,6 +236,17 @@ Related: [ARCHITECTURE.md](ARCHITECTURE.md) · [DATABASE.md](DATABASE.md) · [im
 - **Database interactions:** `SELECT SUM(final_points) ... WHERE user_id = $1` ([DATABASE.md §7](DATABASE.md#7-total-stamina-balance-calculation)); optional `SELECT ... ORDER BY created_at DESC LIMIT N` for history.
 - **Authorization:** implicit — always scoped to the caller's own `user_id`; there is no parameterized "view another user's Stamina" route in the MVP (the PRD's recruiter-facing query capability, PRD §10, is explicitly deferred per `CLAUDE.md` §2).
 
+## 6a. `GET /api/v1/enrollments` and `POST /api/v1/enrollments`
+
+**Purpose:** Track which Masterclass courses a learner enrolled in. Pressing **Inquire** on a course enrolls the learner; Workspaces lists their courses ([MVP.md](MVP.md), Phase 1).
+
+- **Auth:** required.
+- **`GET` response `200`:** `{ "data": [{ "courseKey": "maths-for-ml", "enrolledAt": "iso8601" }] }`, oldest first.
+- **`POST` request:** `{ "courseKey": "maths-for-ml" }`. `courseKey` must be one of the curated courses (`maths-for-ml`, `coa`). A user ID in the body is ignored.
+- **`POST` response `200`:** `{ "data": { "courseKey": "...", "enrolledAt": "iso8601" } }`. Repeating the call keeps the first enrollment date.
+- **Expected errors:** `400` unknown `courseKey`, `401`.
+- **Database interactions:** `course_enrollments` (migration `20261202120000_course_enrollments.sql`). RLS limits rows to the caller; leaving a course is not supported yet.
+
 ## 7. Consistency with the domain model
 
 Every endpoint above reads or writes only the five entities defined in [DATABASE.md](DATABASE.md): `learning_sources`, `inquiries`, `question_nodes`, `follow_up_questions`, `wallet_transactions`. No endpoint references Tattva 200, Arena, or badge entities, consistent with their deferral in [ARCHITECTURE.md §10.9](ARCHITECTURE.md#109-explicitly-deferred-not-mvp).

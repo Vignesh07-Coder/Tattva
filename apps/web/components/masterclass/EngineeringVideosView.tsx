@@ -2,6 +2,8 @@
 
 import React, { useMemo, useState } from 'react';
 import { Clock, GitBranch, Play, Search } from 'lucide-react';
+import type { CourseKey } from '@tattva/contracts';
+import { courseKeyForTrack } from '../../lib/workspace-courses';
 import {
   COA_PLAYLIST_ID,
   MATHS_ML_PLAYLIST_ID,
@@ -14,6 +16,8 @@ interface EngineeringVideosViewProps {
   onSelectVideo: (lecture: NptelLecture) => void;
   onConvertVideoToInquiry: (lecture: NptelLecture) => void;
   initialCategory?: string;
+  /** Courses the learner enrolled in; they get an "Enrolled" mark. */
+  enrolledCourseKeys?: ReadonlyArray<CourseKey>;
 }
 
 const DIFFICULTY_STYLES: Record<NptelLecture['difficulty'], string> = {
@@ -26,6 +30,7 @@ export const EngineeringVideosView: React.FC<EngineeringVideosViewProps> = ({
   onSelectVideo,
   onConvertVideoToInquiry,
   initialCategory = 'All',
+  enrolledCourseKeys = [],
 }) => {
   const [selectedTrack, setSelectedTrack] = useState<'All' | NptelTrack>(
     initialCategory === 'Maths for ML' || initialCategory === 'COA' ? initialCategory : 'All',
@@ -60,7 +65,7 @@ export const EngineeringVideosView: React.FC<EngineeringVideosViewProps> = ({
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded font-mono text-xs font-bold text-fg-muted bg-surface-1 border border-line">
-              <span>NPTEL Curated Curriculum · Foundation → Full-Depth</span>
+              <span>Masterclass library · NPTEL curated · Foundation → Full-Depth</span>
             </div>
             <h1 className="font-display text-2xl sm:text-4xl font-normal text-fg tracking-tight">
               Watch. Question. Master.
@@ -109,6 +114,7 @@ export const EngineeringVideosView: React.FC<EngineeringVideosViewProps> = ({
                 }`}
               >
                 {t.label}
+                {t.id !== 'All' && enrolledCourseKeys.includes(courseKeyForTrack(t.id)) ? ' · Enrolled' : ''}
               </button>
             );
           })}
