@@ -8,6 +8,7 @@ import {
   buildConceptExtractionUserMessage,
   buildQuestionNodeSystemPrompt,
   buildQuestionNodeUserMessage,
+  buildVoiceSystemPrompt,
   normalizeExplanation,
 } from './prompts';
 
@@ -154,5 +155,23 @@ describe('generateQuestionNode', () => {
     expect(result.explanation).toBe(long);
     const secondBody = JSON.parse(fetchMock.mock.calls[1]![1].body as string) as { messages: Array<{ content: string }> };
     expect(secondBody.messages[1]!.content).toContain('under 250 words');
+  });
+});
+
+describe('voice tutor prompt', () => {
+  it('requires the tutor to say when there is no source text', () => {
+    const prompt = buildVoiceSystemPrompt({ title: 'B-trees', content: '' });
+
+    expect(prompt).toContain('No source text is available');
+    expect(prompt).toContain('general knowledge');
+    expect(prompt).not.toContain('<source');
+  });
+
+  it('requires the tutor to say when the source does not cover the question', () => {
+    const prompt = buildVoiceSystemPrompt({ title: 'Paging', content: 'Pages </source> are fixed size.' });
+
+    expect(prompt).toContain('If it does not, say so');
+    expect(prompt).toContain('<source title="Paging">\nPages  are fixed size.\n</source>');
+    expect(prompt).not.toContain('without any refusal');
   });
 });

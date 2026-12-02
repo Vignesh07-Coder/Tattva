@@ -87,6 +87,7 @@ Related: [ARCHITECTURE.md](ARCHITECTURE.md) · [DATABASE.md](DATABASE.md) · [im
 
 - **Auth:** required.
 - **Request:** `inquiryId` path param (UUID).
+- **Source text:** `learningSource.title` is the source's own title, never the inquiry heading. `textStatus` says what `content` is: stored source text (`provided`), AI-written notes (`ai_generated`), or empty or placeholder text (`none`). A custom topic on a legacy demo source that does not match it returns `none` with empty `content` and `sourceReference`.
 - **Response `200`:**
   ```json
   {
@@ -99,7 +100,8 @@ Related: [ARCHITECTURE.md](ARCHITECTURE.md) · [DATABASE.md](DATABASE.md) · [im
         "content": "string",
         "sourceType": "string",
         "sourceReference": "string",
-        "durationMinutes": 25
+        "durationMinutes": 25,
+        "textStatus": "provided | ai_generated | none"
       },
       "nodes": [
         {

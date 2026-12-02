@@ -135,7 +135,9 @@ describe('getInquiryDetail', () => {
 
     const detail = await getInquiryDetail('token', 'user-1', 'inq-1');
 
-    expect(detail).toEqual({ id: 'inq-1', learningSource: SOURCE, nodes: [], conceptGraph: EMPTY_GRAPH });
+    expect(detail).toEqual({
+      id: 'inq-1', learningSource: { ...SOURCE, textStatus: 'none' }, nodes: [], conceptGraph: EMPTY_GRAPH,
+    });
   });
 });
 
@@ -239,10 +241,25 @@ describe('createQuestionNodeForUser source grounding', () => {
     expect(findLearningSourceById).toHaveBeenCalledTimes(1);
   });
 
-  it('keeps the topic-specific context for custom questions on a legacy demo source', async () => {
+  it('does not pass a placeholder lecture to the model as a source', async () => {
+    findLearningSourceById.mockClear();
+    findInquiryByIdForUser.mockResolvedValue({ id: 'inq-1', userId: 'user-1', learningSourceId: SOURCE.id, title: null, createdAt: 'now', updatedAt: 'now' });
+    findLearningSourceById.mockResolvedValue({ ...SOURCE, sourceType: 'video', description: 'desc', content: 'Use this lecture alongside the video.' });
+    listNodesForInquiry.mockResolvedValueOnce([]).mockResolvedValueOnce([{ id: NEW_ID }]);
+    generateQuestionNode.mockResolvedValue({ explanation: 'e', followUps: ['a', 'b', 'c'], isTrap: false, trapMetadata: null, conceptExtraction: NO_CONCEPTS });
+    createNodeAtomically.mockResolvedValue(NEW_ID);
+
+    await createQuestionNodeForUser('token', 'user-1', 'inq-1', { question: 'Why?', researchMode: false });
+
+    const call = generateQuestionNode.mock.calls[0]![0] as { sourceContent: string };
+    expect(call.sourceContent).toContain('No source material is attached to this topic');
+  });
+
+  it('tells the model there is no source for an unrelated topic on a legacy demo source', async () => {
     const call = await askAbout('11111111-1111-4111-8111-111111111111', 'What is a B-tree?');
 
     expect(call.sourceTitle).toBe('My heading');
-    expect(call.sourceContent).toContain('Topic: My heading');
+    expect(call.sourceContent).toContain('No source material is attached to this topic');
+    expect(call.sourceContent).not.toContain('source text');
   });
 });

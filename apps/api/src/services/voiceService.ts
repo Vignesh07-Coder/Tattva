@@ -1,6 +1,8 @@
 import { createRequestScopedClient } from '../integrations/supabase/client';
 import { findInquiryByIdForUser } from '../repositories/inquiryRepository';
 import { findLearningSourceById } from '../repositories/learningSourceRepository';
+import { listNodesForInquiry } from '../repositories/questionNodeRepository';
+import { resolveSourceForInquiry } from './sourceContext';
 import { voiceAssistantPipeline } from '../integrations/sarvam/client';
 
 export async function processVoiceQueryForUser(
@@ -19,9 +21,13 @@ export async function processVoiceQueryForUser(
     if (inquiry) {
       const source = await findLearningSourceById(client, inquiry.learningSourceId);
       if (source) {
+        const nodes = await listNodesForInquiry(client, inquiryId);
+        const rootQuestion = nodes.find((node) => node.parentNodeId === null)?.userQuestion ?? '';
+        const resolved = await resolveSourceForInquiry(client, source, inquiry.title, rootQuestion);
         sourceContext = {
-          title: source.title,
-          content: source.content,
+          title: resolved.title,
+          // Placeholder text is not a source, so the tutor is told there is none.
+          content: resolved.textStatus === 'none' ? '' : resolved.content,
         };
       }
     }

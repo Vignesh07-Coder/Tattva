@@ -15,6 +15,7 @@ export interface LearningSource {
   sourceReference: string;
   durationMinutes: number;
   description: string;
+  textStatus?: 'provided' | 'ai_generated' | 'none';
 }
 
 export interface FollowUpQuestion {

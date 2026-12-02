@@ -6,6 +6,12 @@ import { z } from 'zod';
  */
 export const sourceTypeSchema = z.enum(['video', 'document', 'transcript']);
 export const sourceDifficultySchema = z.enum(['Foundation', 'Intermediate', 'Full-Depth']);
+/**
+ * What the text in `content` is, so the UI never presents it as more than it is:
+ * stored source text, AI-written notes, or nothing usable (empty or placeholder).
+ */
+export const sourceTextStatusSchema = z.enum(['provided', 'ai_generated', 'none']);
+export type SourceTextStatus = z.infer<typeof sourceTextStatusSchema>;
 
 export const learningSourceSummarySchema = z.object({
   id: z.string().uuid(),
@@ -22,6 +28,8 @@ export const learningSourceSummarySchema = z.object({
   difficulty: sourceDifficultySchema.nullable().optional(),
   sequenceOrder: z.number().int().nullable().optional(),
   keyConcepts: z.array(z.string()).optional(),
+  /** Set on inquiry details; absent from the source list. */
+  textStatus: sourceTextStatusSchema.optional(),
 });
 
 export type LearningSourceSummary = z.infer<typeof learningSourceSummarySchema>;

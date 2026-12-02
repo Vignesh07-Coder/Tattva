@@ -20,7 +20,7 @@ export function ProfileView({
   conqueredInquiryIds = [],
   onSelectInquiry,
 }: ProfileViewProps) {
-  const conqueredCount = conqueredInquiryIds.length;
+  const trapsResolvedCount = conqueredInquiryIds.length;
 
   const badges = [
     {
@@ -33,9 +33,9 @@ export function ProfileView({
     {
       id: 'trap-survivor',
       label: 'Trap Survivor',
-      detail: `${conqueredCount} ${conqueredCount === 1 ? 'inquiry' : 'inquiries'} conquered`,
+      detail: `${trapsResolvedCount} ${trapsResolvedCount === 1 ? 'inquiry' : 'inquiries'} with every trap resolved`,
       icon: ShieldCheck,
-      earned: conqueredCount > 0,
+      earned: trapsResolvedCount > 0,
     },
     {
       id: 'stamina-builder',

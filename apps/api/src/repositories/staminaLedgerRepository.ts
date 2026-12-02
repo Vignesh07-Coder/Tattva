@@ -2,7 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 
 /**
  * Minimal per-node shape needed to (a) decide what ledger entries are still
- * missing and (b) derive the streak/conquered signals, without duplicating
+ * missing and (b) derive the streak and traps-resolved signals, without duplicating
  * the full `questionNodeRepository.mapNode` assembly (follow-ups aren't
  * needed here).
  */
