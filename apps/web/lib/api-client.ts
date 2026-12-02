@@ -35,6 +35,11 @@ import {
   type CreateCommunityPostRequest,
   type CommunityPost,
   type CommunityComment,
+  listEnrollmentsResponseSchema,
+  enrollResponseSchema,
+  type CourseKey,
+  type ListEnrollmentsResponse,
+  type EnrollResponse,
 } from '@tattva/contracts';
 import { getAccessToken } from './auth';
 
@@ -179,6 +184,18 @@ export function sendVoiceQuery(payload: VoiceQueryRequest): Promise<VoiceQueryRe
   return authedRequest('/api/v1/voice/ask', voiceQueryResponseSchema, {
     method: 'POST',
     body: JSON.stringify(payload),
+  });
+}
+
+export function listEnrollments(): Promise<ListEnrollmentsResponse> {
+  return authedRequest('/api/v1/enrollments', listEnrollmentsResponseSchema);
+}
+
+/** Enrolls the learner in a Masterclass course. Repeating it is harmless. */
+export function enrollInCourse(courseKey: CourseKey): Promise<EnrollResponse> {
+  return authedRequest('/api/v1/enrollments', enrollResponseSchema, {
+    method: 'POST',
+    body: JSON.stringify({ courseKey }),
   });
 }
 

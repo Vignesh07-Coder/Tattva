@@ -20,7 +20,7 @@ A proposal without a defined user, a verifiable source path, a rights basis, a q
 
 Early. Ship one narrow workflow (one user group, one source domain, one measurable outcome) and prove it end to end before widening.
 
-- [docs/MVP.md](docs/MVP.md) defines release scope: **mathematics in depth**. Confirm with the user before building outside it.
+- [docs/MVP.md](docs/MVP.md) defines release scope: **mathematics in depth**, a read-only Masterclass library, learner Workspaces (enroll, fork as a copy) and an Exams tab (semester first). Confirm with the user before building outside it.
 - Cognitive Stamina, streaks, "conquered", adversarial traps, Research Mode and Community were built under the earlier PRD. The new direction does not mention them. Keep them working; do not extend or remove them without a decision.
 - Never describe a prototype, plan or aspiration as a working capability.
 

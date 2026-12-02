@@ -6,8 +6,8 @@ Release scope for the current stage. Status: **agreed direction, not yet built**
 
 A learner can study a mathematics topic from verbatim, licensed source material, ask questions about it, and check every answer against that material.
 
-- **User:** a learner preparing for GATE Data Science and AI (DA) who wants to continue into machine-learning research.
-- **Subject:** mathematics, from GATE level to research depth. Other subjects (operating systems, databases and more) later reuse the same pipeline.
+- **User:** a university student studying a semester syllabus, who also prepares for competitive exams such as GATE and may continue into machine-learning research.
+- **Subject:** mathematics, from semester level to research depth, then deep computer science one subject at a time. Every subject reuses the same pipeline.
 - **Team:** one person, so each step is small and proven before the next.
 
 ## 2. Promise and limit
@@ -21,30 +21,33 @@ A learner can study a mathematics topic from verbatim, licensed source material,
 ## 3. Today
 
 - 137 curated NPTEL lectures (89 "Maths for ML", 48 Computer Organization and Architecture) play in the app. Their source text is a placeholder, so answers come from model knowledge.
-- The "Workspaces" and "Masterclass" tabs show the same lecture list.
+- The "Workspaces" and "Masterclass" tabs render the same lecture list; `SourceWorkspaceView.tsx` exists but is not used.
+- There are no courses, enrollments, topics or exams in the database. Masterclass content is a fixed list in `apps/api/src/data/nptelCurriculum.ts`.
 - Inquiry trees, concept graph, server-side AI quotas and voice work as built under the earlier PRD.
 - There are no source blocks, topic pages, exam checklists, citations or equation rendering suited to source text.
 
 ## 4. Product shape
 
-One library, many views. Each topic and its source content exist once; exams are checklists that point at topics.
+One library, many views. Each topic and its source content exist once; workspaces and exams point at them.
 
 ```
-Subject -> Topic (with prerequisites)
-             |-- source blocks: definition, theorem, proof, example, exercise
-             |-- lectures
-Exam (GATE DA 2027) -> list of topic links
+Course -> Topic (with prerequisites)
+            |-- source blocks: definition, theorem, proof, example, exercise
+            |-- lectures
+Exam (category: semester or competitive) -> list of topic links
+User -> enrollment (course) -> workspace: forked copies, inquiries, notes
 ```
 
 | Tab | Purpose |
 |---|---|
 | Overview | The learner's inquiries |
 | Knowledge Graph | The inquiry workspace |
-| Workspaces | All topics, filtered by Subject, Topic and Level; Masterclass is merged into it |
-| Exams | Official syllabus checklists; each entry opens the shared topic page. GATE DA first |
-| Community | Kept, no new features. Publishing must respect source rights (CLAUDE.md §3) |
+| Masterclass | Read-only library of courses, curated by us. No creator channels or uploads in this stage |
+| Workspaces | The learner's own area. Starts empty. **Inquire** on a Masterclass course enrolls the learner; the workspace then lists their courses, topics in order, and their inquiries. A fork is a **copy** |
+| Exams | Categories **Semester** and **Competitive**. Semester is built first; Competitive shows "coming soon". Each exam is a checklist; each entry opens the shared topic page |
+| Community | Articles and highly technical posts. No new features. Publishing must respect source rights (CLAUDE.md §3) |
 
-**Topic page:** prerequisites, source blocks with attribution and licence, related lectures, and questions with citations.
+**Topic page:** prerequisites, source blocks with attribution and licence, related lectures, and questions with citations. It opens from Masterclass, Workspaces and Exams.
 
 **Coverage status** is computed from reviewed data, never typed by hand:
 
@@ -54,7 +57,9 @@ Exam (GATE DA 2027) -> list of topic links
 
 ## 5. Syllabus scope
 
-Reference: [GATE 2027 DA syllabus](https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/DA_GATE2027_Syllabus.pdf). Show the year and link in the app.
+**Semester (first).** The first semester syllabus is pending from the user (university, scheme, semester, ideally the PDF). Its topics become the first exam checklist.
+
+**Competitive (later).** Reference: [GATE 2027 DA syllabus](https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/DA_GATE2027_Syllabus.pdf). Show the year and link in the app.
 
 | Order | DA section | Topics |
 |---|---|---|
@@ -62,7 +67,7 @@ Reference: [GATE 2027 DA syllabus](https://gate2027.iitm.ac.in/static/doc/GATE20
 | 2 | Probability and Statistics | As listed in the syllabus |
 | 3 | Calculus and Optimization | Single-variable limits, continuity, differentiability, Taylor series, maxima, minima, optimization |
 
-The other four DA sections show "No source yet". Research depth needs topics beyond DA, such as multivariable calculus and optimization. GATE CS follows after its syllabus has been read.
+The other four DA sections would show "No source yet". Research depth needs topics beyond DA, such as multivariable calculus and optimization. GATE CS follows after its syllabus has been read.
 
 ## 6. Sources
 
@@ -89,20 +94,20 @@ Open items: topic-by-topic coverage of Hefferon (singular value decomposition es
 
 ## 8. Build order
 
-One pull request each.
+One pull request per phase. Phases 3 onward need the semester syllabus.
 
-| Step | Work |
+| Phase | Work |
 |---|---|
-| 1 | This document |
-| 2 | Stop overclaiming: "Textbook Chapter" badge, voice prompt, demo-source title swap, "conquered" |
-| 3 | Merge the Workspaces and Masterclass tabs; old `?view=masterclass` links open Workspaces |
-| 4 | Data model: topics, prerequisites, source blocks with provenance, exams |
-| 5 | Pipeline for one chapter (vector spaces), with equation rendering |
-| 6 | Topic page and Exams tab |
-| 7 | Cited answers and a 30-question test, including uncovered and false-premise questions |
-| 8 | Fill coverage in syllabus order, then CS, research depth and further subjects |
+| 0 | This document and CLAUDE.md §2 updated to the product model |
+| 1 | Masterclass read-only with Inquire/Enroll; Workspaces shows enrolled courses and topics, existing inquiries under "Unsorted"; old `?view=masterclass` links keep working |
+| 2 | Data model: courses, topics, prerequisites, enrollments, source blocks with provenance, exams, forks; new migration |
+| 3 | Exams tab, semester shell built from the syllabus |
+| 4 | Pipeline for one chapter, with equation rendering |
+| 5 | Shared topic page |
+| 6 | Cited answers and a 30-question test, including uncovered and false-premise questions |
+| 7 | Fill coverage: semester subjects (maths first), then deep CS, then Competitive exams |
 
-Estimate the timeline only after step 7 shows the effort per chapter.
+Earlier steps 1 and 2 (this document, stop overclaiming) are merged. Estimate the timeline only after phase 6 shows the effort per chapter.
 
 ## 9. Exit evidence (proposed targets)
 
@@ -113,7 +118,7 @@ Estimate the timeline only after step 7 shows the effort per chapter.
 - At least 90% of citations support their sentence, scored by a person.
 - Every uncovered test question is answered with "not covered".
 
-**MVP release (DA sections 1 to 3)**
+**MVP release (first semester's maths subjects)**
 
 - Each listed topic shows Ready, or its gap is stated openly.
 - The citation targets above still hold on a larger test set.
@@ -122,4 +127,4 @@ Estimate the timeline only after step 7 shows the effort per chapter.
 
 ## 10. Not in this stage
 
-Note export, provider adapter cleanup, multilingual and heritage workflows, collaboration, institutions, billing, and new Community features. Cognitive Stamina, streaks, traps and Research Mode stay as they are until decided.
+Creator channels and public uploads, shared workspaces and collaboration, Competitive exam checklists, note export, provider adapter cleanup, multilingual and heritage workflows, institutions, billing, and new Community features. Cognitive Stamina, streaks, traps and Research Mode stay as they are until decided.
