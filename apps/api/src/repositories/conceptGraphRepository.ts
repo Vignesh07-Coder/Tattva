@@ -1,6 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { ConceptGraph, ConceptRelationType, ConceptRole } from '@tattva/contracts';
-import { getAdminClient, isSupabaseAdminConfigured } from '../integrations/supabase/client';
 import type { ConceptExtraction } from '../services/conceptExtraction';
 import { logger } from '../utils/logger';
 import { ApiError } from '../types/api';
@@ -59,9 +58,8 @@ export async function listConceptGraphForInquiry(
   client: SupabaseClient,
   inquiryId: string,
 ): Promise<ConceptGraph> {
-  const queryClient = isSupabaseAdminConfigured() ? getAdminClient() : client;
 
-  const conceptsResult = await queryClient
+  const conceptsResult = await client
     .from('concepts')
     .select('id, name, slug, aliases, created_at')
     .eq('inquiry_id', inquiryId)
@@ -76,14 +74,14 @@ export async function listConceptGraphForInquiry(
   if (concepts.length === 0) return EMPTY;
 
   const [linksResult, edgesResult] = await Promise.all([
-    queryClient
+    client
       .from('node_concepts')
       .select('question_node_id, concept_id, role, weight')
       .in(
         'concept_id',
         concepts.map((c) => c.id),
       ),
-    queryClient
+    client
       .from('concept_edges')
       .select(
         'id, source_concept_id, target_concept_id, relation_type, justification, origin, confidence, source_node_id, created_at',
@@ -151,8 +149,7 @@ export async function attachNodeConcepts(
 
 /** Pair keys ("a|b", a < b) the verifier already rejected for this inquiry. Empty if the table is missing. */
 export async function listRejectedConceptPairs(client: SupabaseClient, inquiryId: string): Promise<Set<string>> {
-  const queryClient = isSupabaseAdminConfigured() ? getAdminClient() : client;
-  const { data, error } = await queryClient
+  const { data, error } = await client
     .from('concept_link_rejections')
     .select('concept_a, concept_b')
     .eq('inquiry_id', inquiryId);
