@@ -1,18 +1,23 @@
 'use client';
 
 import React, { useMemo, useRef, useState } from 'react';
-import { mockQuestions, score, type Mock } from '../../lib/quiz';
+import { loadProgress, mockQuestions, saveProgress, score, type Choices, type Mock } from '../../lib/quiz';
 
-/** One mock paper: each answer is marked as soon as it is picked. Nothing is stored or sent. */
+/** One mock paper: each answer is marked as soon as it is picked. Progress is saved on this device only. */
 export const MockQuiz: React.FC<{ mock: Mock; onClose: () => void }> = ({ mock, onClose }) => {
   const questions = useMemo(() => mockQuestions(mock.id), [mock.id]);
-  const [chosen, setChosen] = useState<Record<string, number>>({});
+  const [chosen, setChosen] = useState<Choices>(() => loadProgress(mock.id));
   const top = useRef<HTMLDivElement>(null);
   const answered = Object.keys(chosen).length;
   const progress = `${score(questions, chosen)} correct. ${answered} of ${questions.length} answered.`;
 
+  const update = (next: Choices) => {
+    setChosen(next);
+    saveProgress(mock.id, next);
+  };
+
   const restart = () => {
-    setChosen({});
+    update({});
     top.current?.scrollIntoView();
   };
 
@@ -55,7 +60,7 @@ export const MockQuiz: React.FC<{ mock: Mock; onClose: () => void }> = ({ mock, 
                           type="radio"
                           name={q.id}
                           checked={pick === i}
-                          onChange={() => setChosen((c) => ({ ...c, [q.id]: i }))}
+                          onChange={() => update({ ...chosen, [q.id]: i })}
                           className="mt-1"
                         />
                         <span>
@@ -86,6 +91,7 @@ export const MockQuiz: React.FC<{ mock: Mock; onClose: () => void }> = ({ mock, 
       >
         Start again
       </button>
+      <p className="text-xs text-fg-muted">Your answers are saved in this browser only.</p>
     </div>
   );
 };
