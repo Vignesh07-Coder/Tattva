@@ -17,9 +17,9 @@ const listeners = new Set<() => void>();
 
 function readPersistedTheme(): Theme {
   try {
-    return localStorage.getItem(STORAGE_KEY) === 'light' ? 'light' : 'dark';
+    return localStorage.getItem(STORAGE_KEY) === 'dark' ? 'dark' : 'light';
   } catch {
-    return 'dark';
+    return 'light';
   }
 }
 
@@ -38,10 +38,10 @@ function subscribe(onStoreChange: () => void) {
 }
 
 // Server (and the client's very first render, to match it and avoid a
-// hydration mismatch) always sees 'dark'; useSyncExternalStore then
+// hydration mismatch) always sees 'light'; useSyncExternalStore then
 // transparently re-syncs to the real persisted value right after mount.
 function getServerSnapshot(): Theme {
-  return 'dark';
+  return 'light';
 }
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
