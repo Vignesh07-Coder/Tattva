@@ -148,6 +148,29 @@ Same migration. Primary key `(inquiry_id, concept_a, concept_b)` with `concept_a
 
 Migrations `20261127130000_community_ingestion.sql` and `20261129120000_community_server_writes.sql`. Posts and comments are readable by everyone; a user reads only their own sparks. **No browser writes:** the API writes with the service role after verifying the caller, and sets author names and spark counts itself. Each published post also creates a `learning_sources` row so it can start an inquiry. Curated NPTEL lectures are added to `learning_sources` on first use (migration `20261127120000_nptel_curriculum_sources.sql`, which also lowers the minimum duration to 1 minute).
 
+### 3.11 Library data model (courses, topics, sources, exams, forks)
+
+Migration `supabase/migrations/20261203120000_library_data_model.sql`. Topics and source blocks exist once; courses, exams and workspaces point at them. Types are in `packages/contracts/src/library.ts`. Nothing reads these tables yet, and no topics, sources or exams are seeded.
+
+| Table | Notes |
+|---|---|
+| `courses` | `key` primary key, seeded with the two curated courses. `course_enrollments.course_key` references it. |
+| `topics`, `topic_prerequisites`, `course_topics`, `topic_lectures` | One row per topic; teaching order is per course. Longer prerequisite cycles are not prevented by the database. |
+| `source_works` | Title, authors, origin and licence, all required. |
+| `source_versions` | Checksum and `extraction_method` (`latex_parser` or `manual`; there is no AI method). `published_at` is null until published. |
+| `source_blocks` | Typed text (`definition`, `theorem`, `proof`, `example`, `exercise`, `prose`) with `review_status`. |
+| `topic_blocks` | Which blocks cover a topic, and whether each is required. |
+| `exams`, `exam_entries` | `semester` or `competitive`. An entry keeps the syllabus wording; `topic_id` is null until mapped. |
+| `workspace_forks` | A learner's own copy of **one block**, linked to the block (and so the version) it came from. |
+
+**Access (RLS):** signed-in users can only read library tables. They see published versions and, within them, approved blocks. Forks are owner-only. Writes to the library go through the service role.
+
+**Immutability:** once a version is published, triggers refuse changes to the version, its blocks and its work, even from the service role. Source tables cannot be truncated. A correction is a new version. A database owner can still disable triggers.
+
+**Coverage** is computed, never stored or typed (`apps/api/src/services/coverage.ts`): `no_source` when no linked block is visible, `ready` when there is at least one required block and all are visible, otherwise `partial`. It must be computed with server credentials, because a learner's read hides the missing blocks.
+
+**Test:** `apps/api/src/db/libraryDataModel.test.ts` applies all migrations to PGlite (Postgres in process) and checks these rules. Supabase's roles and `auth` schema are stand-ins there, so check a real project after migrating.
+
 ## 4. `trap_metadata` shape (Proposed, pending UX finalization)
 
 ```json
