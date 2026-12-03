@@ -3,8 +3,8 @@ import { z } from 'zod';
 /**
  * Course enrollments (docs/MVP.md, Phase 1). Pressing "Inquire" on a
  * Masterclass course enrolls the learner; Workspaces lists their courses.
- * The keys are the curated courses we ship today. Phase 2 replaces them with
- * rows in a `courses` table.
+ * The keys are the curated courses we ship today; they match the rows seeded
+ * in the `courses` table.
  */
 export const courseKeySchema = z.enum(['maths-for-ml', 'coa']);
 

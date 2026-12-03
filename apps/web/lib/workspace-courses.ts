@@ -7,7 +7,7 @@ export interface CourseInfo {
   title: string;
 }
 
-/** The curated Masterclass courses. Phase 2 replaces this list with database rows. */
+/** The curated Masterclass courses; keys match the rows in the `courses` table. */
 export const COURSES: ReadonlyArray<CourseInfo> = [
   { key: 'maths-for-ml', track: 'Maths for ML', title: 'Mathematical Foundations of Machine Learning (IISc)' },
   { key: 'coa', track: 'COA', title: 'Computer Organization and Architecture (NPTEL)' },
