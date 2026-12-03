@@ -101,6 +101,31 @@ export const examEntrySchema = z.object({
 });
 export type ExamEntry = z.infer<typeof examEntrySchema>;
 
+export const examOutlineEntrySchema = z.object({
+  id: z.uuid(),
+  section: z.string(),
+  position: z.int().positive(),
+  syllabusText: z.string(),
+  status: coverageStatusSchema,
+});
+export type ExamOutlineEntry = z.infer<typeof examOutlineEntrySchema>;
+
+/** An exam with its syllabus lines. No entries means no syllabus has been added. */
+export const examOutlineSchema = z.object({
+  id: z.uuid(),
+  slug: slugSchema,
+  category: examCategorySchema,
+  title: z.string(),
+  institution: z.string().nullable(),
+  programme: z.string().nullable(),
+  semester: z.int().nullable(),
+  entries: z.array(examOutlineEntrySchema),
+});
+export type ExamOutline = z.infer<typeof examOutlineSchema>;
+
+export const listExamsResponseSchema = z.object({ data: z.array(examOutlineSchema) });
+export type ListExamsResponse = z.infer<typeof listExamsResponseSchema>;
+
 /** The learner's own copy of one library block. */
 export const workspaceForkSchema = z.object({
   id: z.uuid(),

@@ -215,6 +215,18 @@ describe('library data model migration', () => {
     expect(r.rows).toEqual([{ anon: false, extra: false, can_read: true, can_enroll: true }]);
   });
 
+  it('loads the semester syllabus for learners, with two subjects still empty', async () => {
+    const r = await ua(`select e.slug, count(x.id)::int as lines from exams e
+      left join exam_entries x on x.exam_id = e.id group by e.slug order by e.slug`);
+    expect(r.rows).toEqual([
+      { slug: 'reva-s3-coa', lines: 21 },
+      { slug: 'reva-s3-data-structures', lines: 16 },
+      { slug: 'reva-s3-dbms', lines: 15 },
+      { slug: 'reva-s3-discrete-maths', lines: 0 },
+      { slug: 'reva-s3-oop-cpp', lines: 0 },
+    ]);
+  });
+
   // The API reads graphs with the caller's token, so RLS must scope these.
   it('shows a learner only their own inquiry graph', async () => {
     const source = '20000000-0000-4000-8000-000000000001';
