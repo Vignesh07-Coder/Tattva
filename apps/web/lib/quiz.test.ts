@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import bank from '../data/icclQuiz.json';
-import { ICCL_MOCKS, mockQuestions, score } from './quiz';
+import { ICCL_MOCKS, loadProgress, mockQuestions, saveProgress, score } from './quiz';
 
 const all = ICCL_MOCKS.flatMap((m) => mockQuestions(m.id));
 
@@ -45,5 +45,41 @@ describe('ICCL mock quizzes', () => {
     const questions = mockQuestions('mock-1');
     const [first, second] = questions;
     expect(score(questions, { [first!.id]: first!.answer, [second!.id]: (second!.answer + 1) % 4 })).toBe(1);
+  });
+});
+
+describe('saved progress', () => {
+  const useStorage = () => {
+    const store = new Map<string, string>();
+    vi.stubGlobal('localStorage', {
+      getItem: (key: string) => store.get(key) ?? null,
+      setItem: (key: string, value: string) => store.set(key, value),
+    });
+    return store;
+  };
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('restores answers for the same mock only', () => {
+    useStorage();
+    const [first] = mockQuestions('mock-1');
+    saveProgress('mock-1', { [first!.id]: 2 });
+    expect(loadProgress('mock-1')).toEqual({ [first!.id]: 2 });
+    expect(loadProgress('mock-2')).toEqual({});
+  });
+
+  it('clears when saved empty', () => {
+    useStorage();
+    const [first] = mockQuestions('mock-1');
+    saveProgress('mock-1', { [first!.id]: 1 });
+    saveProgress('mock-1', {});
+    expect(loadProgress('mock-1')).toEqual({});
+  });
+
+  it('ignores damaged or blocked storage', () => {
+    useStorage().set('tattva_quiz_mock-1', 'not json');
+    expect(loadProgress('mock-1')).toEqual({});
+    vi.unstubAllGlobals();
+    expect(loadProgress('mock-1')).toEqual({});
+    expect(() => saveProgress('mock-1', {})).not.toThrow();
   });
 });

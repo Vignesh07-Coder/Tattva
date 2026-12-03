@@ -40,3 +40,40 @@ export function mockQuestions(mockId: string): QuizItem[] {
 export function score(questions: ReadonlyArray<QuizItem>, chosen: Readonly<Record<string, number>>): number {
   return questions.filter((q) => chosen[q.id] === q.answer).length;
 }
+
+/** Question id to the index of the chosen option. */
+export type Choices = Record<string, number>;
+
+const progressKey = (mockId: string) => `tattva_quiz_${mockId}`;
+
+/**
+ * Progress stays on this device. The chosen option's text is stored, not its
+ * position, so a later change to the question bank cannot move a saved answer.
+ * Blocked or damaged storage never breaks the quiz.
+ */
+export function loadProgress(mockId: string): Choices {
+  try {
+    const saved = JSON.parse(localStorage.getItem(progressKey(mockId)) ?? '{}') as Record<string, unknown>;
+    const chosen: Choices = {};
+    for (const q of mockQuestions(mockId)) {
+      const index = q.options.indexOf(saved[q.id] as string);
+      if (index >= 0) chosen[q.id] = index;
+    }
+    return chosen;
+  } catch {
+    return {};
+  }
+}
+
+export function saveProgress(mockId: string, chosen: Readonly<Choices>): void {
+  const saved: Record<string, string> = {};
+  for (const q of mockQuestions(mockId)) {
+    const index = chosen[q.id];
+    if (index !== undefined) saved[q.id] = q.options[index]!;
+  }
+  try {
+    localStorage.setItem(progressKey(mockId), JSON.stringify(saved));
+  } catch {
+    // Storage full or blocked: the quiz still works, it just is not saved.
+  }
+}
