@@ -26,7 +26,7 @@ export const MockQuiz: React.FC<{ mock: Mock; onClose: () => void }> = ({ mock, 
       <button type="button" onClick={onClose} className="text-xs font-semibold text-fg-muted hover:text-fg cursor-pointer">
         ← Back to Exams
       </button>
-      <h1 className="font-display text-3xl">ICCL · {mock.title}</h1>
+      <h1 className="font-display text-3xl">{mock.subject} · {mock.title}</h1>
       <p role="status" className="sticky top-0 z-10 bg-surface-1 py-2 text-sm font-semibold">
         {progress}
       </p>
@@ -39,8 +39,13 @@ export const MockQuiz: React.FC<{ mock: Mock; onClose: () => void }> = ({ mock, 
             <li key={q.id} className="rounded-2xl border border-line bg-surface-2 p-4">
               <fieldset disabled={done}>
                 <legend className="mb-2 text-sm font-semibold">
-                  {n + 1}. {q.question}
+                  {n + 1}. {q.question.split('\n')[0]}
                 </legend>
+                {q.question.includes('\n') && (
+                  <pre className="mb-2 overflow-x-auto rounded-lg border border-line bg-surface-1 p-3 font-mono text-xs">
+                    {q.question.slice(q.question.indexOf('\n') + 1)}
+                  </pre>
+                )}
                 <div className="space-y-1">
                   {q.options.map((option, i) => {
                     const correct = done && i === q.answer;

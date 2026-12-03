@@ -1,5 +1,6 @@
 import bank from '../data/icclQuiz.json';
 import explanations from '../data/icclExplanations.json';
+import java from '../data/javaQuiz.json';
 
 export interface QuizItem {
   id: string;
@@ -13,13 +14,25 @@ export interface QuizItem {
 
 export interface Mock {
   id: string;
+  subject: string;
   title: string;
 }
 
-export const ICCL_MOCKS: ReadonlyArray<Mock> = bank.mocks.map(({ id, title }) => ({ id, title }));
+export const ICCL_MOCKS: ReadonlyArray<Mock> = bank.mocks.map(({ id, title }) => ({ id, title, subject: 'ICCL' }));
+
+export const JAVA_QUIZZES: ReadonlyArray<Mock> = java.quizzes.map(({ id, title }) => ({ id, title, subject: 'Java' }));
+
+export const JAVA_REVISION: ReadonlyArray<{ unit: number; question: string; answer: string; killConfusion?: string }> =
+  java.revision;
 
 /** A mock's questions in order, with options arranged as that mock shows them. */
 export function mockQuestions(mockId: string): QuizItem[] {
+  const javaQuiz = java.quizzes.find((quiz) => quiz.id === mockId);
+  if (javaQuiz) {
+    const byJavaId = new Map(java.questions.map((item) => [item.id, item]));
+    return javaQuiz.questionIds.map((id) => byJavaId.get(id)!);
+  }
+
   const mock = bank.mocks.find((m) => m.id === mockId);
   if (!mock) return [];
   const byId = new Map(bank.questions.map((q) => [q.id, q]));

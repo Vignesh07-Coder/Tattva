@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import bank from '../data/icclQuiz.json';
-import { ICCL_MOCKS, loadProgress, mockQuestions, saveProgress, score } from './quiz';
+import { ICCL_MOCKS, JAVA_QUIZZES, JAVA_REVISION, loadProgress, mockQuestions, saveProgress, score } from './quiz';
 
 const all = ICCL_MOCKS.flatMap((m) => mockQuestions(m.id));
 
@@ -45,6 +45,26 @@ describe('ICCL mock quizzes', () => {
     const questions = mockQuestions('mock-1');
     const [first, second] = questions;
     expect(score(questions, { [first!.id]: first!.answer, [second!.id]: (second!.answer + 1) % 4 })).toBe(1);
+  });
+});
+
+describe('Java quizzes and revision sheet', () => {
+  it('has four quizzes of 20 different, explained questions', () => {
+    expect(JAVA_QUIZZES).toHaveLength(4);
+    for (const quiz of JAVA_QUIZZES) {
+      const questions = mockQuestions(quiz.id);
+      expect(new Set(questions.map((q) => q.question)).size).toBe(20);
+      for (const q of questions) {
+        expect(new Set(q.options).size, q.question).toBe(4);
+        expect(q.options[q.answer], q.question).toBeDefined();
+        expect(q.explanation, q.question).not.toBe('');
+      }
+    }
+  });
+
+  it('has 30 revision questions, each ending with a question mark', () => {
+    expect(JAVA_REVISION).toHaveLength(30);
+    for (const item of JAVA_REVISION) expect(item.question.endsWith('?'), item.question).toBe(true);
   });
 });
 

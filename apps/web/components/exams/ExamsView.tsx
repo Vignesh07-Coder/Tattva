@@ -5,8 +5,9 @@ import { ChevronDown, ChevronRight } from 'lucide-react';
 import type { CoverageStatus, ExamCategory, ExamOutline } from '@tattva/contracts';
 import { listExams } from '../../lib/api-client';
 import { countReady, groupBySection, groupBySemester } from '../../lib/exams';
-import { ICCL_MOCKS, type Mock } from '../../lib/quiz';
+import { ICCL_MOCKS, JAVA_QUIZZES, type Mock } from '../../lib/quiz';
 import { MockQuiz } from './MockQuiz';
+import { RevisionSheet } from './RevisionSheet';
 
 const STATUS_LABEL: Record<CoverageStatus, string> = {
   ready: 'Ready',
@@ -90,6 +91,28 @@ function IcclCard({ onStart }: { onStart: (mock: Mock) => void }) {
   );
 }
 
+function JavaCard({ onStart, onRevise }: { onStart: (quiz: Mock) => void; onRevise: () => void }) {
+  const button = 'rounded-lg bg-gold px-3 py-2 text-xs font-bold text-gold-ink hover:bg-gold-hover cursor-pointer';
+  return (
+    <section className="rounded-2xl border border-line bg-surface-2 p-4">
+      <h2 className="font-display text-lg text-fg">Object Oriented Programming using Java</h2>
+      <p className="mt-1 text-xs text-fg-muted">
+        REVA University · Semester 3 · Viva and interview practice, 20 questions per unit
+      </p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {JAVA_QUIZZES.map((quiz) => (
+          <button key={quiz.id} type="button" onClick={() => onStart(quiz)} className={button}>
+            {quiz.title}
+          </button>
+        ))}
+        <button type="button" onClick={onRevise} className={button}>
+          Revision sheet: 30 Q&amp;A
+        </button>
+      </div>
+    </section>
+  );
+}
+
 /** Syllabus checklists. Each line's status is computed by the server from the library. */
 export const ExamsView: React.FC = () => {
   const [category, setCategory] = useState<ExamCategory>('semester');
@@ -110,8 +133,10 @@ export const ExamsView: React.FC = () => {
   }, []);
 
   const [mock, setMock] = useState<Mock | null>(null);
+  const [revising, setRevising] = useState(false);
   const semesters = groupBySemester(exams ?? []);
 
+  if (revising) return <RevisionSheet onClose={() => setRevising(false)} />;
   if (mock) return <MockQuiz mock={mock} onClose={() => setMock(null)} />;
 
   return (
@@ -139,7 +164,12 @@ export const ExamsView: React.FC = () => {
         ))}
       </div>
 
-      {category === 'semester' && <IcclCard onStart={setMock} />}
+      {category === 'semester' && (
+        <>
+          <JavaCard onStart={setMock} onRevise={() => setRevising(true)} />
+          <IcclCard onStart={setMock} />
+        </>
+      )}
 
       {category === 'competitive' ? (
         <p className="text-sm text-fg-muted">Competitive exams are coming soon.</p>
