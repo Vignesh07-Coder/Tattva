@@ -26,6 +26,7 @@ import { CreateInquiryView } from '../inquiry/CreateInquiryView';
 import { Workspace } from './Workspace';
 import { CommunityView } from '../community/CommunityView';
 import { WorkspacesView } from '../workspaces/WorkspacesView';
+import { ExamsView } from '../exams/ExamsView';
 import { courseKeyForTrack } from '../../lib/workspace-courses';
 import { EngineeringVideosView } from '../masterclass/EngineeringVideosView';
 import { VideoPlayerModal } from '../masterclass/VideoPlayerModal';
@@ -393,6 +394,10 @@ export function WorkspaceEntry() {
               onConvertVideoToInquiry={handleConvertVideoToInquiry}
               enrolledCourseKeys={enrolledCourseKeys}
             />
+          </div>
+        ) : activeView === 'exams' ? (
+          <div className="h-full overflow-y-auto">
+            <ExamsView />
           </div>
         ) : activeView === 'community' ? (
           <div className="h-full overflow-y-auto">

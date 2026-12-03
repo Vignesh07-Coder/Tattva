@@ -247,6 +247,10 @@ Related: [ARCHITECTURE.md](ARCHITECTURE.md) · [DATABASE.md](DATABASE.md) · [im
 - **Expected errors:** `400` unknown `courseKey`, `401`.
 - **Database interactions:** `course_enrollments` (migration `20261202120000_course_enrollments.sql`). RLS limits rows to the caller; leaving a course is not supported yet.
 
+### Exams
+
+`GET /api/v1/exams` (authenticated) returns `ListExamsResponse`: every exam with its syllabus lines in order, each with a computed `status` (`ready`, `partial`, `no_source`). An exam with no lines has no syllabus yet. Read-only.
+
 ## 7. Consistency with the domain model
 
 Every endpoint above reads or writes only the five entities defined in [DATABASE.md](DATABASE.md): `learning_sources`, `inquiries`, `question_nodes`, `follow_up_questions`, `wallet_transactions`. No endpoint references Tattva 200, Arena, or badge entities, consistent with their deferral in [ARCHITECTURE.md §10.9](ARCHITECTURE.md#109-explicitly-deferred-not-mvp).

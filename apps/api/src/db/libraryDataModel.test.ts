@@ -205,4 +205,60 @@ describe('library data model migration', () => {
     const old = await svc(`select count(*)::int as n from course_enrollments`);
     expect(old.rows).toEqual([{ n: 1 }]);
   });
+
+  it('grants learners only select and insert on enrollments, and anon nothing', async () => {
+    const r = await db.query(`select
+      has_table_privilege('anon', 'public.course_enrollments', 'select,insert,update,delete,truncate') as anon,
+      has_table_privilege('authenticated', 'public.course_enrollments', 'update,delete,truncate') as extra,
+      has_table_privilege('authenticated', 'public.course_enrollments', 'select') as can_read,
+      has_table_privilege('authenticated', 'public.course_enrollments', 'insert') as can_enroll`);
+    expect(r.rows).toEqual([{ anon: false, extra: false, can_read: true, can_enroll: true }]);
+  });
+
+  it('loads the semester syllabus for learners, with two subjects still empty', async () => {
+    const r = await ua(`select e.slug, count(x.id)::int as lines from exams e
+      left join exam_entries x on x.exam_id = e.id group by e.slug order by e.slug`);
+    expect(r.rows).toEqual([
+      { slug: 'reva-s3-coa', lines: 21 },
+      { slug: 'reva-s3-data-structures', lines: 16 },
+      { slug: 'reva-s3-dbms', lines: 15 },
+      { slug: 'reva-s3-discrete-maths', lines: 0 },
+      { slug: 'reva-s3-oop-cpp', lines: 0 },
+    ]);
+  });
+
+  // The API reads graphs with the caller's token, so RLS must scope these.
+  it('shows a learner only their own inquiry graph', async () => {
+    const source = '20000000-0000-4000-8000-000000000001';
+    const inquiry = '20000000-0000-4000-8000-000000000002';
+    const node = '20000000-0000-4000-8000-000000000003';
+    await db.exec(`
+      insert into learning_sources (id, title, description, content, source_type, duration_minutes, source_reference)
+        values ('${source}', 't', 'd', 'c', 'document', 30, 'r');
+      insert into inquiries (id, user_id, learning_source_id) values ('${inquiry}', '${A}', '${source}');
+      insert into question_nodes (id, inquiry_id, user_question, ai_explanation) values ('${node}', '${inquiry}', 'q', 'a');
+      insert into follow_up_questions (question_node_id, position, question_text) values ('${node}', 1, 'f');
+      insert into concepts (inquiry_id, name, slug) values ('${inquiry}', 'n', 'n');
+      insert into node_concepts (question_node_id, concept_id, role, weight)
+        select '${node}', id, 'uses', 1 from concepts;
+    `);
+    for (const table of [
+      'inquiries',
+      'question_nodes',
+      'follow_up_questions',
+      'concepts',
+      'node_concepts',
+    ]) {
+      expect((await ua(`select * from ${table}`)).rows, `owner reads ${table}`).toHaveLength(1);
+      expect((await ub(`select * from ${table}`)).rows, `other user reads ${table}`).toHaveLength(
+        0,
+      );
+    }
+    for (const table of ['concept_edges', 'concept_link_rejections']) {
+      expect(
+        (await ua(`select * from ${table}`)).error,
+        `owner may query ${table}`,
+      ).toBeUndefined();
+    }
+  });
 });

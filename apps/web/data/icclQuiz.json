@@ -1,0 +1,6161 @@
+{
+ "questions": [
+  {
+   "id": "p1",
+   "source": "practice-document",
+   "question": "Judicial Review function of the Supreme Court means the power to",
+   "options": [
+    "Review the functioning of judiciary in the country",
+    "Review the functioning of Government",
+    "Examine the constitutional validity of the laws",
+    "Review its own judgement"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p2",
+   "source": "practice-document",
+   "question": "The salary of the Chief Justice of India is paid out of",
+   "options": [
+    "Consolidated Account of India",
+    "Consolidated Fund of India",
+    "Consolidated Account maintained by RBI",
+    "None of the above"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p3",
+   "source": "practice-document",
+   "question": "The Supreme Court of India comprises _____ Chief Justice and _____ other Judges",
+   "options": [
+    "One and 25",
+    "One and 33",
+    "One and 28",
+    "One and 37"
+   ],
+   "answer": 3,
+   "note": "Updated: the strength was raised from 33 to 37 judges (besides the Chief Justice) in May 2026. The practice document marks 33."
+  },
+  {
+   "id": "p4",
+   "source": "practice-document",
+   "question": "Supreme Court Judges retire at the age of _____ years",
+   "options": [
+    "62",
+    "63",
+    "64",
+    "65"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p5",
+   "source": "practice-document",
+   "question": "The President of India can get elected _____ number of times",
+   "options": [
+    "Once",
+    "Twice",
+    "Three times",
+    "No limit for getting elected"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p6",
+   "source": "practice-document",
+   "question": "_____ is the upper house of the Indian Parliament",
+   "options": [
+    "Lok Sabha",
+    "Rajya Sabha",
+    "Rashtrapati Bhavan",
+    "Constituent Assembly"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p7",
+   "source": "practice-document",
+   "question": "Which organ of the Parliament is called the \"Purse of the Nation\"?",
+   "options": [
+    "Reserve Bank of India",
+    "State Bank of India",
+    "Lok Sabha",
+    "Rajya Sabha"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p8",
+   "source": "practice-document",
+   "question": "What is the minimum attendance required to conduct the proceedings of Lok Sabha and Rajya Sabha?",
+   "options": [
+    "10%",
+    "1/10th of members",
+    "Both a & b",
+    "50%"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p9",
+   "source": "practice-document",
+   "question": "What is the maximum strength of Lok Sabha?",
+   "options": [
+    "545",
+    "550",
+    "552",
+    "555"
+   ],
+   "answer": 1,
+   "note": "Updated: the maximum is 550 since the 104th Amendment ended Anglo-Indian nominations. The practice document marks 552."
+  },
+  {
+   "id": "p10",
+   "source": "practice-document",
+   "question": "Who was the first President of the Republic of India?",
+   "options": [
+    "M. K. Gandhi",
+    "Dr. Rajendra Prasad",
+    "Pt. Jawaharlal Nehru",
+    "Pt. Motilal Nehru"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p11",
+   "source": "practice-document",
+   "question": "A Bill is a",
+   "options": [
+    "Draft legislation",
+    "An Act of the Parliament",
+    "A policy",
+    "None of the above"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p12",
+   "source": "practice-document",
+   "question": "The age of retirement of the Judges of the High Court is",
+   "options": [
+    "62 years",
+    "60 years",
+    "65 years",
+    "58 years"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p13",
+   "source": "practice-document",
+   "question": "The Chief Justice and other Judges of the High Court are appointed by the",
+   "options": [
+    "Chief Justice of the Supreme Court",
+    "Chief Minister of the concerned state",
+    "Governor of the concerned state",
+    "President"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p14",
+   "source": "practice-document",
+   "question": "The total number of High Courts in India at present is",
+   "options": [
+    "15",
+    "25",
+    "20",
+    "18"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p15",
+   "source": "practice-document",
+   "question": "The Judges of the Supreme Court can be removed from office by the",
+   "options": [
+    "President on request of the Parliament",
+    "Chief Justice of India",
+    "Prime Minister",
+    "None of the above"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p16",
+   "source": "practice-document",
+   "question": "For how long did the Constituent Assembly work on the Constitution of India?",
+   "options": [
+    "2 years, 11 months and 18 days",
+    "3 years, 12 months and 16 days",
+    "4 years, 18 months and 6 days",
+    "None of the above"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p17",
+   "source": "practice-document",
+   "question": "Which Article declares India as a Union of States?",
+   "options": [
+    "Art 356",
+    "Art 365",
+    "Art 1",
+    "None of the above"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p18",
+   "source": "practice-document",
+   "question": "The Chief Justice of India is appointed by",
+   "options": [
+    "Governor",
+    "Chief Minister of Delhi",
+    "President",
+    "Prime Minister"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p19",
+   "source": "practice-document",
+   "question": "Which Article pertains to State Emergency?",
+   "options": [
+    "355",
+    "356",
+    "365",
+    "360"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p20",
+   "source": "practice-document",
+   "question": "_____ is the official residence of the President of India",
+   "options": [
+    "Rashtrapati Bhavan",
+    "Rashtrapati Nilayam",
+    "Both a & c",
+    "Rashtra Gruha"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p21",
+   "source": "practice-document",
+   "question": "The Chairman of the State Planning Board is",
+   "options": [
+    "Prime Minister",
+    "Chief Minister",
+    "President",
+    "Speaker of Lok Sabha"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p22",
+   "source": "practice-document",
+   "question": "In the absence of the Governor, who acts as acting Governor?",
+   "options": [
+    "Chief Minister of the State",
+    "Chief Justice of the State High Court",
+    "Any other judge of the High Court",
+    "New Governor"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p23",
+   "source": "practice-document",
+   "question": "The Supreme Court started functioning on",
+   "options": [
+    "26th Nov 1949",
+    "26th Jan 1950",
+    "26th Jan 1949",
+    "26th Nov 1950"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p24",
+   "source": "practice-document",
+   "question": "Which Article gives the Supreme Court power to strike down laws violating Fundamental Rights?",
+   "options": [
+    "11",
+    "12",
+    "13",
+    "14"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p25",
+   "source": "practice-document",
+   "question": "Calcutta High Court was set up in the year",
+   "options": [
+    "1868",
+    "1884",
+    "1885",
+    "1862"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p26",
+   "source": "practice-document",
+   "question": "The concept of Public Interest Litigation was developed by",
+   "options": [
+    "Justice Madhav Iyer and Justice Venkatachalaiah",
+    "Justice Krishna Iyer and Justice P. N. Bhagwati",
+    "Justice Krishna Iyer and Justice Madhav Iyer",
+    "None of the above"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p27",
+   "source": "practice-document",
+   "question": "Which Part of the Constitution deals with distribution of powers between Centre and States?",
+   "options": [
+    "X",
+    "XX",
+    "XI",
+    "XXI"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p28",
+   "source": "practice-document",
+   "question": "The Election Commission is appointed by",
+   "options": [
+    "Election Commissioner",
+    "Chief Election Officer",
+    "Prime Minister",
+    "President"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p29",
+   "source": "practice-document",
+   "question": "How many Articles were there originally in the Constitution of India?",
+   "options": [
+    "395",
+    "397",
+    "403",
+    "410"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p30",
+   "source": "practice-document",
+   "question": "The Constitution is the supreme law of the land. It is protected by",
+   "options": [
+    "Supreme Court",
+    "Parliament",
+    "Constituent Assembly",
+    "President"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p31",
+   "source": "practice-document",
+   "question": "Lok Sabha is also called",
+   "options": [
+    "House of People",
+    "Lower House",
+    "Both a & b",
+    "None"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p32",
+   "source": "practice-document",
+   "question": "Rajya Sabha can retain a Money Bill for a duration of",
+   "options": [
+    "14 hours",
+    "14 days",
+    "6 months",
+    "6 days"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p33",
+   "source": "practice-document",
+   "question": "The Constitution of India provides for a",
+   "options": [
+    "Presidential form of Government",
+    "Cabinet system of Government",
+    "Monarchy government",
+    "Bicameral system of government"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p34",
+   "source": "practice-document",
+   "question": "Who was the first Prime Minister of independent India?",
+   "options": [
+    "Pt. Jawaharlal Nehru",
+    "Pt. Motilal Nehru",
+    "Dr. B. R. Ambedkar",
+    "Dr. Rajendra Prasad"
+   ],
+   "answer": 0,
+   "note": "The practice document appears to mark another option; Jawaharlal Nehru was the first Prime Minister."
+  },
+  {
+   "id": "p35",
+   "source": "practice-document",
+   "question": "The terms 'Socialist', 'Secular' and 'Integrity' were added to the Preamble through which amendment?",
+   "options": [
+    "41st",
+    "42nd",
+    "44th",
+    "None of the above"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p36",
+   "source": "practice-document",
+   "question": "The procedure of amendment of the Constitution is laid out under Article",
+   "options": [
+    "360",
+    "365",
+    "368",
+    "None"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p37",
+   "source": "practice-document",
+   "question": "The Directive Principles of State Policy were borrowed from",
+   "options": [
+    "USA",
+    "UK",
+    "Irish Constitution",
+    "Switzerland"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p38",
+   "source": "practice-document",
+   "question": "The Union List consists of _____ subjects",
+   "options": [
+    "47",
+    "66",
+    "98",
+    "None"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p39",
+   "source": "practice-document",
+   "question": "Which Article pertains to the Right to Education?",
+   "options": [
+    "20A",
+    "21A",
+    "22A",
+    "None"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p40",
+   "source": "practice-document",
+   "question": "Which Article prohibits bonded labour?",
+   "options": [
+    "23",
+    "22",
+    "20",
+    "19"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p41",
+   "source": "practice-document",
+   "question": "Which are called the \"Instruments of Instructions\" to the Government?",
+   "options": [
+    "Constitution",
+    "Fundamental Duties",
+    "Fundamental Rights",
+    "Directive Principles of State Policy"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p42",
+   "source": "practice-document",
+   "question": "The Chairman of Rajya Sabha is also the _____ of India",
+   "options": [
+    "Prime Minister",
+    "Vice President",
+    "President",
+    "Chief Justice"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p43",
+   "source": "practice-document",
+   "question": "Who was the first Speaker of the first Lok Sabha?",
+   "options": [
+    "K. M. Munshi",
+    "Jawaharlal Nehru",
+    "G. V. Mavlankar",
+    "Dr. B. R. Ambedkar"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p44",
+   "source": "practice-document",
+   "question": "The maximum membership allowed in Rajya Sabha by the Constitution is",
+   "options": [
+    "530",
+    "543",
+    "250",
+    "360"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p45",
+   "source": "practice-document",
+   "question": "The Indian Constitution is based on the principles of",
+   "options": [
+    "Secularism",
+    "Democracy",
+    "Justice",
+    "Socialism",
+    "All the above"
+   ],
+   "answer": 4
+  },
+  {
+   "id": "p46",
+   "source": "practice-document",
+   "question": "The High Courts and Supreme Court issue _____ for protection of Fundamental Rights",
+   "options": [
+    "Bills",
+    "Verdicts",
+    "Writs",
+    "Ordinances"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p47",
+   "source": "practice-document",
+   "question": "Who is the Commander-in-Chief of India's armed forces?",
+   "options": [
+    "Prime Minister",
+    "Chief Justice of India",
+    "President of India",
+    "Chief of Defence Staff"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p48",
+   "source": "practice-document",
+   "question": "The Indian Constitution believes in Secularism. This means",
+   "options": [
+    "Religion is an affair of the State",
+    "Religion is patronized by the State",
+    "It is a private affair of the citizens",
+    "None of the above"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p49",
+   "source": "practice-document",
+   "question": "India has a _____ form of Government",
+   "options": [
+    "Parliamentary",
+    "Presidential",
+    "Dictatorial",
+    "Monarchy"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p50",
+   "source": "practice-document",
+   "question": "Democracy means government",
+   "options": [
+    "By the people",
+    "For the people",
+    "Of the people",
+    "All the above"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p51",
+   "source": "practice-document",
+   "question": "Who is the current Chief Minister of Karnataka?",
+   "options": [
+    "D. K. Shivakumar",
+    "H. D. Kumaraswamy",
+    "Siddaramaiah",
+    "B. S. Yediyurappa"
+   ],
+   "answer": 0,
+   "note": "Updated: D. K. Shivakumar took office in June 2026. The practice document marks Siddaramaiah."
+  },
+  {
+   "id": "p52",
+   "source": "practice-document",
+   "question": "The primary source of the Indian Constitution is the",
+   "options": [
+    "Irish Constitution",
+    "British Constitution",
+    "Constitution of USA",
+    "None of the above"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p53",
+   "source": "practice-document",
+   "question": "The Council of Ministers is responsible to the",
+   "options": [
+    "President",
+    "Prime Minister",
+    "Lok Sabha",
+    "Rajya Sabha"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p54",
+   "source": "practice-document",
+   "question": "Who was the President of the Constituent Assembly?",
+   "options": [
+    "Pt. Jawaharlal Nehru",
+    "Dr. K. M. Munshi",
+    "Dr. B. R. Ambedkar",
+    "Dr. Rajendra Prasad"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p55",
+   "source": "practice-document",
+   "question": "Which writ protects you from illegal arrest or detention?",
+   "options": [
+    "Prohibition",
+    "Certiorari",
+    "Habeas Corpus",
+    "None of the above"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p56",
+   "source": "practice-document",
+   "question": "The bicameral legislative system was borrowed from",
+   "options": [
+    "USA",
+    "UK",
+    "Irish Constitution",
+    "Switzerland"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p57",
+   "source": "practice-document",
+   "question": "Which Article is called the Heart and Soul of the Indian Constitution?",
+   "options": [
+    "17",
+    "32",
+    "21A",
+    "51"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p58",
+   "source": "practice-document",
+   "question": "The Council of States in India is generally known as",
+   "options": [
+    "Lok Sabha",
+    "Rajya Sabha",
+    "Parliament",
+    "Ad hoc Committee"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p59",
+   "source": "practice-document",
+   "question": "The Chairman of the Planning Commission was the",
+   "options": [
+    "Prime Minister",
+    "Governor of Planning Commission",
+    "President",
+    "Governor of RBI"
+   ],
+   "answer": 0,
+   "note": "The Planning Commission was replaced by NITI Aayog in 2015."
+  },
+  {
+   "id": "p60",
+   "source": "practice-document",
+   "question": "The President nominates _____ members to Rajya Sabha",
+   "options": [
+    "10",
+    "12",
+    "2",
+    "250"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p61",
+   "source": "practice-document",
+   "question": "_____ is the nominal executive at the State level",
+   "options": [
+    "Chief Minister",
+    "Governor",
+    "State Home Minister",
+    "Prime Minister"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p62",
+   "source": "practice-document",
+   "question": "Who chooses the Speaker of Lok Sabha?",
+   "options": [
+    "House of the People",
+    "Electoral College",
+    "Council of States",
+    "Election Commission"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p63",
+   "source": "practice-document",
+   "question": "The power of Judicial Review of the Supreme Court is given by the",
+   "options": [
+    "President",
+    "Parliament",
+    "Constitution",
+    "Chief Justice of India"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p64",
+   "source": "practice-document",
+   "question": "What is the tenure of the President of India?",
+   "options": [
+    "2 years",
+    "3 years",
+    "4 years",
+    "5 years"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p65",
+   "source": "practice-document",
+   "question": "Who can declare Emergency in the country?",
+   "options": [
+    "Defence Minister",
+    "Home Minister",
+    "Prime Minister",
+    "President"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p66",
+   "source": "practice-document",
+   "question": "The Constitution of India was drafted by the",
+   "options": [
+    "Constituent Assembly",
+    "Dr. B. R. Ambedkar",
+    "Lok Sabha",
+    "Rajya Sabha"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p67",
+   "source": "practice-document",
+   "question": "Who was the Chairman of the Drafting Committee of the Indian Constitution?",
+   "options": [
+    "Rajendra Prasad",
+    "C. Rajagopalachari",
+    "Tej Bahadur Sapru",
+    "B. R. Ambedkar"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p68",
+   "source": "practice-document",
+   "question": "The Indian Constitution was inaugurated on",
+   "options": [
+    "15th Aug 1947",
+    "26th Nov 1949",
+    "26th Jan 1950",
+    "30th Jan 1950"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p69",
+   "source": "practice-document",
+   "question": "A constitution is",
+   "options": [
+    "A set of ordinary laws",
+    "A set of financial laws",
+    "A set of official laws",
+    "The basic structure defining the powers of the state and the rights and duties of the citizens"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p70",
+   "source": "practice-document",
+   "question": "Which of the following is correct regarding the Indian Constitution?",
+   "options": [
+    "It is completely based on the British Constitution",
+    "It is original",
+    "It is made only on the Government of India Act, 1935",
+    "It is a mixture of several Constitutions"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p71",
+   "source": "practice-document",
+   "question": "Expand PIL",
+   "options": [
+    "Private Interest Legislation",
+    "Public Interest Litigation",
+    "Premier Indian League",
+    "Premier International League"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p72",
+   "source": "practice-document",
+   "question": "The members of the Constituent Assembly were",
+   "options": [
+    "Elected by Provincial Assemblies",
+    "Nominated by princely States",
+    "Nominated by Chief Commissioners' Provinces",
+    "All the above"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p73",
+   "source": "practice-document",
+   "question": "Who acted as the Provisional President of the Constituent Assembly?",
+   "options": [
+    "Rajendra Prasad",
+    "B. R. Ambedkar",
+    "Sachchidananda Sinha",
+    "Sardar Vallabhbhai Patel"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p74",
+   "source": "practice-document",
+   "question": "The Constitution of India is",
+   "options": [
+    "Rigid",
+    "Flexible",
+    "Partly rigid and partly flexible",
+    "None of the above"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "p75",
+   "source": "practice-document",
+   "question": "January 26th was selected for the inauguration of the Constitution because",
+   "options": [
+    "Quit India Movement was announced",
+    "Congress had observed it as Independence Day in 1930",
+    "The Constituent Assembly was established on it",
+    "None of the above"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p76",
+   "source": "practice-document",
+   "question": "The word 'WE' in the Preamble refers to the",
+   "options": [
+    "Citizens of India",
+    "People of India",
+    "All adult people in India",
+    "All people above 25 years"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p77",
+   "source": "practice-document",
+   "question": "By which Fundamental Right are other Fundamental Rights protected?",
+   "options": [
+    "Right to Constitutional Remedies",
+    "Right to live",
+    "Right to freedom",
+    "Right to equality"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "p78",
+   "source": "practice-document",
+   "question": "Which of the following is not a Fundamental Right?",
+   "options": [
+    "Right to speak",
+    "Right to strike",
+    "Right to carry out religious rituals",
+    "Right to equality"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "p79",
+   "source": "practice-document",
+   "question": "Writs can be issued for the enforcement of Fundamental Rights by the",
+   "options": [
+    "Supreme Court",
+    "High Courts",
+    "Parliament",
+    "Both (a) and (b)"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "p80",
+   "source": "practice-document",
+   "question": "The Constitution of India was adopted by the",
+   "options": [
+    "Parliament of India",
+    "Constituent Assembly",
+    "Governor General",
+    "British Parliament"
+   ],
+   "answer": 1
+  },
+  {
+   "question": "The need for cyber laws primarily arose due to",
+   "options": [
+    "Increase in online transactions",
+    "Social media use",
+    "Online gaming",
+    "Decrease in computer use"
+   ],
+   "answer": 0,
+   "id": "y1",
+   "source": "practice-document"
+  },
+  {
+   "question": "Cyber law deals with",
+   "options": [
+    "Crimes committed offline",
+    "Legal issues related to computers and networks",
+    "Environmental law",
+    "Medical negligence"
+   ],
+   "answer": 1,
+   "id": "y2",
+   "source": "practice-document"
+  },
+  {
+   "question": "The first country to enact cyber laws was",
+   "options": [
+    "India",
+    "United States",
+    "Japan",
+    "Germany"
+   ],
+   "answer": 1,
+   "id": "y3",
+   "source": "practice-document"
+  },
+  {
+   "question": "Cyber law in India is governed mainly through",
+   "options": [
+    "Indian Penal Code",
+    "Information Technology Act, 2000",
+    "Consumer Protection Act",
+    "CrPC"
+   ],
+   "answer": 1,
+   "id": "y4",
+   "source": "practice-document"
+  },
+  {
+   "question": "Cyber laws are important for",
+   "options": [
+    "Regulating physical markets",
+    "Managing air pollution",
+    "Ensuring safety in digital transactions",
+    "Filing income tax returns"
+   ],
+   "answer": 2,
+   "id": "y5",
+   "source": "practice-document"
+  },
+  {
+   "question": "Self-regulation refers to",
+   "options": [
+    "Government controlling the internet",
+    "ISPs regulating users",
+    "Platforms enforcing their own rules",
+    "Police monitoring online content"
+   ],
+   "answer": 2,
+   "id": "y6",
+   "source": "practice-document"
+  },
+  {
+   "question": "Co-regulation involves regulation by",
+   "options": [
+    "Only courts",
+    "Industry and government together",
+    "Only private companies",
+    "Only users"
+   ],
+   "answer": 1,
+   "id": "y7",
+   "source": "practice-document"
+  },
+  {
+   "question": "Government regulation of the internet focuses on",
+   "options": [
+    "Website design",
+    "Cyber security and public order",
+    "Increasing social media followers",
+    "Online gaming"
+   ],
+   "answer": 1,
+   "id": "y8",
+   "source": "practice-document"
+  },
+  {
+   "question": "ICANN is responsible for",
+   "options": [
+    "Internet taxation",
+    "Domain name management",
+    "Hardware production",
+    "Software licensing"
+   ],
+   "answer": 1,
+   "id": "y9",
+   "source": "practice-document"
+  },
+  {
+   "question": "Net governance policies are coordinated internationally by",
+   "options": [
+    "G-20",
+    "UNESCO",
+    "ITU",
+    "WTO"
+   ],
+   "answer": 2,
+   "id": "y10",
+   "source": "practice-document"
+  },
+  {
+   "question": "Simple-unstructured cyber terror capability involves",
+   "options": [
+    "Highly trained professionals",
+    "Basic skills and tools",
+    "Zero use of computers",
+    "Government-level expertise"
+   ],
+   "answer": 1,
+   "id": "y11",
+   "source": "practice-document"
+  },
+  {
+   "question": "Advanced-structured capability refers to",
+   "options": [
+    "Beginners",
+    "Complex planning and operations",
+    "Casual hackers",
+    "Unskilled agents"
+   ],
+   "answer": 1,
+   "id": "y12",
+   "source": "practice-document"
+  },
+  {
+   "question": "Integrated capability includes",
+   "options": [
+    "No digital tools",
+    "State-sponsored cyber operations",
+    "School-level hacking",
+    "Data entry activities"
+   ],
+   "answer": 1,
+   "id": "y13",
+   "source": "practice-document"
+  },
+  {
+   "question": "Cyber terrorism aims at",
+   "options": [
+    "Encouraging online banking",
+    "Causing panic or disruption",
+    "Improving cybersecurity",
+    "Safe internet browsing"
+   ],
+   "answer": 1,
+   "id": "y14",
+   "source": "practice-document"
+  },
+  {
+   "question": "Defacing government websites as a political threat is an example of",
+   "options": [
+    "Net neutrality",
+    "Cyber terrorism",
+    "Cyber hygiene",
+    "Digital literacy"
+   ],
+   "answer": 1,
+   "id": "y15",
+   "source": "practice-document"
+  },
+  {
+   "question": "Net neutrality ensures",
+   "options": [
+    "Differential pricing of data",
+    "Equal access to all content",
+    "Blocking of websites",
+    "Unequal bandwidth"
+   ],
+   "answer": 1,
+   "id": "y16",
+   "source": "practice-document"
+  },
+  {
+   "question": "Violating net neutrality includes",
+   "options": [
+    "Allowing free browsing",
+    "Prioritising certain websites",
+    "Offering higher speed to all",
+    "Public Wi-Fi service"
+   ],
+   "answer": 1,
+   "id": "y17",
+   "source": "practice-document"
+  },
+  {
+   "question": "TRAI is responsible for",
+   "options": [
+    "Enforcing net neutrality in India",
+    "Cyber crime investigation",
+    "Police training",
+    "Banking fraud detection"
+   ],
+   "answer": 0,
+   "id": "y18",
+   "source": "practice-document"
+  },
+  {
+   "question": "“Zero-rating” is related to",
+   "options": [
+    "Protecting user privacy",
+    "Offering free access to certain apps",
+    "Anti-terror regulation",
+    "Child safety online"
+   ],
+   "answer": 1,
+   "id": "y19",
+   "source": "practice-document"
+  },
+  {
+   "question": "Net neutrality protects",
+   "options": [
+    "Government restrictions",
+    "Monopoly by telecom operators",
+    "User rights to open internet",
+    "Paid prioritisation"
+   ],
+   "answer": 2,
+   "id": "y20",
+   "source": "practice-document"
+  },
+  {
+   "question": "Phishing mainly targets",
+   "options": [
+    "Physical property",
+    "Personal information",
+    "Agricultural data",
+    "Weather data"
+   ],
+   "answer": 1,
+   "id": "y21",
+   "source": "practice-document"
+  },
+  {
+   "question": "Identity theft involves stealing",
+   "options": [
+    "Vehicles",
+    "Personal data",
+    "Agricultural goods",
+    "Real estate"
+   ],
+   "answer": 1,
+   "id": "y22",
+   "source": "practice-document"
+  },
+  {
+   "question": "DDoS attack means",
+   "options": [
+    "Disabling personal accounts",
+    "Flooding a system with traffic",
+    "Installing antivirus",
+    "Creating a backup"
+   ],
+   "answer": 1,
+   "id": "y23",
+   "source": "practice-document"
+  },
+  {
+   "question": "Cyber stalking is directed at",
+   "options": [
+    "Buildings",
+    "Individuals online",
+    "Vehicles",
+    "Parks"
+   ],
+   "answer": 1,
+   "id": "y24",
+   "source": "practice-document"
+  },
+  {
+   "question": "Ransomware is a type of",
+   "options": [
+    "Physical crime",
+    "Malware demanding payment",
+    "Email service",
+    "Online shopping method"
+   ],
+   "answer": 1,
+   "id": "y25",
+   "source": "practice-document"
+  },
+  {
+   "question": "Cyber extortion includes",
+   "options": [
+    "Legal penalties",
+    "Threatening to release data",
+    "Buying domain names",
+    "Posting photographs"
+   ],
+   "answer": 1,
+   "id": "y26",
+   "source": "practice-document"
+  },
+  {
+   "question": "Data breaches involve",
+   "options": [
+    "Furniture damage",
+    "Unauthorized access to data",
+    "Car theft",
+    "Tax collection"
+   ],
+   "answer": 1,
+   "id": "y27",
+   "source": "practice-document"
+  },
+  {
+   "question": "Child pornography online is punishable under",
+   "options": [
+    "IT Act",
+    "IPC only",
+    "Companies Act",
+    "Consumer Act"
+   ],
+   "answer": 0,
+   "id": "y28",
+   "source": "practice-document"
+  },
+  {
+   "question": "Cyber grooming targets",
+   "options": [
+    "Children",
+    "NGOs",
+    "Banks",
+    "Factories"
+   ],
+   "answer": 0,
+   "id": "y29",
+   "source": "practice-document"
+  },
+  {
+   "question": "Online defamation falls under",
+   "options": [
+    "Criminal law",
+    "Environmental law",
+    "Family law",
+    "Labour law"
+   ],
+   "answer": 0,
+   "id": "y30",
+   "source": "practice-document"
+  },
+  {
+   "question": "Cyber law in India was enacted in",
+   "options": [
+    "1995",
+    "2000",
+    "2010",
+    "2018"
+   ],
+   "answer": 1,
+   "id": "y31",
+   "source": "practice-document"
+  },
+  {
+   "question": "The nodal agency for cybersecurity in India is",
+   "options": [
+    "CERT-In",
+    "RBI",
+    "UIDAI",
+    "NITI Aayog"
+   ],
+   "answer": 0,
+   "id": "y32",
+   "source": "practice-document"
+  },
+  {
+   "question": "The IT Act 2008 amendment strengthened",
+   "options": [
+    "Food safety",
+    "Cyber security and data protection",
+    "Water conservation",
+    "GST rules"
+   ],
+   "answer": 1,
+   "id": "y33",
+   "source": "practice-document"
+  },
+  {
+   "question": "Section 66A of IT Act was struck down due to",
+   "options": [
+    "Economic reasons",
+    "Violation of free speech",
+    "Taxation problems",
+    "Environmental concerns"
+   ],
+   "answer": 1,
+   "id": "y34",
+   "source": "practice-document"
+  },
+  {
+   "question": "The latest cyber security policies focus on",
+   "options": [
+    "Employment",
+    "Digital security and resilience",
+    "Mining",
+    "Agriculture"
+   ],
+   "answer": 1,
+   "id": "y35",
+   "source": "practice-document"
+  },
+  {
+   "question": "Section 43 deals with",
+   "options": [
+    "Theft of computers",
+    "Unauthorized access",
+    "Murder",
+    "Marriage disputes"
+   ],
+   "answer": 1,
+   "id": "y36",
+   "source": "practice-document"
+  },
+  {
+   "question": "Section 66C deals with",
+   "options": [
+    "Cyber terrorism",
+    "Identity theft",
+    "Environmental crimes",
+    "Business laws"
+   ],
+   "answer": 1,
+   "id": "y37",
+   "source": "practice-document"
+  },
+  {
+   "question": "Section 66F deals with",
+   "options": [
+    "Data entry",
+    "Cyber terrorism",
+    "Tax evasion",
+    "Traffic rules"
+   ],
+   "answer": 1,
+   "id": "y38",
+   "source": "practice-document"
+  },
+  {
+   "question": "Section 67 deals with publishing",
+   "options": [
+    "GST information",
+    "Obscene material",
+    "School textbooks",
+    "Weather reports"
+   ],
+   "answer": 1,
+   "id": "y39",
+   "source": "practice-document"
+  },
+  {
+   "question": "Section 69 empowers authorities to",
+   "options": [
+    "Buy domain names",
+    "Intercept and monitor data",
+    "Shut down markets",
+    "Collect taxes"
+   ],
+   "answer": 1,
+   "id": "y40",
+   "source": "practice-document"
+  },
+  {
+   "question": "Section 65 deals with",
+   "options": [
+    "Tampering with computer source code",
+    "Income tax",
+    "Marriage law",
+    "Banking law"
+   ],
+   "answer": 0,
+   "id": "y41",
+   "source": "practice-document"
+  },
+  {
+   "question": "Section 66E deals with",
+   "options": [
+    "Privacy violation",
+    "Trademark",
+    "Property tax",
+    "Water pollution"
+   ],
+   "answer": 0,
+   "id": "y42",
+   "source": "practice-document"
+  },
+  {
+   "question": "Punishment for hacking falls under",
+   "options": [
+    "Section 379",
+    "Section 66",
+    "Section 90",
+    "Section 17"
+   ],
+   "answer": 1,
+   "id": "y43",
+   "source": "practice-document"
+  },
+  {
+   "question": "Section 46 deals with",
+   "options": [
+    "Power to adjudicate (adjudicating officers)",
+    "Printing press licences",
+    "Police reforms",
+    "Medical consent"
+   ],
+   "answer": 0,
+   "id": "y44",
+   "source": "practice-document",
+   "note": "Corrected: Section 46 is the power to adjudicate. The practice document says appellate tribunal powers."
+  },
+  {
+   "question": "Section 48 relates to",
+   "options": [
+    "The Appellate Tribunal",
+    "Traffic management",
+    "Banking fraud",
+    "Land registration"
+   ],
+   "answer": 0,
+   "id": "y45",
+   "source": "practice-document",
+   "note": "Corrected: Section 48 concerns the Appellate Tribunal (TDSAT since 2017). The practice document says adjudicating officers."
+  },
+  {
+   "question": "Internet censorship refers to",
+   "options": [
+    "Free access to all sites",
+    "Building websites",
+    "Restricting or blocking content",
+    "Domain selling"
+   ],
+   "answer": 2,
+   "id": "y46",
+   "source": "practice-document"
+  },
+  {
+   "question": "Government can block websites under",
+   "options": [
+    "Section 69A",
+    "Section 10A",
+    "Section 21A",
+    "Section 2B"
+   ],
+   "answer": 0,
+   "id": "y47",
+   "source": "practice-document"
+  },
+  {
+   "question": "The purpose of censorship is to",
+   "options": [
+    "Promote illegal content",
+    "Maintain national security and public order",
+    "Increase online shopping",
+    "Lower internet bills"
+   ],
+   "answer": 1,
+   "id": "y48",
+   "source": "practice-document"
+  },
+  {
+   "question": "Examples of censored content include",
+   "options": [
+    "Exam results",
+    "Terror propaganda",
+    "Weather updates",
+    "Cooking recipes"
+   ],
+   "answer": 1,
+   "id": "y49",
+   "source": "practice-document"
+  },
+  {
+   "question": "Over-censorship may negatively impact",
+   "options": [
+    "Freedom of speech",
+    "Road safety",
+    "Water conservation",
+    "Pollution control"
+   ],
+   "answer": 0,
+   "id": "y50",
+   "source": "practice-document"
+  },
+  {
+   "question": "The premier investigation agency for cyber crimes in India",
+   "options": [
+    "NCB",
+    "CBI",
+    "IRCTC",
+    "FSSAI"
+   ],
+   "answer": 1,
+   "id": "y51",
+   "source": "practice-document"
+  },
+  {
+   "question": "The Indian Cyber Crime Coordination Centre (I4C) works under",
+   "options": [
+    "Ministry of Home Affairs",
+    "Ministry of Finance",
+    "Ministry of Education",
+    "Ministry of Railways"
+   ],
+   "answer": 0,
+   "id": "y52",
+   "source": "practice-document"
+  },
+  {
+   "question": "State cyber cells function under",
+   "options": [
+    "State Police Departments",
+    "Electricity boards",
+    "Municipal Corporations",
+    "Private companies"
+   ],
+   "answer": 0,
+   "id": "y53",
+   "source": "practice-document"
+  },
+  {
+   "question": "CERT-In responds to",
+   "options": [
+    "Cyber security incidents",
+    "Food poisoning",
+    "Road accidents",
+    "Weather changes"
+   ],
+   "answer": 0,
+   "id": "y54",
+   "source": "practice-document"
+  },
+  {
+   "question": "Cyber Forensic Labs help in",
+   "options": [
+    "Website development",
+    "Evidence collection and analysis",
+    "Tax calculation",
+    "Building roads"
+   ],
+   "answer": 1,
+   "id": "y55",
+   "source": "practice-document"
+  },
+  {
+   "question": "NCIIPC protects",
+   "options": [
+    "National payment systems",
+    "Critical information infrastructure",
+    "Forest reserves",
+    "School records"
+   ],
+   "answer": 1,
+   "id": "y56",
+   "source": "practice-document"
+  },
+  {
+   "question": "Interpol handles",
+   "options": [
+    "Local cyber issues",
+    "International cyber crime cooperation",
+    "School admissions",
+    "Public buses"
+   ],
+   "answer": 1,
+   "id": "y57",
+   "source": "practice-document"
+  },
+  {
+   "question": "Cybercrime reporting portal is",
+   "options": [
+    "www.cybercrime.gov.in",
+    "www.foodsafety.gov.in",
+    "www.trains.gov.in",
+    "www.education.gov.in"
+   ],
+   "answer": 0,
+   "id": "y58",
+   "source": "practice-document"
+  },
+  {
+   "question": "CERT-In is part of",
+   "options": [
+    "Ministry of Electronics and IT",
+    "Ministry of Defence",
+    "Ministry of Culture",
+    "Ministry of Science"
+   ],
+   "answer": 0,
+   "id": "y59",
+   "source": "practice-document"
+  },
+  {
+   "question": "The purpose of cyber patrolling is to",
+   "options": [
+    "Encourage sales",
+    "Monitor online threats",
+    "Organize events",
+    "Promote tourism"
+   ],
+   "answer": 1,
+   "id": "y60",
+   "source": "practice-document"
+  },
+  {
+   "question": "Botnets consist of",
+   "options": [
+    "Automated networks of infected computers",
+    "Garden equipment",
+    "School notebooks",
+    "Road networks"
+   ],
+   "answer": 0,
+   "id": "y61",
+   "source": "practice-document"
+  },
+  {
+   "question": "Social engineering relies on",
+   "options": [
+    "Technical hacking",
+    "Manipulating human behaviour",
+    "Chemical reactions",
+    "Road construction"
+   ],
+   "answer": 1,
+   "id": "y62",
+   "source": "practice-document"
+  },
+  {
+   "question": "Firewall acts as",
+   "options": [
+    "Physical wall",
+    "Video streaming service",
+    "Payment gateway",
+    "Security filter for network traffic"
+   ],
+   "answer": 3,
+   "id": "y63",
+   "source": "practice-document"
+  },
+  {
+   "question": "Encryption aims at",
+   "options": [
+    "Making data unreadable to unauthorized persons",
+    "Slowing internet",
+    "Making videos",
+    "Creating websites"
+   ],
+   "answer": 0,
+   "id": "y64",
+   "source": "practice-document"
+  },
+  {
+   "question": "Cyber hygiene refers to",
+   "options": [
+    "Brushing teeth",
+    "Safe online practices",
+    "Offline Physical workouts",
+    "Swimming"
+   ],
+   "answer": 1,
+   "id": "y65",
+   "source": "practice-document"
+  },
+  {
+   "question": "Two-factor authentication enhances",
+   "options": [
+    "Farming",
+    "Online security",
+    "Weather forecasting",
+    "Mining"
+   ],
+   "answer": 1,
+   "id": "y66",
+   "source": "practice-document"
+  },
+  {
+   "question": "VPN helps in",
+   "options": [
+    "Hiding IP and encrypting connection",
+    "Cooking food",
+    "Cleaning computers",
+    "Opening files"
+   ],
+   "answer": 0,
+   "id": "y67",
+   "source": "practice-document"
+  },
+  {
+   "question": "Spyware is used to",
+   "options": [
+    "Monitor user activity secretly",
+    "Clean software",
+    "Improve speed",
+    "Track exercise"
+   ],
+   "answer": 0,
+   "id": "y68",
+   "source": "practice-document"
+  },
+  {
+   "question": "A strong password includes",
+   "options": [
+    "Only letters",
+    "Combination of letters, numbers, symbols",
+    "Only birth date",
+    "Only name"
+   ],
+   "answer": 1,
+   "id": "y69",
+   "source": "practice-document"
+  },
+  {
+   "question": "Digital signature ensures",
+   "options": [
+    "Identity verification and authentication",
+    "Physical signature",
+    "Road safety",
+    "Noise control"
+   ],
+   "answer": 0,
+   "id": "y70",
+   "source": "practice-document"
+  },
+  {
+   "id": "s1",
+   "source": "slides",
+   "question": "Which organ of government is the law-making body?",
+   "options": [
+    "Legislature",
+    "Executive",
+    "Judiciary",
+    "Bureaucracy"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s2",
+   "source": "slides",
+   "question": "Which organ of government implements the law?",
+   "options": [
+    "Legislature",
+    "Executive",
+    "Judiciary",
+    "Election Commission"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "s3",
+   "source": "slides",
+   "question": "Which are the four essential elements of a State?",
+   "options": [
+    "Population, Territory, Government, Sovereignty",
+    "Population, Army, Government, Currency",
+    "Territory, Language, Religion, Government",
+    "People, Parliament, Police, Courts"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s4",
+   "source": "slides",
+   "question": "The supreme power of a State to make and enforce laws within its territory is called",
+   "options": [
+    "Internal sovereignty",
+    "External sovereignty",
+    "Judicial review",
+    "Federalism"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s5",
+   "source": "slides",
+   "question": "A State's freedom from foreign control is called",
+   "options": [
+    "Internal sovereignty",
+    "External sovereignty",
+    "Republicanism",
+    "Secularism"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "s6",
+   "source": "slides",
+   "question": "For administrative convenience, British India was first divided into which three provinces?",
+   "options": [
+    "West Bengal, Madras and Mumbai",
+    "Punjab, Sindh and Assam",
+    "Delhi, Madras and Mysore",
+    "Bihar, Orissa and Mumbai"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s7",
+   "source": "slides",
+   "question": "Decentralisation of administration slowly began after which event?",
+   "options": [
+    "Sepoy Mutiny of 1857",
+    "Partition of Bengal",
+    "Jallianwala Bagh massacre",
+    "Quit India Movement"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s8",
+   "source": "slides",
+   "question": "The Simon Commission was sent to India in",
+   "options": [
+    "1919",
+    "1927",
+    "1935",
+    "1946"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "s9",
+   "source": "slides",
+   "question": "Which Secretary of State asked Indian leaders to prepare a constitution acceptable to all parties?",
+   "options": [
+    "Lord Birkenhead",
+    "Lord Pethick-Lawrence",
+    "Sir Stafford Cripps",
+    "Lord Mountbatten"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s10",
+   "source": "slides",
+   "question": "The Nehru Committee was headed by",
+   "options": [
+    "Pt. Motilal Nehru",
+    "Pt. Jawaharlal Nehru",
+    "Surendranath Banerjee",
+    "Dr. B. R. Ambedkar"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s11",
+   "source": "slides",
+   "question": "Which is termed the \"Blueprint of the present Constitution\"?",
+   "options": [
+    "Nehru Report",
+    "Simon Commission Report",
+    "Cripps Proposal",
+    "Objectives Resolution"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s12",
+   "source": "slides",
+   "question": "The Nehru Report recommended which legislature for the Provinces?",
+   "options": [
+    "Unicameral",
+    "Bicameral",
+    "Tricameral",
+    "No legislature"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s13",
+   "source": "slides",
+   "question": "Which Act provided for provincial autonomy?",
+   "options": [
+    "Government of India Act, 1935",
+    "Government of India Act, 1919",
+    "Indian Independence Act, 1947",
+    "Indian Councils Act, 1909"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s14",
+   "source": "slides",
+   "question": "Which British Prime Minister promised to transfer power to Indians after World War II?",
+   "options": [
+    "Winston Churchill",
+    "Clement Attlee",
+    "Neville Chamberlain",
+    "Ramsay MacDonald"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s15",
+   "source": "slides",
+   "question": "The Cabinet Mission visited India in",
+   "options": [
+    "1942",
+    "1945",
+    "1946",
+    "1947"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "s16",
+   "source": "slides",
+   "question": "Who was NOT a member of the Cabinet Mission?",
+   "options": [
+    "A. V. Alexander",
+    "Lord Pethick-Lawrence",
+    "Sir Stafford Cripps",
+    "Lord Birkenhead"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "s17",
+   "source": "slides",
+   "question": "The Interim Government of September 1946 was led by",
+   "options": [
+    "Pt. Jawaharlal Nehru",
+    "Sardar Patel",
+    "Dr. Rajendra Prasad",
+    "Mahatma Gandhi"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s18",
+   "source": "slides",
+   "question": "How many members did the Constituent Assembly have when first formed?",
+   "options": [
+    "289",
+    "299",
+    "389",
+    "395"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "s19",
+   "source": "slides",
+   "question": "How many members of the original Constituent Assembly were from the native (princely) states?",
+   "options": [
+    "93",
+    "292",
+    "4",
+    "70"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s20",
+   "source": "slides",
+   "question": "How many members remained in the Indian Constituent Assembly after Partition?",
+   "options": [
+    "299",
+    "389",
+    "250",
+    "324"
+   ],
+   "answer": 0,
+   "note": "The slide says 289; the standard figure is 299."
+  },
+  {
+   "id": "s21",
+   "source": "slides",
+   "question": "Who presented the Objectives Resolution?",
+   "options": [
+    "Pt. Jawaharlal Nehru",
+    "Dr. B. R. Ambedkar",
+    "Dr. Rajendra Prasad",
+    "K. M. Munshi"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s22",
+   "source": "slides",
+   "question": "The Objectives Resolution was adopted on",
+   "options": [
+    "22nd January 1947",
+    "15th August 1947",
+    "26th November 1949",
+    "29th August 1947"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s23",
+   "source": "slides",
+   "question": "The Drafting Committee was formed on",
+   "options": [
+    "29th August 1947",
+    "9th December 1946",
+    "26th November 1949",
+    "21st February 1948"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s24",
+   "source": "slides",
+   "question": "The first draft of the Constitution was submitted to the Constituent Assembly on",
+   "options": [
+    "21st February 1948",
+    "26th January 1948",
+    "29th August 1947",
+    "26th November 1949"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s25",
+   "source": "slides",
+   "question": "How many Schedules did the Constitution have when it was adopted?",
+   "options": [
+    "8",
+    "12",
+    "10",
+    "22"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s26",
+   "source": "slides",
+   "question": "How many Schedules does the Constitution have now?",
+   "options": [
+    "8",
+    "10",
+    "12",
+    "22"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "s27",
+   "source": "slides",
+   "question": "Who described the Preamble as the \"political horoscope\" of the Constitution?",
+   "options": [
+    "K. M. Munshi",
+    "B. N. Rau",
+    "Jawaharlal Nehru",
+    "Alladi Krishnaswamy Ayyar"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s28",
+   "source": "slides",
+   "question": "The words 'Socialist', 'Secular' and 'Integrity' were added on the recommendation of the",
+   "options": [
+    "Swaran Singh Committee",
+    "Sarkaria Commission",
+    "Balwant Rai Mehta Committee",
+    "Nehru Committee"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s29",
+   "source": "slides",
+   "question": "Which term in the Preamble means the State recognises no official religion?",
+   "options": [
+    "Secular",
+    "Sovereign",
+    "Socialist",
+    "Republic"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s30",
+   "source": "slides",
+   "question": "The term 'Republic' means that India has",
+   "options": [
+    "An elected head with power for a limited period",
+    "A hereditary monarch",
+    "No head of State",
+    "A head nominated by Parliament for life"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s31",
+   "source": "slides",
+   "question": "Abolition of forced labour and equitable distribution of wealth fall under which kind of justice?",
+   "options": [
+    "Social",
+    "Economic",
+    "Political",
+    "Legal"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "s32",
+   "source": "slides",
+   "question": "The ideal of a feeling of brotherhood is expressed by",
+   "options": [
+    "Fraternity",
+    "Liberty",
+    "Equality",
+    "Justice"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s33",
+   "source": "slides",
+   "question": "Which country is an example of a federal structure?",
+   "options": [
+    "USA",
+    "United Kingdom",
+    "Both a and b",
+    "None of the above"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s34",
+   "source": "slides",
+   "question": "Fundamental Rights are contained in which Part of the Constitution?",
+   "options": [
+    "Part III",
+    "Part IV",
+    "Part IV-A",
+    "Part XVIII"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s35",
+   "source": "slides",
+   "question": "Directive Principles of State Policy are contained in Articles",
+   "options": [
+    "36 to 51",
+    "14 to 32",
+    "51 to 60",
+    "12 to 35"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s36",
+   "source": "slides",
+   "question": "In India, citizenship is",
+   "options": [
+    "Single",
+    "Double",
+    "Triple",
+    "Optional"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s37",
+   "source": "slides",
+   "question": "Under Universal Adult Franchise, the minimum voting age in India is",
+   "options": [
+    "18",
+    "21",
+    "25",
+    "16"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s38",
+   "source": "slides",
+   "question": "National Emergency is dealt with under Article",
+   "options": [
+    "352",
+    "356",
+    "360",
+    "368"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s39",
+   "source": "slides",
+   "question": "Financial Emergency is dealt with under Article",
+   "options": [
+    "352",
+    "356",
+    "360",
+    "370"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "s40",
+   "source": "slides",
+   "question": "Fundamental Rights in the Indian Constitution were borrowed from",
+   "options": [
+    "USA",
+    "USSR",
+    "Ireland",
+    "Canada"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s41",
+   "source": "slides",
+   "question": "The socialistic concept was borrowed from",
+   "options": [
+    "USSR",
+    "USA",
+    "England",
+    "Australia"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s42",
+   "source": "slides",
+   "question": "The 106th Constitutional Amendment Act was passed in",
+   "options": [
+    "September 2023",
+    "January 2020",
+    "August 2019",
+    "December 2022"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s43",
+   "source": "slides",
+   "question": "The Right to Property was removed from Fundamental Rights by which amendment?",
+   "options": [
+    "42nd",
+    "44th",
+    "86th",
+    "106th"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "s44",
+   "source": "slides",
+   "question": "Abolition of Untouchability is provided under Article",
+   "options": [
+    "14",
+    "15",
+    "17",
+    "18"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "s45",
+   "source": "slides",
+   "question": "Abolition of Titles is provided under Article",
+   "options": [
+    "16",
+    "17",
+    "18",
+    "19"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "s46",
+   "source": "slides",
+   "question": "Equality of opportunity in public employment is guaranteed by Article",
+   "options": [
+    "14",
+    "15",
+    "16",
+    "17"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "s47",
+   "source": "slides",
+   "question": "How many freedoms does Article 19 currently provide?",
+   "options": [
+    "Six",
+    "Seven",
+    "Five",
+    "Four"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s48",
+   "source": "slides",
+   "question": "Freedom of religion is covered by Articles",
+   "options": [
+    "19-22",
+    "23-24",
+    "25-28",
+    "29-30"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "s49",
+   "source": "slides",
+   "question": "The right of minorities to establish educational institutions is under Article",
+   "options": [
+    "29",
+    "30",
+    "31",
+    "32"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "s50",
+   "source": "slides",
+   "question": "High Courts can issue writs under Article",
+   "options": [
+    "32",
+    "139",
+    "226",
+    "368"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "s51",
+   "source": "slides",
+   "question": "Which writ means \"We Order\" and directs a public authority to do its duty?",
+   "options": [
+    "Mandamus",
+    "Prohibition",
+    "Quo Warranto",
+    "Certiorari"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s52",
+   "source": "slides",
+   "question": "Which writ is used against a person holding an office without lawful authority?",
+   "options": [
+    "Quo Warranto",
+    "Mandamus",
+    "Habeas Corpus",
+    "Prohibition"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s53",
+   "source": "slides",
+   "question": "Which writ stops a lower court from proceeding with a case beyond its jurisdiction?",
+   "options": [
+    "Prohibition",
+    "Certiorari",
+    "Mandamus",
+    "Quo Warranto"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s54",
+   "source": "slides",
+   "question": "Through which writ does a superior court call for the records of a case from a lower court?",
+   "options": [
+    "Certiorari",
+    "Prohibition",
+    "Mandamus",
+    "Habeas Corpus"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s55",
+   "source": "slides",
+   "question": "The Latin term 'Habeas Corpus' means",
+   "options": [
+    "You may have the body",
+    "We order",
+    "By what authority",
+    "To be certified"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s56",
+   "source": "slides",
+   "question": "A detained person should be produced before the court within",
+   "options": [
+    "12 hours",
+    "24 hours",
+    "48 hours",
+    "72 hours"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "s57",
+   "source": "slides",
+   "question": "Article 21A was added by which Constitutional Amendment?",
+   "options": [
+    "86th",
+    "42nd",
+    "44th",
+    "106th"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s58",
+   "source": "slides",
+   "question": "The Right to Education covers children in the age group of",
+   "options": [
+    "6 to 14 years",
+    "5 to 15 years",
+    "3 to 18 years",
+    "6 to 18 years"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s59",
+   "source": "slides",
+   "question": "Fundamental Duties were added under which Article by the 42nd Amendment?",
+   "options": [
+    "51-A",
+    "21-A",
+    "32",
+    "48-A"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s60",
+   "source": "slides",
+   "question": "Non-performance of Fundamental Duties is",
+   "options": [
+    "Not punishable by itself (non-justiciable)",
+    "Punishable by the Supreme Court",
+    "Punishable with imprisonment",
+    "A ground to lose citizenship"
+   ],
+   "answer": 0
+  }
+ ],
+ "mocks": [
+  {
+   "id": "mock-1",
+   "title": "SEE Mock 1",
+   "items": [
+    [
+     "y17",
+     [
+      3,
+      1,
+      0,
+      2
+     ]
+    ],
+    [
+     "s59",
+     [
+      3,
+      2,
+      0,
+      1
+     ]
+    ],
+    [
+     "p64",
+     [
+      0,
+      2,
+      3,
+      1
+     ]
+    ],
+    [
+     "y65",
+     [
+      3,
+      2,
+      0,
+      1
+     ]
+    ],
+    [
+     "p79",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "p29",
+     [
+      2,
+      0,
+      3,
+      1
+     ]
+    ],
+    [
+     "s9",
+     [
+      3,
+      0,
+      2,
+      1
+     ]
+    ],
+    [
+     "p33",
+     [
+      2,
+      1,
+      3,
+      0
+     ]
+    ],
+    [
+     "y62",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "y27",
+     [
+      0,
+      1,
+      3,
+      2
+     ]
+    ],
+    [
+     "s47",
+     [
+      2,
+      0,
+      3,
+      1
+     ]
+    ],
+    [
+     "y57",
+     [
+      0,
+      2,
+      1,
+      3
+     ]
+    ],
+    [
+     "p32",
+     [
+      1,
+      0,
+      3,
+      2
+     ]
+    ],
+    [
+     "p43",
+     [
+      1,
+      0,
+      3,
+      2
+     ]
+    ],
+    [
+     "s49",
+     [
+      0,
+      3,
+      1,
+      2
+     ]
+    ],
+    [
+     "s5",
+     [
+      2,
+      1,
+      3,
+      0
+     ]
+    ],
+    [
+     "y25",
+     [
+      1,
+      3,
+      0,
+      2
+     ]
+    ],
+    [
+     "y26",
+     [
+      2,
+      0,
+      1,
+      3
+     ]
+    ],
+    [
+     "p51",
+     [
+      1,
+      0,
+      2,
+      3
+     ]
+    ],
+    [
+     "y33",
+     [
+      0,
+      1,
+      3,
+      2
+     ]
+    ],
+    [
+     "p22",
+     [
+      2,
+      3,
+      0,
+      1
+     ]
+    ],
+    [
+     "p67",
+     [
+      2,
+      3,
+      1,
+      0
+     ]
+    ],
+    [
+     "y70",
+     [
+      3,
+      2,
+      0,
+      1
+     ]
+    ],
+    [
+     "y29",
+     [
+      2,
+      0,
+      1,
+      3
+     ]
+    ],
+    [
+     "p61",
+     [
+      0,
+      3,
+      1,
+      2
+     ]
+    ],
+    [
+     "p55",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "y18",
+     [
+      0,
+      2,
+      1,
+      3
+     ]
+    ],
+    [
+     "s3",
+     [
+      3,
+      1,
+      2,
+      0
+     ]
+    ],
+    [
+     "p44",
+     [
+      2,
+      3,
+      1,
+      0
+     ]
+    ],
+    [
+     "s52",
+     [
+      0,
+      2,
+      1,
+      3
+     ]
+    ],
+    [
+     "p47",
+     [
+      2,
+      0,
+      3,
+      1
+     ]
+    ],
+    [
+     "p13",
+     [
+      0,
+      2,
+      3,
+      1
+     ]
+    ],
+    [
+     "y44",
+     [
+      1,
+      2,
+      0,
+      3
+     ]
+    ],
+    [
+     "y38",
+     [
+      0,
+      1,
+      3,
+      2
+     ]
+    ],
+    [
+     "y52",
+     [
+      1,
+      3,
+      0,
+      2
+     ]
+    ],
+    [
+     "p35",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "p11",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "p4",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "p45",
+     [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    ],
+    [
+     "p23",
+     [
+      3,
+      2,
+      1,
+      0
+     ]
+    ],
+    [
+     "p50",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "p8",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "y16",
+     [
+      2,
+      3,
+      0,
+      1
+     ]
+    ],
+    [
+     "p21",
+     [
+      1,
+      2,
+      0,
+      3
+     ]
+    ],
+    [
+     "s26",
+     [
+      3,
+      2,
+      0,
+      1
+     ]
+    ],
+    [
+     "y4",
+     [
+      1,
+      3,
+      0,
+      2
+     ]
+    ],
+    [
+     "y56",
+     [
+      1,
+      0,
+      3,
+      2
+     ]
+    ],
+    [
+     "y36",
+     [
+      1,
+      2,
+      0,
+      3
+     ]
+    ],
+    [
+     "y67",
+     [
+      3,
+      0,
+      2,
+      1
+     ]
+    ],
+    [
+     "y47",
+     [
+      2,
+      1,
+      0,
+      3
+     ]
+    ],
+    [
+     "s15",
+     [
+      1,
+      0,
+      3,
+      2
+     ]
+    ],
+    [
+     "y41",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "p38",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "s21",
+     [
+      1,
+      2,
+      0,
+      3
+     ]
+    ],
+    [
+     "p16",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "p30",
+     [
+      3,
+      0,
+      1,
+      2
+     ]
+    ],
+    [
+     "s45",
+     [
+      0,
+      1,
+      3,
+      2
+     ]
+    ],
+    [
+     "s44",
+     [
+      0,
+      2,
+      1,
+      3
+     ]
+    ],
+    [
+     "p17",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "p19",
+     [
+      1,
+      2,
+      0,
+      3
+     ]
+    ],
+    [
+     "p54",
+     [
+      2,
+      0,
+      3,
+      1
+     ]
+    ],
+    [
+     "p27",
+     [
+      2,
+      0,
+      1,
+      3
+     ]
+    ],
+    [
+     "y58",
+     [
+      2,
+      3,
+      1,
+      0
+     ]
+    ],
+    [
+     "p6",
+     [
+      0,
+      2,
+      3,
+      1
+     ]
+    ],
+    [
+     "y34",
+     [
+      2,
+      0,
+      3,
+      1
+     ]
+    ],
+    [
+     "s60",
+     [
+      0,
+      2,
+      3,
+      1
+     ]
+    ],
+    [
+     "p1",
+     [
+      2,
+      3,
+      1,
+      0
+     ]
+    ],
+    [
+     "y1",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "p5",
+     [
+      2,
+      0,
+      3,
+      1
+     ]
+    ],
+    [
+     "y12",
+     [
+      1,
+      3,
+      0,
+      2
+     ]
+    ],
+    [
+     "y53",
+     [
+      3,
+      1,
+      0,
+      2
+     ]
+    ],
+    [
+     "p68",
+     [
+      3,
+      2,
+      0,
+      1
+     ]
+    ],
+    [
+     "p63",
+     [
+      3,
+      0,
+      1,
+      2
+     ]
+    ],
+    [
+     "p15",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "s39",
+     [
+      2,
+      0,
+      1,
+      3
+     ]
+    ],
+    [
+     "s34",
+     [
+      2,
+      1,
+      3,
+      0
+     ]
+    ],
+    [
+     "s38",
+     [
+      2,
+      3,
+      0,
+      1
+     ]
+    ],
+    [
+     "y50",
+     [
+      2,
+      3,
+      1,
+      0
+     ]
+    ],
+    [
+     "y19",
+     [
+      1,
+      3,
+      0,
+      2
+     ]
+    ],
+    [
+     "p52",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "p26",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "p53",
+     [
+      0,
+      2,
+      3,
+      1
+     ]
+    ],
+    [
+     "s28",
+     [
+      2,
+      1,
+      3,
+      0
+     ]
+    ],
+    [
+     "s37",
+     [
+      1,
+      3,
+      2,
+      0
+     ]
+    ],
+    [
+     "y37",
+     [
+      0,
+      2,
+      3,
+      1
+     ]
+    ],
+    [
+     "s50",
+     [
+      3,
+      1,
+      2,
+      0
+     ]
+    ],
+    [
+     "p25",
+     [
+      0,
+      3,
+      2,
+      1
+     ]
+    ],
+    [
+     "p36",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "p57",
+     [
+      3,
+      0,
+      2,
+      1
+     ]
+    ],
+    [
+     "p28",
+     [
+      1,
+      3,
+      0,
+      2
+     ]
+    ],
+    [
+     "y3",
+     [
+      2,
+      0,
+      1,
+      3
+     ]
+    ],
+    [
+     "p60",
+     [
+      0,
+      2,
+      1,
+      3
+     ]
+    ],
+    [
+     "s31",
+     [
+      2,
+      3,
+      1,
+      0
+     ]
+    ],
+    [
+     "y8",
+     [
+      1,
+      3,
+      0,
+      2
+     ]
+    ],
+    [
+     "p80",
+     [
+      1,
+      3,
+      0,
+      2
+     ]
+    ],
+    [
+     "y24",
+     [
+      0,
+      1,
+      3,
+      2
+     ]
+    ],
+    [
+     "y23",
+     [
+      0,
+      3,
+      2,
+      1
+     ]
+    ],
+    [
+     "p78",
+     [
+      1,
+      0,
+      2,
+      3
+     ]
+    ],
+    [
+     "p48",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "y20",
+     [
+      2,
+      3,
+      0,
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "mock-2",
+   "title": "SEE Mock 2",
+   "items": [
+    [
+     "p77",
+     [
+      0,
+      2,
+      3,
+      1
+     ]
+    ],
+    [
+     "y49",
+     [
+      3,
+      2,
+      1,
+      0
+     ]
+    ],
+    [
+     "p14",
+     [
+      2,
+      1,
+      0,
+      3
+     ]
+    ],
+    [
+     "p67",
+     [
+      1,
+      2,
+      0,
+      3
+     ]
+    ],
+    [
+     "s26",
+     [
+      2,
+      3,
+      0,
+      1
+     ]
+    ],
+    [
+     "p3",
+     [
+      0,
+      3,
+      2,
+      1
+     ]
+    ],
+    [
+     "s8",
+     [
+      3,
+      1,
+      2,
+      0
+     ]
+    ],
+    [
+     "y64",
+     [
+      1,
+      0,
+      3,
+      2
+     ]
+    ],
+    [
+     "p78",
+     [
+      3,
+      0,
+      1,
+      2
+     ]
+    ],
+    [
+     "p38",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "y42",
+     [
+      2,
+      0,
+      3,
+      1
+     ]
+    ],
+    [
+     "s24",
+     [
+      1,
+      2,
+      3,
+      0
+     ]
+    ],
+    [
+     "y25",
+     [
+      2,
+      0,
+      3,
+      1
+     ]
+    ],
+    [
+     "p48",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "y36",
+     [
+      0,
+      1,
+      3,
+      2
+     ]
+    ],
+    [
+     "s56",
+     [
+      1,
+      0,
+      2,
+      3
+     ]
+    ],
+    [
+     "y57",
+     [
+      2,
+      1,
+      3,
+      0
+     ]
+    ],
+    [
+     "p55",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "y54",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "y67",
+     [
+      2,
+      0,
+      1,
+      3
+     ]
+    ],
+    [
+     "y47",
+     [
+      2,
+      0,
+      3,
+      1
+     ]
+    ],
+    [
+     "s41",
+     [
+      0,
+      2,
+      1,
+      3
+     ]
+    ],
+    [
+     "y11",
+     [
+      3,
+      0,
+      2,
+      1
+     ]
+    ],
+    [
+     "p39",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "p68",
+     [
+      2,
+      0,
+      3,
+      1
+     ]
+    ],
+    [
+     "p59",
+     [
+      1,
+      3,
+      2,
+      0
+     ]
+    ],
+    [
+     "s53",
+     [
+      1,
+      3,
+      0,
+      2
+     ]
+    ],
+    [
+     "y55",
+     [
+      1,
+      0,
+      3,
+      2
+     ]
+    ],
+    [
+     "p65",
+     [
+      0,
+      1,
+      3,
+      2
+     ]
+    ],
+    [
+     "p19",
+     [
+      2,
+      3,
+      1,
+      0
+     ]
+    ],
+    [
+     "y30",
+     [
+      3,
+      1,
+      0,
+      2
+     ]
+    ],
+    [
+     "p8",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "s10",
+     [
+      1,
+      3,
+      2,
+      0
+     ]
+    ],
+    [
+     "p5",
+     [
+      2,
+      3,
+      0,
+      1
+     ]
+    ],
+    [
+     "s17",
+     [
+      1,
+      2,
+      3,
+      0
+     ]
+    ],
+    [
+     "s11",
+     [
+      3,
+      1,
+      2,
+      0
+     ]
+    ],
+    [
+     "p4",
+     [
+      0,
+      3,
+      2,
+      1
+     ]
+    ],
+    [
+     "p33",
+     [
+      3,
+      2,
+      1,
+      0
+     ]
+    ],
+    [
+     "y31",
+     [
+      3,
+      0,
+      1,
+      2
+     ]
+    ],
+    [
+     "s23",
+     [
+      0,
+      2,
+      1,
+      3
+     ]
+    ],
+    [
+     "p35",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "y3",
+     [
+      1,
+      3,
+      2,
+      0
+     ]
+    ],
+    [
+     "p45",
+     [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    ],
+    [
+     "p42",
+     [
+      0,
+      2,
+      3,
+      1
+     ]
+    ],
+    [
+     "y53",
+     [
+      2,
+      0,
+      1,
+      3
+     ]
+    ],
+    [
+     "s3",
+     [
+      1,
+      0,
+      3,
+      2
+     ]
+    ],
+    [
+     "y45",
+     [
+      0,
+      1,
+      3,
+      2
+     ]
+    ],
+    [
+     "s22",
+     [
+      3,
+      0,
+      1,
+      2
+     ]
+    ],
+    [
+     "p61",
+     [
+      1,
+      0,
+      3,
+      2
+     ]
+    ],
+    [
+     "y7",
+     [
+      3,
+      1,
+      0,
+      2
+     ]
+    ],
+    [
+     "p25",
+     [
+      3,
+      2,
+      1,
+      0
+     ]
+    ],
+    [
+     "p70",
+     [
+      3,
+      2,
+      0,
+      1
+     ]
+    ],
+    [
+     "s43",
+     [
+      3,
+      2,
+      1,
+      0
+     ]
+    ],
+    [
+     "p40",
+     [
+      1,
+      2,
+      0,
+      3
+     ]
+    ],
+    [
+     "s1",
+     [
+      0,
+      1,
+      3,
+      2
+     ]
+    ],
+    [
+     "s13",
+     [
+      2,
+      3,
+      0,
+      1
+     ]
+    ],
+    [
+     "y35",
+     [
+      0,
+      2,
+      1,
+      3
+     ]
+    ],
+    [
+     "y41",
+     [
+      1,
+      2,
+      0,
+      3
+     ]
+    ],
+    [
+     "p73",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "y40",
+     [
+      2,
+      3,
+      0,
+      1
+     ]
+    ],
+    [
+     "y51",
+     [
+      2,
+      1,
+      3,
+      0
+     ]
+    ],
+    [
+     "y15",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "p75",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "s7",
+     [
+      1,
+      0,
+      3,
+      2
+     ]
+    ],
+    [
+     "p52",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "y4",
+     [
+      2,
+      3,
+      1,
+      0
+     ]
+    ],
+    [
+     "p41",
+     [
+      0,
+      1,
+      3,
+      2
+     ]
+    ],
+    [
+     "y43",
+     [
+      2,
+      0,
+      1,
+      3
+     ]
+    ],
+    [
+     "p46",
+     [
+      1,
+      2,
+      0,
+      3
+     ]
+    ],
+    [
+     "y13",
+     [
+      0,
+      1,
+      3,
+      2
+     ]
+    ],
+    [
+     "y18",
+     [
+      3,
+      2,
+      1,
+      0
+     ]
+    ],
+    [
+     "p24",
+     [
+      1,
+      0,
+      3,
+      2
+     ]
+    ],
+    [
+     "y39",
+     [
+      2,
+      3,
+      0,
+      1
+     ]
+    ],
+    [
+     "y2",
+     [
+      0,
+      3,
+      1,
+      2
+     ]
+    ],
+    [
+     "p26",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "y69",
+     [
+      2,
+      3,
+      0,
+      1
+     ]
+    ],
+    [
+     "y59",
+     [
+      1,
+      2,
+      3,
+      0
+     ]
+    ],
+    [
+     "p10",
+     [
+      0,
+      3,
+      2,
+      1
+     ]
+    ],
+    [
+     "y27",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "y21",
+     [
+      3,
+      0,
+      2,
+      1
+     ]
+    ],
+    [
+     "y32",
+     [
+      0,
+      1,
+      3,
+      2
+     ]
+    ],
+    [
+     "p36",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "y66",
+     [
+      0,
+      2,
+      3,
+      1
+     ]
+    ],
+    [
+     "p56",
+     [
+      0,
+      1,
+      3,
+      2
+     ]
+    ],
+    [
+     "p21",
+     [
+      3,
+      0,
+      1,
+      2
+     ]
+    ],
+    [
+     "s57",
+     [
+      3,
+      0,
+      1,
+      2
+     ]
+    ],
+    [
+     "s2",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "p49",
+     [
+      3,
+      1,
+      2,
+      0
+     ]
+    ],
+    [
+     "p22",
+     [
+      1,
+      0,
+      3,
+      2
+     ]
+    ],
+    [
+     "p79",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "y29",
+     [
+      3,
+      1,
+      2,
+      0
+     ]
+    ],
+    [
+     "y14",
+     [
+      0,
+      3,
+      2,
+      1
+     ]
+    ],
+    [
+     "y60",
+     [
+      3,
+      0,
+      2,
+      1
+     ]
+    ],
+    [
+     "y26",
+     [
+      1,
+      3,
+      2,
+      0
+     ]
+    ],
+    [
+     "s25",
+     [
+      2,
+      3,
+      0,
+      1
+     ]
+    ],
+    [
+     "s12",
+     [
+      3,
+      0,
+      1,
+      2
+     ]
+    ],
+    [
+     "p37",
+     [
+      1,
+      0,
+      2,
+      3
+     ]
+    ],
+    [
+     "y58",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "p7",
+     [
+      1,
+      3,
+      2,
+      0
+     ]
+    ],
+    [
+     "y34",
+     [
+      0,
+      3,
+      2,
+      1
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "mock-3",
+   "title": "SEE Mock 3",
+   "items": [
+    [
+     "p32",
+     [
+      0,
+      3,
+      2,
+      1
+     ]
+    ],
+    [
+     "y37",
+     [
+      2,
+      1,
+      3,
+      0
+     ]
+    ],
+    [
+     "p58",
+     [
+      3,
+      2,
+      1,
+      0
+     ]
+    ],
+    [
+     "p3",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "y62",
+     [
+      0,
+      3,
+      2,
+      1
+     ]
+    ],
+    [
+     "y31",
+     [
+      1,
+      3,
+      0,
+      2
+     ]
+    ],
+    [
+     "y40",
+     [
+      3,
+      1,
+      0,
+      2
+     ]
+    ],
+    [
+     "p63",
+     [
+      1,
+      0,
+      3,
+      2
+     ]
+    ],
+    [
+     "y9",
+     [
+      3,
+      1,
+      2,
+      0
+     ]
+    ],
+    [
+     "y6",
+     [
+      1,
+      0,
+      3,
+      2
+     ]
+    ],
+    [
+     "p15",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "y38",
+     [
+      0,
+      3,
+      2,
+      1
+     ]
+    ],
+    [
+     "p49",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "p71",
+     [
+      2,
+      3,
+      1,
+      0
+     ]
+    ],
+    [
+     "p18",
+     [
+      2,
+      3,
+      0,
+      1
+     ]
+    ],
+    [
+     "p57",
+     [
+      1,
+      3,
+      0,
+      2
+     ]
+    ],
+    [
+     "p67",
+     [
+      3,
+      0,
+      1,
+      2
+     ]
+    ],
+    [
+     "y12",
+     [
+      0,
+      2,
+      1,
+      3
+     ]
+    ],
+    [
+     "p20",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "y44",
+     [
+      1,
+      0,
+      3,
+      2
+     ]
+    ],
+    [
+     "y24",
+     [
+      0,
+      1,
+      3,
+      2
+     ]
+    ],
+    [
+     "p44",
+     [
+      3,
+      2,
+      0,
+      1
+     ]
+    ],
+    [
+     "s42",
+     [
+      2,
+      0,
+      1,
+      3
+     ]
+    ],
+    [
+     "p34",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "p39",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "y34",
+     [
+      3,
+      1,
+      2,
+      0
+     ]
+    ],
+    [
+     "s23",
+     [
+      1,
+      0,
+      3,
+      2
+     ]
+    ],
+    [
+     "s13",
+     [
+      2,
+      3,
+      0,
+      1
+     ]
+    ],
+    [
+     "y2",
+     [
+      0,
+      2,
+      3,
+      1
+     ]
+    ],
+    [
+     "p47",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "y17",
+     [
+      3,
+      2,
+      0,
+      1
+     ]
+    ],
+    [
+     "p59",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "p40",
+     [
+      1,
+      3,
+      2,
+      0
+     ]
+    ],
+    [
+     "s33",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "p28",
+     [
+      1,
+      3,
+      2,
+      0
+     ]
+    ],
+    [
+     "s14",
+     [
+      2,
+      3,
+      0,
+      1
+     ]
+    ],
+    [
+     "y42",
+     [
+      1,
+      2,
+      0,
+      3
+     ]
+    ],
+    [
+     "s15",
+     [
+      2,
+      1,
+      0,
+      3
+     ]
+    ],
+    [
+     "p54",
+     [
+      2,
+      3,
+      1,
+      0
+     ]
+    ],
+    [
+     "y68",
+     [
+      2,
+      0,
+      1,
+      3
+     ]
+    ],
+    [
+     "s27",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "p13",
+     [
+      3,
+      2,
+      1,
+      0
+     ]
+    ],
+    [
+     "y60",
+     [
+      1,
+      3,
+      2,
+      0
+     ]
+    ],
+    [
+     "p36",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "p16",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "y43",
+     [
+      2,
+      1,
+      3,
+      0
+     ]
+    ],
+    [
+     "p9",
+     [
+      1,
+      0,
+      3,
+      2
+     ]
+    ],
+    [
+     "s29",
+     [
+      2,
+      1,
+      3,
+      0
+     ]
+    ],
+    [
+     "p12",
+     [
+      3,
+      2,
+      1,
+      0
+     ]
+    ],
+    [
+     "p53",
+     [
+      2,
+      3,
+      0,
+      1
+     ]
+    ],
+    [
+     "p55",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "p17",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "y30",
+     [
+      0,
+      3,
+      1,
+      2
+     ]
+    ],
+    [
+     "p80",
+     [
+      2,
+      0,
+      1,
+      3
+     ]
+    ],
+    [
+     "y10",
+     [
+      0,
+      3,
+      2,
+      1
+     ]
+    ],
+    [
+     "p60",
+     [
+      2,
+      1,
+      3,
+      0
+     ]
+    ],
+    [
+     "p46",
+     [
+      3,
+      0,
+      2,
+      1
+     ]
+    ],
+    [
+     "s46",
+     [
+      2,
+      1,
+      3,
+      0
+     ]
+    ],
+    [
+     "p37",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "s51",
+     [
+      1,
+      2,
+      0,
+      3
+     ]
+    ],
+    [
+     "p42",
+     [
+      2,
+      0,
+      1,
+      3
+     ]
+    ],
+    [
+     "p35",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "p69",
+     [
+      1,
+      3,
+      0,
+      2
+     ]
+    ],
+    [
+     "y22",
+     [
+      3,
+      1,
+      2,
+      0
+     ]
+    ],
+    [
+     "y13",
+     [
+      1,
+      2,
+      3,
+      0
+     ]
+    ],
+    [
+     "p76",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "s32",
+     [
+      1,
+      2,
+      3,
+      0
+     ]
+    ],
+    [
+     "p72",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "p51",
+     [
+      1,
+      0,
+      2,
+      3
+     ]
+    ],
+    [
+     "s43",
+     [
+      3,
+      0,
+      2,
+      1
+     ]
+    ],
+    [
+     "p66",
+     [
+      2,
+      0,
+      1,
+      3
+     ]
+    ],
+    [
+     "s47",
+     [
+      3,
+      2,
+      0,
+      1
+     ]
+    ],
+    [
+     "s30",
+     [
+      3,
+      1,
+      0,
+      2
+     ]
+    ],
+    [
+     "y19",
+     [
+      3,
+      1,
+      0,
+      2
+     ]
+    ],
+    [
+     "y65",
+     [
+      3,
+      0,
+      2,
+      1
+     ]
+    ],
+    [
+     "p56",
+     [
+      0,
+      2,
+      1,
+      3
+     ]
+    ],
+    [
+     "s58",
+     [
+      1,
+      3,
+      2,
+      0
+     ]
+    ],
+    [
+     "y7",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "y15",
+     [
+      3,
+      2,
+      1,
+      0
+     ]
+    ],
+    [
+     "y46",
+     [
+      0,
+      1,
+      3,
+      2
+     ]
+    ],
+    [
+     "p23",
+     [
+      2,
+      1,
+      0,
+      3
+     ]
+    ],
+    [
+     "y28",
+     [
+      2,
+      1,
+      0,
+      3
+     ]
+    ],
+    [
+     "p2",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "s19",
+     [
+      2,
+      3,
+      0,
+      1
+     ]
+    ],
+    [
+     "y49",
+     [
+      2,
+      0,
+      3,
+      1
+     ]
+    ],
+    [
+     "p74",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "s57",
+     [
+      2,
+      0,
+      1,
+      3
+     ]
+    ],
+    [
+     "s10",
+     [
+      2,
+      1,
+      0,
+      3
+     ]
+    ],
+    [
+     "s11",
+     [
+      2,
+      0,
+      3,
+      1
+     ]
+    ],
+    [
+     "y66",
+     [
+      2,
+      0,
+      1,
+      3
+     ]
+    ],
+    [
+     "p62",
+     [
+      2,
+      3,
+      0,
+      1
+     ]
+    ],
+    [
+     "y23",
+     [
+      1,
+      0,
+      2,
+      3
+     ]
+    ],
+    [
+     "p31",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "y63",
+     [
+      1,
+      2,
+      3,
+      0
+     ]
+    ],
+    [
+     "y61",
+     [
+      2,
+      1,
+      0,
+      3
+     ]
+    ],
+    [
+     "y48",
+     [
+      1,
+      3,
+      0,
+      2
+     ]
+    ],
+    [
+     "y55",
+     [
+      3,
+      0,
+      2,
+      1
+     ]
+    ],
+    [
+     "y33",
+     [
+      1,
+      2,
+      0,
+      3
+     ]
+    ],
+    [
+     "y5",
+     [
+      2,
+      1,
+      0,
+      3
+     ]
+    ],
+    [
+     "s35",
+     [
+      0,
+      3,
+      1,
+      2
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "mock-4",
+   "title": "SEE Mock 4",
+   "items": [
+    [
+     "s16",
+     [
+      2,
+      3,
+      0,
+      1
+     ]
+    ],
+    [
+     "s22",
+     [
+      0,
+      3,
+      1,
+      2
+     ]
+    ],
+    [
+     "y50",
+     [
+      3,
+      2,
+      1,
+      0
+     ]
+    ],
+    [
+     "s35",
+     [
+      1,
+      0,
+      2,
+      3
+     ]
+    ],
+    [
+     "y6",
+     [
+      2,
+      0,
+      3,
+      1
+     ]
+    ],
+    [
+     "s4",
+     [
+      2,
+      1,
+      3,
+      0
+     ]
+    ],
+    [
+     "p3",
+     [
+      0,
+      2,
+      1,
+      3
+     ]
+    ],
+    [
+     "y47",
+     [
+      1,
+      3,
+      2,
+      0
+     ]
+    ],
+    [
+     "s38",
+     [
+      2,
+      3,
+      0,
+      1
+     ]
+    ],
+    [
+     "y64",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "s20",
+     [
+      1,
+      3,
+      2,
+      0
+     ]
+    ],
+    [
+     "y1",
+     [
+      2,
+      3,
+      0,
+      1
+     ]
+    ],
+    [
+     "p65",
+     [
+      1,
+      3,
+      0,
+      2
+     ]
+    ],
+    [
+     "y70",
+     [
+      1,
+      0,
+      3,
+      2
+     ]
+    ],
+    [
+     "y56",
+     [
+      2,
+      0,
+      3,
+      1
+     ]
+    ],
+    [
+     "y10",
+     [
+      3,
+      0,
+      2,
+      1
+     ]
+    ],
+    [
+     "p75",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "p9",
+     [
+      2,
+      1,
+      0,
+      3
+     ]
+    ],
+    [
+     "y46",
+     [
+      3,
+      0,
+      2,
+      1
+     ]
+    ],
+    [
+     "p12",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "p24",
+     [
+      1,
+      0,
+      2,
+      3
+     ]
+    ],
+    [
+     "s18",
+     [
+      3,
+      1,
+      2,
+      0
+     ]
+    ],
+    [
+     "p2",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "p27",
+     [
+      2,
+      1,
+      3,
+      0
+     ]
+    ],
+    [
+     "p72",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "s39",
+     [
+      2,
+      3,
+      0,
+      1
+     ]
+    ],
+    [
+     "p64",
+     [
+      2,
+      0,
+      1,
+      3
+     ]
+    ],
+    [
+     "y35",
+     [
+      0,
+      3,
+      1,
+      2
+     ]
+    ],
+    [
+     "s52",
+     [
+      0,
+      2,
+      3,
+      1
+     ]
+    ],
+    [
+     "p39",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "s55",
+     [
+      2,
+      1,
+      0,
+      3
+     ]
+    ],
+    [
+     "p70",
+     [
+      3,
+      1,
+      2,
+      0
+     ]
+    ],
+    [
+     "y42",
+     [
+      3,
+      0,
+      2,
+      1
+     ]
+    ],
+    [
+     "s40",
+     [
+      2,
+      3,
+      1,
+      0
+     ]
+    ],
+    [
+     "p57",
+     [
+      1,
+      0,
+      2,
+      3
+     ]
+    ],
+    [
+     "s6",
+     [
+      0,
+      2,
+      1,
+      3
+     ]
+    ],
+    [
+     "p68",
+     [
+      1,
+      2,
+      3,
+      0
+     ]
+    ],
+    [
+     "y69",
+     [
+      0,
+      3,
+      1,
+      2
+     ]
+    ],
+    [
+     "s37",
+     [
+      1,
+      3,
+      0,
+      2
+     ]
+    ],
+    [
+     "p19",
+     [
+      2,
+      1,
+      3,
+      0
+     ]
+    ],
+    [
+     "p66",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "p4",
+     [
+      1,
+      2,
+      3,
+      0
+     ]
+    ],
+    [
+     "p41",
+     [
+      1,
+      0,
+      3,
+      2
+     ]
+    ],
+    [
+     "p1",
+     [
+      3,
+      0,
+      1,
+      2
+     ]
+    ],
+    [
+     "p54",
+     [
+      0,
+      3,
+      1,
+      2
+     ]
+    ],
+    [
+     "s51",
+     [
+      1,
+      3,
+      2,
+      0
+     ]
+    ],
+    [
+     "p30",
+     [
+      0,
+      3,
+      2,
+      1
+     ]
+    ],
+    [
+     "y40",
+     [
+      2,
+      3,
+      0,
+      1
+     ]
+    ],
+    [
+     "y63",
+     [
+      0,
+      3,
+      1,
+      2
+     ]
+    ],
+    [
+     "y21",
+     [
+      3,
+      2,
+      0,
+      1
+     ]
+    ],
+    [
+     "y59",
+     [
+      0,
+      2,
+      1,
+      3
+     ]
+    ],
+    [
+     "p16",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "y9",
+     [
+      3,
+      0,
+      1,
+      2
+     ]
+    ],
+    [
+     "y61",
+     [
+      3,
+      0,
+      1,
+      2
+     ]
+    ],
+    [
+     "p76",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "p11",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "y4",
+     [
+      1,
+      0,
+      2,
+      3
+     ]
+    ],
+    [
+     "p62",
+     [
+      1,
+      2,
+      0,
+      3
+     ]
+    ],
+    [
+     "p73",
+     [
+      3,
+      1,
+      0,
+      2
+     ]
+    ],
+    [
+     "s44",
+     [
+      0,
+      1,
+      3,
+      2
+     ]
+    ],
+    [
+     "y11",
+     [
+      0,
+      3,
+      1,
+      2
+     ]
+    ],
+    [
+     "s36",
+     [
+      1,
+      0,
+      2,
+      3
+     ]
+    ],
+    [
+     "y5",
+     [
+      3,
+      0,
+      1,
+      2
+     ]
+    ],
+    [
+     "y45",
+     [
+      2,
+      0,
+      1,
+      3
+     ]
+    ],
+    [
+     "p50",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "y39",
+     [
+      0,
+      2,
+      1,
+      3
+     ]
+    ],
+    [
+     "s54",
+     [
+      1,
+      0,
+      2,
+      3
+     ]
+    ],
+    [
+     "y28",
+     [
+      0,
+      3,
+      1,
+      2
+     ]
+    ],
+    [
+     "y20",
+     [
+      2,
+      0,
+      1,
+      3
+     ]
+    ],
+    [
+     "p14",
+     [
+      3,
+      0,
+      2,
+      1
+     ]
+    ],
+    [
+     "y32",
+     [
+      3,
+      1,
+      2,
+      0
+     ]
+    ],
+    [
+     "p18",
+     [
+      0,
+      2,
+      3,
+      1
+     ]
+    ],
+    [
+     "p20",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "p7",
+     [
+      3,
+      2,
+      1,
+      0
+     ]
+    ],
+    [
+     "p58",
+     [
+      0,
+      3,
+      2,
+      1
+     ]
+    ],
+    [
+     "p77",
+     [
+      2,
+      0,
+      3,
+      1
+     ]
+    ],
+    [
+     "y16",
+     [
+      2,
+      0,
+      1,
+      3
+     ]
+    ],
+    [
+     "p29",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "s48",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "y38",
+     [
+      2,
+      3,
+      1,
+      0
+     ]
+    ],
+    [
+     "y22",
+     [
+      2,
+      1,
+      3,
+      0
+     ]
+    ],
+    [
+     "p6",
+     [
+      3,
+      0,
+      2,
+      1
+     ]
+    ],
+    [
+     "y68",
+     [
+      0,
+      2,
+      1,
+      3
+     ]
+    ],
+    [
+     "p37",
+     [
+      1,
+      2,
+      3,
+      0
+     ]
+    ],
+    [
+     "y51",
+     [
+      1,
+      3,
+      0,
+      2
+     ]
+    ],
+    [
+     "s28",
+     [
+      0,
+      2,
+      1,
+      3
+     ]
+    ],
+    [
+     "p10",
+     [
+      1,
+      0,
+      2,
+      3
+     ]
+    ],
+    [
+     "y54",
+     [
+      3,
+      1,
+      0,
+      2
+     ]
+    ],
+    [
+     "y48",
+     [
+      3,
+      2,
+      1,
+      0
+     ]
+    ],
+    [
+     "p71",
+     [
+      1,
+      2,
+      3,
+      0
+     ]
+    ],
+    [
+     "p17",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "p34",
+     [
+      0,
+      3,
+      1,
+      2
+     ]
+    ],
+    [
+     "p69",
+     [
+      2,
+      1,
+      0,
+      3
+     ]
+    ],
+    [
+     "y14",
+     [
+      3,
+      0,
+      1,
+      2
+     ]
+    ],
+    [
+     "y52",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "p74",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ],
+    [
+     "y8",
+     [
+      3,
+      1,
+      0,
+      2
+     ]
+    ],
+    [
+     "p43",
+     [
+      1,
+      3,
+      2,
+      0
+     ]
+    ],
+    [
+     "s8",
+     [
+      2,
+      3,
+      1,
+      0
+     ]
+    ],
+    [
+     "p31",
+     [
+      0,
+      1,
+      2,
+      3
+     ]
+    ]
+   ]
+  }
+ ]
+}

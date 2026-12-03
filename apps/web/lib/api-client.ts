@@ -36,6 +36,8 @@ import {
   type CommunityPost,
   type CommunityComment,
   listEnrollmentsResponseSchema,
+  listExamsResponseSchema,
+  type ListExamsResponse,
   enrollResponseSchema,
   type CourseKey,
   type ListEnrollmentsResponse,
@@ -197,6 +199,10 @@ export function enrollInCourse(courseKey: CourseKey): Promise<EnrollResponse> {
     method: 'POST',
     body: JSON.stringify({ courseKey }),
   });
+}
+
+export function listExams(): Promise<ListExamsResponse> {
+  return authedRequest('/api/v1/exams', listExamsResponseSchema);
 }
 
 export function listSources(category?: string): Promise<ListSourcesResponse> {
