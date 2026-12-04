@@ -8,6 +8,8 @@ import {
   consumeAuthRedirectError,
   saveProgressWithEmail,
   saveProgressWithGoogle,
+  saveProgressWithGoogleToken,
+  signInWithGoogleToken,
   verifyEmailCode,
 } from './account';
 
@@ -34,6 +36,26 @@ describe('account flows', () => {
     await saveProgressWithGoogle();
 
     expect(linkIdentity).toHaveBeenCalledWith({ provider: 'google', options: { redirectTo: 'https://tattva.test' } });
+  });
+
+  it('links an ID token to the current user, and only signs in when asked', async () => {
+    const linkIdentity = vi.fn().mockResolvedValue({ data: {}, error: null });
+    const signInWithIdToken = vi.fn().mockResolvedValue({ data: {}, error: null });
+    getSupabaseClient.mockReturnValue({ auth: { linkIdentity, signInWithIdToken } });
+
+    await saveProgressWithGoogleToken('id-token', 'raw-nonce');
+    expect(linkIdentity).toHaveBeenCalledWith({ provider: 'google', token: 'id-token', nonce: 'raw-nonce' });
+    expect(signInWithIdToken).not.toHaveBeenCalled();
+
+    await signInWithGoogleToken('id-token', 'raw-nonce');
+    expect(signInWithIdToken).toHaveBeenCalledWith({ provider: 'google', token: 'id-token', nonce: 'raw-nonce' });
+  });
+
+  it('maps a Google account that already belongs to someone else', async () => {
+    const linkIdentity = vi.fn().mockResolvedValue({ data: {}, error: { code: 'identity_already_exists', message: 'x' } });
+    getSupabaseClient.mockReturnValue({ auth: { linkIdentity } });
+
+    await expect(saveProgressWithGoogleToken('t', 'n')).rejects.toBeInstanceOf(AccountExistsError);
   });
 
   it('maps an already-registered email to AccountExistsError', async () => {

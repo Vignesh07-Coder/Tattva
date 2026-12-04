@@ -19,6 +19,10 @@ ADR-002's anonymous-only identity loses a learner's Knowledge Graph and Stamina 
 
 Code: `apps/web/lib/account.ts`, `apps/web/components/auth/AccountModal.tsx`, wired in `WorkspaceEntry.tsx` and `TopNavBar.tsx`.
 
+## Google ID token flow
+
+When `NEXT_PUBLIC_GOOGLE_CLIENT_ID` is set, Google Identity Services returns an ID token on our own page. "Save" passes it to `linkIdentity` and "Sign in" to `signInWithIdToken`, each with a nonce. This avoids showing the Supabase project domain on Google's screen. The client needs every app origin under Authorised JavaScript origins. Without the variable, the redirect flow above is used.
+
 ## Required Supabase project configuration (manual, per environment)
 
 Dashboard → Authentication:

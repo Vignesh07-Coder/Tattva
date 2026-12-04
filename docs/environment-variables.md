@@ -24,6 +24,7 @@ All four Sarvam/Supabase variables are **optional at the env-parsing level** —
 | `NEXT_PUBLIC_API_URL` | Required (defaults to `http://localhost:4000`) | **Public** (bundled into client JS) | Base URL the frontend's API client (`apps/web/lib/api-client.ts`) calls |
 | `NEXT_PUBLIC_SUPABASE_URL` | Optional for fixture-only rendering; required to establish a real session (`lib/auth.ts`) | **Public** | Supabase project URL — safe to expose; it is not a secret |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` or `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Optional for static rendering; required to establish a real session (`lib/auth.ts`) | **Public** | Supabase public/anon or publishable key — safe to expose only because Supabase RLS enforces per-row access (`docs/DATABASE.md` §10) |
+| `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | Optional; blank falls back to the Supabase redirect flow | **Public** | Google OAuth web client ID (never the secret). The app origin must be an authorised JavaScript origin on that client |
 
 **Non-negotiable rule (`CLAUDE.md` §5):** any variable prefixed `NEXT_PUBLIC_` is bundled into client-side JavaScript and is readable by anyone. `SARVAM_API_KEY` and `SUPABASE_SERVICE_ROLE_KEY` must never be given that prefix, and must never be read from `apps/web` at all.
 

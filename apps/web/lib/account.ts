@@ -59,6 +59,17 @@ export async function signInWithGoogle(): Promise<void> {
   if (error) throw toError(error);
 }
 
+/** Links the Google identity in an ID token to the current anonymous user. */
+export async function saveProgressWithGoogleToken(token: string, nonce: string): Promise<void> {
+  const { error } = await getSupabaseClient().auth.linkIdentity({ provider: 'google', token, nonce });
+  if (error) throw toError(error);
+}
+
+export async function signInWithGoogleToken(token: string, nonce: string): Promise<void> {
+  const { error } = await getSupabaseClient().auth.signInWithIdToken({ provider: 'google', token, nonce });
+  if (error) throw toError(error);
+}
+
 export async function saveProgressWithEmail(email: string): Promise<void> {
   const { error } = await getSupabaseClient().auth.updateUser({ email }, { emailRedirectTo: redirectUrl() });
   if (error) throw toError(error);

@@ -6,10 +6,14 @@ import {
   AccountExistsError,
   saveProgressWithEmail,
   saveProgressWithGoogle,
+  saveProgressWithGoogleToken,
   signInWithEmail,
   signInWithGoogle,
+  signInWithGoogleToken,
   verifyEmailCode,
 } from '../../lib/account';
+import { GOOGLE_CLIENT_ID } from '../../lib/google-identity';
+import { GoogleButton } from './GoogleButton';
 
 export type AccountModalMode = 'save' | 'signin';
 
@@ -57,6 +61,12 @@ export const AccountModal: React.FC<AccountModalProps> = ({ initialMode, initial
   };
 
   const handleGoogle = () => run(mode === 'save' ? saveProgressWithGoogle : signInWithGoogle);
+
+  const handleGoogleToken = (token: string, nonce: string) =>
+    run(async () => {
+      await (mode === 'save' ? saveProgressWithGoogleToken(token, nonce) : signInWithGoogleToken(token, nonce));
+      window.location.reload();
+    });
 
   const handleSendEmail = (e: React.FormEvent) => {
     e.preventDefault();
@@ -163,20 +173,24 @@ export const AccountModal: React.FC<AccountModalProps> = ({ initialMode, initial
           </form>
         ) : (
           <div className="space-y-4">
-            <button
-              type="button"
-              onClick={handleGoogle}
-              disabled={busy}
-              className="w-full flex items-center justify-center gap-2 rounded-xl border border-line-strong bg-surface-2 px-4 py-2.5 text-sm font-medium hover:border-gold transition cursor-pointer disabled:opacity-50"
-            >
-              <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.7-2.4 3.6v3h3.9c2.2-2.1 3.5-5.2 3.5-8.8z" />
-                <path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.7-4.9H1.3v3.1C3.3 21.4 7.3 24 12 24z" />
-                <path fill="#FBBC05" d="M5.3 14.4c-.2-.7-.4-1.5-.4-2.4s.1-1.6.4-2.4V6.5h-4C.5 8.2 0 10 0 12s.5 3.8 1.3 5.5l4-3.1z" />
-                <path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C18 1.2 15.2 0 12 0 7.3 0 3.3 2.6 1.3 6.5l4 3.1c1-2.8 3.6-4.8 6.7-4.8z" />
-              </svg>
-              Continue with Google
-            </button>
+            {GOOGLE_CLIENT_ID ? (
+              <GoogleButton onToken={handleGoogleToken} onError={setError} />
+            ) : (
+              <button
+                type="button"
+                onClick={handleGoogle}
+                disabled={busy}
+                className="w-full flex items-center justify-center gap-2 rounded-xl border border-line-strong bg-surface-2 px-4 py-2.5 text-sm font-medium hover:border-gold transition cursor-pointer disabled:opacity-50"
+              >
+                <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.7-2.4 3.6v3h3.9c2.2-2.1 3.5-5.2 3.5-8.8z" />
+                  <path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.7-4.9H1.3v3.1C3.3 21.4 7.3 24 12 24z" />
+                  <path fill="#FBBC05" d="M5.3 14.4c-.2-.7-.4-1.5-.4-2.4s.1-1.6.4-2.4V6.5h-4C.5 8.2 0 10 0 12s.5 3.8 1.3 5.5l4-3.1z" />
+                  <path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C18 1.2 15.2 0 12 0 7.3 0 3.3 2.6 1.3 6.5l4 3.1c1-2.8 3.6-4.8 6.7-4.8z" />
+                </svg>
+                Continue with Google
+              </button>
+            )}
 
             <div className="flex items-center gap-3 text-xs text-fg-muted">
               <span className="h-px flex-1 bg-line" />

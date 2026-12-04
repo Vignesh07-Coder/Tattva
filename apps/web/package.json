@@ -13,7 +13,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@supabase/supabase-js": "2.48.1",
+    "@supabase/supabase-js": "2.120.0",
     "@tattva/contracts": "*",
     "@tattva/graph-analytics": "*",
     "@xyflow/react": "^12.12.1",
