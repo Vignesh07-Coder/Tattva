@@ -13,6 +13,8 @@ export interface NodeForStamina {
   researchMode: boolean;
   isTrap: boolean;
   trapResolvedAt: string | null;
+  /** Answers recorded against a trap; 0 for traps resolved before counting began. */
+  trapAttempts?: number;
   createdAt: string;
 }
 
@@ -23,6 +25,7 @@ interface NodeForStaminaRow {
   research_mode: boolean;
   is_trap: boolean;
   trap_resolved_at: string | null;
+  trap_attempts: number;
   created_at: string;
 }
 
@@ -36,7 +39,7 @@ interface NodeForStaminaRow {
 export async function listAllNodesForUser(client: SupabaseClient, userId: string): Promise<NodeForStamina[]> {
   const { data, error } = await client
     .from('question_nodes')
-    .select('id, inquiry_id, parent_node_id, research_mode, is_trap, trap_resolved_at, created_at, inquiries!inner(user_id)')
+    .select('id, inquiry_id, parent_node_id, research_mode, is_trap, trap_resolved_at, trap_attempts, created_at, inquiries!inner(user_id)')
     .eq('inquiries.user_id', userId);
 
   if (error) {
@@ -52,6 +55,7 @@ export async function listAllNodesForUser(client: SupabaseClient, userId: string
       researchMode: r.research_mode,
       isTrap: r.is_trap,
       trapResolvedAt: r.trap_resolved_at,
+      trapAttempts: r.trap_attempts,
       createdAt: r.created_at,
     };
   });

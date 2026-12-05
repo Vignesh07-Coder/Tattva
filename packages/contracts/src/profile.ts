@@ -40,11 +40,34 @@ export const profileStatsSchema = z.object({
 
 export type ProfileStats = z.infer<typeof profileStatsSchema>;
 
+export const BADGE_IDS = [
+  'first_step',
+  'curious_mind',
+  'unit_cleared',
+  'subject_ready',
+  'perfect_score',
+  'trap_spotter',
+  'first_try',
+  'on_a_roll',
+] as const;
+
+export const profileBadgeSchema = z.object({
+  id: z.enum(BADGE_IDS),
+  name: z.string(),
+  criterion: z.string(),
+  /** Null while locked. */
+  earnedAt: z.string().nullable(),
+  progress: z.object({ value: z.number(), target: z.number(), label: z.string() }),
+});
+
+export type ProfileBadge = z.infer<typeof profileBadgeSchema>;
+
 /** Each section is null if it could not be loaded, so the rest still shows. */
 export const profileSummaryResponseSchema = z.object({
   data: z.object({
     identity: profileIdentitySchema.nullable(),
     stats: profileStatsSchema.nullable(),
+    badges: z.array(profileBadgeSchema).nullable(),
   }),
 });
 

@@ -1,12 +1,14 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { Pencil } from 'lucide-react';
+import { Pencil, Share2 } from 'lucide-react';
 import type { ProfileIdentity, ProfileStats, ProfileSummaryResponse, ProfileUpdate } from '@tattva/contracts';
 import { getProfile, updateProfile } from '../../lib/api-client';
-import { initials } from '../../lib/profile';
+import { initials, shareText } from '../../lib/profile';
 import { ActivityHeatmap } from './ActivityHeatmap';
+import { BadgesRow } from './BadgesRow';
 import { EditProfileSheet } from './EditProfileSheet';
+import { previewSummary } from './previewData';
 
 export interface ProfileViewProps {
   onPractise?: (quizId: string) => void;
@@ -26,7 +28,50 @@ function LoadError({ onRetry }: { onRetry: () => void }) {
   );
 }
 
-function Header({ identity, onEdit }: { identity: ProfileIdentity; onEdit: () => void }) {
+const iconButton =
+  'grid h-11 w-11 place-items-center rounded-lg border border-line-strong text-fg-body hover:text-fg cursor-pointer';
+
+/** The system share sheet where there is one, otherwise the clipboard. */
+function ShareButton({ stats }: { stats: ProfileStats | null }) {
+  const [message, setMessage] = useState('');
+
+  const share = async () => {
+    const text = shareText(stats);
+    try {
+      if (navigator.share) {
+        await navigator.share({ text });
+        return;
+      }
+      await navigator.clipboard.writeText(text);
+      setMessage('Copied');
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'AbortError') return; // sheet closed
+      setMessage("Couldn't share");
+    }
+    window.setTimeout(() => setMessage(''), 2500);
+  };
+
+  return (
+    <>
+      <span role="status" className="text-xs text-fg-body">
+        {message}
+      </span>
+      <button type="button" onClick={share} aria-label="Share your progress" title="Share" className={iconButton}>
+        <Share2 className="h-4 w-4" />
+      </button>
+    </>
+  );
+}
+
+function Header({
+  identity,
+  stats,
+  onEdit,
+}: {
+  identity: ProfileIdentity;
+  stats: ProfileStats | null;
+  onEdit: () => void;
+}) {
   const details = [identity.college, identity.branch, identity.semester && `Semester ${identity.semester}`]
     .filter(Boolean)
     .join(' · ');
@@ -52,12 +97,8 @@ function Header({ identity, onEdit }: { identity: ProfileIdentity; onEdit: () =>
       </div>
       <div className="flex items-center gap-2">
         <span className="rounded-full bg-gold-wash px-3 py-1 font-mono text-xs text-gold-hover">● {identity.stamina} STAMINA</span>
-        <button
-          type="button"
-          onClick={onEdit}
-          aria-label="Edit profile"
-          className="grid h-11 w-11 place-items-center rounded-lg border border-line-strong text-fg-body hover:text-fg cursor-pointer"
-        >
+        <ShareButton stats={stats} />
+        <button type="button" onClick={onEdit} aria-label="Edit profile" className={iconButton}>
           <Pencil className="h-4 w-4" />
         </button>
       </div>
@@ -122,7 +163,8 @@ export function ProfileView({ onPractise }: ProfileViewProps) {
   const [editing, setEditing] = useState(false);
 
   const load = useCallback(() => {
-    getProfile()
+    const preview = previewSummary();
+    (preview ? Promise.resolve({ data: preview }) : getProfile())
       .then((response) => {
         setSummary(response.data);
         setFailed(false);
@@ -136,6 +178,7 @@ export function ProfileView({ onPractise }: ProfileViewProps) {
   useEffect(load, [load]);
 
   const save = async (update: ProfileUpdate) => {
+    if (previewSummary()) return; // preview data is never saved
     const response = await updateProfile(update);
     setSummary(response.data);
   };
@@ -154,7 +197,7 @@ export function ProfileView({ onPractise }: ProfileViewProps) {
   return (
     <div className="mx-auto max-w-[960px] space-y-4 p-4 text-fg md:space-y-5 md:p-6">
       <section className={card} aria-busy={loading}>
-        {identity ? <Header identity={identity} onEdit={() => setEditing(true)} /> : loading ? skeleton('h-16') : <LoadError onRetry={retry} />}
+        {identity ? <Header identity={identity} stats={summary?.stats ?? null} onEdit={() => setEditing(true)} /> : loading ? skeleton('h-16') : <LoadError onRetry={retry} />}
       </section>
 
       {identity && (!identity.branch || !identity.semester) && (
@@ -169,6 +212,12 @@ export function ProfileView({ onPractise }: ProfileViewProps) {
       <section className={card} aria-label="Your progress" aria-busy={loading}>
         {stats ? <Stats stats={stats} onPractise={onPractise} /> : loading ? skeleton('h-24') : <LoadError onRetry={retry} />}
       </section>
+
+      {(summary || loading) && (
+        <section className={card} aria-busy={loading}>
+          {summary?.badges ? <BadgesRow badges={summary.badges} /> : loading ? skeleton('h-24') : <LoadError onRetry={retry} />}
+        </section>
+      )}
 
       {(stats || loading) && (
         <section className={card} aria-busy={loading}>
