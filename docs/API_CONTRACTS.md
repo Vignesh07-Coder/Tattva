@@ -259,6 +259,10 @@ Related: [ARCHITECTURE.md](ARCHITECTURE.md) · [DATABASE.md](DATABASE.md) · [im
 
 `POST /api/v1/exam-attempts` (authenticated) takes `ExamAttemptRequest`: `attemptId` (client UUID), `quizId`, and `answers` (question id to chosen option text, every question). The server scores it against the stored quiz and returns `ExamAttemptResponse`. Resending an `attemptId` returns the first record. Errors: `400 invalid_attempt`, `429 rate_limited`, `503 admin_database_not_configured`. The quiz answers are sent to the browser for instant marking, so a score shows what was submitted, not that it was solved unaided.
 
+### Profile
+
+`GET /api/v1/me/profile` (authenticated) returns `ProfileSummaryResponse`: `identity` and `stats`, each null if it could not be loaded. `PATCH /api/v1/me/profile` takes `ProfileUpdate` and returns the new summary. `stats.needsPractice` is the tried quiz with the lowest latest score. Every count is computed on the server; the streak and `stats.activity` (counts per day for the past 53 weeks) use Asia/Kolkata days.
+
 ## 7. Consistency with the domain model
 
 Every endpoint above reads or writes only the five entities defined in [DATABASE.md](DATABASE.md): `learning_sources`, `inquiries`, `question_nodes`, `follow_up_questions`, `wallet_transactions`. No endpoint references Tattva 200, Arena, or badge entities, consistent with their deferral in [ARCHITECTURE.md §10.9](ARCHITECTURE.md#109-explicitly-deferred-not-mvp).

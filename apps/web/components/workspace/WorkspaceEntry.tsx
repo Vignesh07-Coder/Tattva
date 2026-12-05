@@ -37,6 +37,8 @@ type ViewMode = TopNavView;
 
 export function WorkspaceEntry() {
   const [activeView, setActiveView] = useState<ViewMode>('home');
+  // A quiz to open straight away when Exams is reached from the profile.
+  const [practiseQuizId, setPractiseQuizId] = useState<string | null>(null);
   const [inquiries, setInquiries] = useState<Inquiry[]>([]);
   const [enrolledCourseKeys, setEnrolledCourseKeys] = useState<CourseKey[]>([]);
   const [activeInquiryId, setActiveInquiryId] = useState<string | null>(null);
@@ -318,7 +320,10 @@ export function WorkspaceEntry() {
     <div className="flex h-screen flex-col overflow-hidden bg-bg text-fg">
       <TopNavBar
         activeView={activeView}
-        onChangeView={(view) => setActiveView(view)}
+        onChangeView={(view) => {
+          setPractiseQuizId(null);
+          setActiveView(view);
+        }}
         staminaScore={stamina.balance}
         streakDays={stamina.streakDays}
         user={currentUser}
@@ -397,7 +402,7 @@ export function WorkspaceEntry() {
           </div>
         ) : activeView === 'exams' ? (
           <div className="h-full overflow-y-auto">
-            <ExamsView />
+            <ExamsView initialQuizId={practiseQuizId} />
           </div>
         ) : activeView === 'community' ? (
           <div className="h-full overflow-y-auto">
@@ -406,12 +411,10 @@ export function WorkspaceEntry() {
         ) : activeView === 'profile' ? (
           <div className="h-full overflow-y-auto">
             <ProfileView
-              userId={currentUser.id}
-              staminaBalance={stamina.balance}
-              streakDays={stamina.streakDays}
-              inquiries={inquiries}
-              conqueredInquiryIds={stamina.conqueredInquiryIds}
-              onSelectInquiry={handleSelectInquiry}
+              onPractise={(quizId) => {
+                setPractiseQuizId(quizId);
+                setActiveView('exams');
+              }}
             />
           </div>
         ) : workspaceData && activeInquiryId ? (
@@ -421,6 +424,7 @@ export function WorkspaceEntry() {
             initialNodes={workspaceData.nodes}
             initialConceptGraph={workspaceData.conceptGraph}
             initialStamina={stamina}
+            onStaminaChange={setStamina}
             inquiryId={activeInquiryId}
             onDeleteInquiry={() => void handleDeleteInquiry(activeInquiryId)}
             inquiries={inquiries}

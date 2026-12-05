@@ -11,3 +11,4 @@ export * from './course-enrollment';
 export * from './library';
 export * from './exam-attempt';
 export * from './quiz';
+export * from './profile';

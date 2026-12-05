@@ -34,6 +34,7 @@ export function Workspace({
   onSelectInquiry,
   onStartNewInquiry,
   onOpenInquirySwitcher,
+  onStaminaChange,
 }: {
   source: LearningSource;
   sourceBody: string;
@@ -46,6 +47,7 @@ export function Workspace({
   onSelectInquiry?: (inquiryId: string) => void;
   onStartNewInquiry?: () => void;
   onOpenInquirySwitcher?: () => void;
+  onStaminaChange?: (stamina: StaminaState) => void;
 }) {
   const [nodes, setNodes] = useState<QuestionNode[]>(initialNodes);
   const [conceptGraph, setConceptGraph] = useState<ConceptGraph>(
@@ -88,6 +90,7 @@ export function Workspace({
     setNodes(freshNodes);
     setConceptGraph(detail.data.conceptGraph);
     setStamina(wallet.data);
+    onStaminaChange?.(wallet.data);
     return freshNodes;
   }
 

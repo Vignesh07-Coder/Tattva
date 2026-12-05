@@ -81,3 +81,24 @@ export async function listExamIdsWithQuizzes(): Promise<Set<string>> {
   const { data, error } = await getAdminClient().from('quizzes').select('exam_id');
   return new Set(error ? [] : (data ?? []).map((row) => row.exam_id as string));
 }
+
+export interface QuizTitle {
+  rowId: string;
+  quizId: string;
+  quizTitle: string;
+  subjectTitle: string;
+}
+
+/** Names of the given quizzes that are still published. */
+export async function listPublishedQuizTitles(rowIds: string[]): Promise<QuizTitle[]> {
+  if (rowIds.length === 0) return [];
+  const { data, error } = await getAdminClient()
+    .from('quizzes')
+    .select('id, slug, title, exams!inner(title)')
+    .eq('status', 'published')
+    .in('id', rowIds);
+  if (error) throw new Error(`Failed to load quiz titles: ${error.message}`);
+  return ((data ?? []) as unknown as Array<{ id: string; slug: string; title: string; exams: { title: string } }>).map(
+    (row) => ({ rowId: row.id, quizId: row.slug, quizTitle: row.title, subjectTitle: row.exams.title }),
+  );
+}

@@ -1,130 +1,182 @@
 'use client';
 
-import { Flame, GitBranch, Layers, ShieldCheck, User } from 'lucide-react';
-import type { Inquiry } from '@tattva/contracts';
+import { useCallback, useEffect, useState } from 'react';
+import { Pencil } from 'lucide-react';
+import type { ProfileIdentity, ProfileStats, ProfileSummaryResponse, ProfileUpdate } from '@tattva/contracts';
+import { getProfile, updateProfile } from '../../lib/api-client';
+import { initials } from '../../lib/profile';
+import { ActivityHeatmap } from './ActivityHeatmap';
+import { EditProfileSheet } from './EditProfileSheet';
 
 export interface ProfileViewProps {
-  userId?: string;
-  staminaBalance?: number;
-  streakDays?: number;
-  inquiries?: Inquiry[];
-  conqueredInquiryIds?: string[];
-  onSelectInquiry?: (inquiryId: string) => void;
+  onPractise?: (quizId: string) => void;
 }
 
-export function ProfileView({
-  userId = 'anonymous',
-  staminaBalance = 0,
-  streakDays = 0,
-  inquiries = [],
-  conqueredInquiryIds = [],
-  onSelectInquiry,
-}: ProfileViewProps) {
-  const trapsResolvedCount = conqueredInquiryIds.length;
+const card = 'rounded-2xl border border-line bg-surface-1 p-5 shadow-card md:p-6';
+const eyebrow = 'font-mono text-xs uppercase tracking-[0.06em] text-fg-body';
 
-  const badges = [
-    {
-      id: 'first-inquiry',
-      label: 'First Inquiry',
-      detail: `${inquiries.length} ${inquiries.length === 1 ? 'graph' : 'graphs'} created`,
-      icon: GitBranch,
-      earned: inquiries.length > 0,
-    },
-    {
-      id: 'trap-survivor',
-      label: 'Trap Survivor',
-      detail: `${trapsResolvedCount} ${trapsResolvedCount === 1 ? 'inquiry' : 'inquiries'} with every trap resolved`,
-      icon: ShieldCheck,
-      earned: trapsResolvedCount > 0,
-    },
-    {
-      id: 'stamina-builder',
-      label: 'Stamina Builder',
-      detail: `${staminaBalance} stamina earned`,
-      icon: Layers,
-      earned: staminaBalance > 0,
-    },
-  ];
+function LoadError({ onRetry }: { onRetry: () => void }) {
+  return (
+    <p className="text-sm text-fg-body">
+      Couldn&apos;t load this section.{' '}
+      <button type="button" onClick={onRetry} className="min-h-11 font-semibold text-gold-hover cursor-pointer">
+        Retry
+      </button>
+    </p>
+  );
+}
+
+function Header({ identity, onEdit }: { identity: ProfileIdentity; onEdit: () => void }) {
+  const details = [identity.college, identity.branch, identity.semester && `Semester ${identity.semester}`]
+    .filter(Boolean)
+    .join(' · ');
+  const since = new Date(identity.memberSince).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+  const ring = 'h-14 w-14 shrink-0 rounded-full border border-gold-line md:h-16 md:w-16';
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6 lg:px-8 text-fg">
-      <div className="rounded-2xl border border-line bg-surface-1 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-xl bg-surface-2 border border-line-strong flex items-center justify-center">
-            <User className="w-5 h-5 text-fg-body" />
-          </div>
-          <div>
-            <h1 className="text-lg font-semibold text-fg">Learner Profile</h1>
-            <p className="font-mono text-xs text-fg-muted">ID: {userId.slice(0, 12)}</p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-4 font-mono text-xs">
-          <div className="rounded-lg border border-line bg-surface-2 px-3 py-2">
-            <span className="text-fg-muted">Stamina: </span>
-            <span className="font-bold text-gold">{staminaBalance}</span>
-          </div>
-          <div className="rounded-lg border border-line bg-surface-2 px-3 py-2 flex items-center gap-1.5">
-            <Flame className="w-3.5 h-3.5 text-gold" />
-            <span className="font-bold text-fg">{streakDays}d</span>
-          </div>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        {badges.map((b) => {
-          const Icon = b.icon;
-          return (
-            <div
-              key={b.id}
-              className={`rounded-xl border p-4 space-y-1 ${
-                b.earned
-                  ? 'border-gold-line bg-surface-1 text-fg'
-                  : 'border-line bg-surface-1/50 text-fg-muted'
-              }`}
-            >
-              <div className="flex items-center gap-2 font-mono text-xs font-bold">
-                <Icon className={`w-4 h-4 ${b.earned ? 'text-gold' : 'text-fg-faint'}`} />
-                <span>{b.label}</span>
-              </div>
-              <p className="text-xs text-fg-muted">{b.detail}</p>
-            </div>
-          );
-        })}
-      </div>
-
-      <div className="rounded-2xl border border-line bg-surface-1 p-6 space-y-3">
-        <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-fg-muted">
-          Your Knowledge Graphs ({inquiries.length})
-        </h2>
-        {inquiries.length === 0 ? (
-          <p className="text-sm text-fg-muted">
-            No inquiries yet. Start from Masterclass or Overview to build your first Knowledge Graph.
-          </p>
+    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex min-w-0 items-center gap-4">
+        {identity.avatarUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element -- a small remote avatar needs no image pipeline
+          <img src={identity.avatarUrl} alt="" referrerPolicy="no-referrer" className={ring} />
         ) : (
-          <ul className="divide-y divide-line">
-            {inquiries.map((inq) => (
-              <li key={inq.id} className="py-3 flex items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <p className="text-sm font-medium text-fg truncate">{inq.title || 'Untitled Inquiry'}</p>
-                  <p className="font-mono text-xs text-fg-muted">
-                    Updated {new Date(inq.updatedAt).toLocaleDateString()}
-                  </p>
-                </div>
-                {onSelectInquiry && (
-                  <button
-                    type="button"
-                    onClick={() => onSelectInquiry(inq.id)}
-                    className="rounded-lg border border-line-strong bg-surface-2 px-3 py-1 text-xs font-medium text-fg hover:bg-surface-3 cursor-pointer"
-                  >
-                    Open
-                  </button>
-                )}
-              </li>
-            ))}
-          </ul>
+          <div aria-hidden className={`${ring} grid place-items-center bg-gold-wash font-display text-lg font-semibold text-gold-hover`}>
+            {initials(identity.name)}
+          </div>
         )}
+        <div className="min-w-0">
+          <h1 className="break-words font-display text-xl font-semibold leading-tight text-fg md:text-2xl">{identity.name}</h1>
+          {details && <p className="text-sm text-fg-body">{details}</p>}
+          <p className="font-mono text-xs uppercase text-fg-body">Member since {since}</p>
+        </div>
       </div>
+      <div className="flex items-center gap-2">
+        <span className="rounded-full bg-gold-wash px-3 py-1 font-mono text-xs text-gold-hover">● {identity.stamina} STAMINA</span>
+        <button
+          type="button"
+          onClick={onEdit}
+          aria-label="Edit profile"
+          className="grid h-11 w-11 place-items-center rounded-lg border border-line-strong text-fg-body hover:text-fg cursor-pointer"
+        >
+          <Pencil className="h-4 w-4" />
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function Stats({ stats, onPractise }: { stats: ProfileStats; onPractise?: (quizId: string) => void }) {
+  const tiles = [
+    { label: 'Quizzes completed', value: String(stats.quizzesCompleted) },
+    {
+      label: 'Average score',
+      value: stats.averageScore === null ? '—' : `${stats.averageScore}%`,
+      hint: stats.bestScore === null ? undefined : `Best: ${stats.bestScore}%`,
+    },
+    { label: 'Traps resolved', value: String(stats.trapsResolved) },
+  ];
+  const weakest = stats.needsPractice;
+  return (
+    <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      {tiles.map((tile) => (
+        <li key={tile.label} className="rounded-xl bg-surface-2 p-4">
+          <p className="flex items-center gap-1.5 font-display text-xl font-semibold tabular-nums text-fg md:text-2xl">
+            {tile.value}
+          </p>
+          <p className={eyebrow}>{tile.label}</p>
+          {tile.hint && <p className="text-xs text-fg-body">{tile.hint}</p>}
+        </li>
+      ))}
+      <li className="rounded-xl bg-surface-2 p-4">
+        <p className="font-display text-xl font-semibold tabular-nums text-fg md:text-2xl">
+          {weakest ? `${weakest.scorePct}%` : '—'}
+        </p>
+        <p className={eyebrow}>Needs practice</p>
+        {weakest ? (
+          <>
+            <p className="text-xs text-fg-body">
+              {weakest.subjectTitle} · {weakest.quizTitle}
+            </p>
+            {onPractise && (
+              <button
+                type="button"
+                onClick={() => onPractise(weakest.quizId)}
+                className="mt-2 min-h-11 rounded-lg bg-gold-hover px-3 text-sm font-semibold text-gold-ink cursor-pointer md:min-h-9"
+              >
+                Practise →
+              </button>
+            )}
+          </>
+        ) : (
+          <p className="text-xs text-fg-body">Finish a quiz to see this.</p>
+        )}
+      </li>
+    </ul>
+  );
+}
+
+/** Every number here comes from the server's profile summary. */
+export function ProfileView({ onPractise }: ProfileViewProps) {
+  const [summary, setSummary] = useState<ProfileSummaryResponse['data'] | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [editing, setEditing] = useState(false);
+
+  const load = useCallback(() => {
+    getProfile()
+      .then((response) => {
+        setSummary(response.data);
+        setFailed(false);
+      })
+      .catch((error) => {
+        console.warn('Could not load the profile', error);
+        setFailed(true);
+      });
+  }, []);
+
+  useEffect(load, [load]);
+
+  const save = async (update: ProfileUpdate) => {
+    const response = await updateProfile(update);
+    setSummary(response.data);
+  };
+
+  const retry = () => {
+    setFailed(false);
+    setSummary(null);
+    load();
+  };
+
+  const identity = summary?.identity ?? null;
+  const stats = summary?.stats ?? null;
+  const loading = !summary && !failed;
+  const skeleton = (height: string) => <div className={`${height} animate-pulse rounded-xl bg-surface-2 motion-reduce:animate-none`} />;
+
+  return (
+    <div className="mx-auto max-w-[960px] space-y-4 p-4 text-fg md:space-y-5 md:p-6">
+      <section className={card} aria-busy={loading}>
+        {identity ? <Header identity={identity} onEdit={() => setEditing(true)} /> : loading ? skeleton('h-16') : <LoadError onRetry={retry} />}
+      </section>
+
+      {identity && (!identity.branch || !identity.semester) && (
+        <div className={`${card} flex flex-wrap items-center justify-between gap-2`}>
+          <p className="text-sm text-fg-body">Add your branch and semester to see your SEE readiness.</p>
+          <button type="button" onClick={() => setEditing(true)} className="min-h-11 text-sm font-semibold text-gold-hover cursor-pointer">
+            Add details
+          </button>
+        </div>
+      )}
+
+      <section className={card} aria-label="Your progress" aria-busy={loading}>
+        {stats ? <Stats stats={stats} onPractise={onPractise} /> : loading ? skeleton('h-24') : <LoadError onRetry={retry} />}
+      </section>
+
+      {(stats || loading) && (
+        <section className={card} aria-busy={loading}>
+          {stats ? <ActivityHeatmap activity={stats.activity} streakDays={stats.streakDays} /> : skeleton('h-40')}
+        </section>
+      )}
+
+      {editing && identity && <EditProfileSheet identity={identity} onSave={save} onClose={() => setEditing(false)} />}
     </div>
   );
 }

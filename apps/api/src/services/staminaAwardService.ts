@@ -8,6 +8,8 @@ import {
   type LedgerEntryInput,
   type NodeForStamina,
 } from '../repositories/staminaLedgerRepository';
+import { listAttempts } from '../repositories/profileRepository';
+import { computeStreakDays } from './streak';
 
 /**
  * Cognitive Stamina point values (Tattva PRD §10: session start, selecting a
@@ -63,34 +65,6 @@ function buildLedgerEntries(userId: string, nodes: NodeForStamina[]): LedgerEntr
 }
 
 /**
- * Consecutive-day streak ending at the user's most recent activity date
- * (not necessarily "today" — the number reflects how many days in a row
- * they showed up before/including their last session, which still reads
- * correctly whether they're active right now or not).
- */
-function computeStreakDays(createdAtTimestamps: string[]): number {
-  if (createdAtTimestamps.length === 0) return 0;
-
-  const days = new Set(createdAtTimestamps.map((ts) => new Date(ts).toISOString().slice(0, 10)));
-  const sortedDescending = Array.from(days).sort().reverse();
-
-  let streak = 1;
-  const cursor = new Date(`${sortedDescending[0]}T00:00:00.000Z`);
-
-  for (let i = 1; i < sortedDescending.length; i += 1) {
-    cursor.setUTCDate(cursor.getUTCDate() - 1);
-    const expected = cursor.toISOString().slice(0, 10);
-    if (sortedDescending[i] === expected) {
-      streak += 1;
-    } else {
-      break;
-    }
-  }
-
-  return streak;
-}
-
-/**
  * Inquiries where at least one trap was raised and every one was resolved.
  * This is all the data shows: it is not a measure of mastery. An inquiry that
  * never raised a trap is not listed.
@@ -129,10 +103,16 @@ export async function syncStaminaForUser(
   }
 
   const stamina = await readStamina(client);
+  // Finished quizzes count towards the streak; without them the rest still shows.
+  const attempts = await listAttempts(client, userId).catch(() => []);
 
   return {
     ...stamina,
-    streakDays: computeStreakDays(nodes.map((node) => node.createdAt)),
+    streakDays: computeStreakDays([
+      ...nodes.map((node) => node.createdAt),
+      ...nodes.flatMap((node) => (node.trapResolvedAt ? [node.trapResolvedAt] : [])),
+      ...attempts.map((attempt) => attempt.completedAt),
+    ]),
     // The field name predates the "traps resolved" meaning; kept so web and API can deploy separately.
     conqueredInquiryIds: computeTrapsResolvedInquiryIds(nodes),
   };
