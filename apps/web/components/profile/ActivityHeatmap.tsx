@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { buildHeatmap, formatDay, type HeatmapDay } from '../../lib/profile';
 
 /** Empty, then four stronger shades of the theme's gold. */
@@ -26,7 +26,20 @@ export function ActivityHeatmap({
 }) {
   const [selected, setSelected] = useState<string | null>(null);
   const months = buildHeatmap(activity);
-  const activeDays = months.flatMap((month) => month.weeks.flat()).filter((day) => day && day.count > 0).length;
+  const days = months.flatMap((month) => month.weeks.flat()).filter((day): day is HeatmapDay => day !== null);
+  const activeDays = days.filter((day) => day.count > 0).length;
+  // One day takes the Tab stop (today at first); arrow keys move from there.
+  const [focused, setFocused] = useState<string | null>(null);
+  const tabDay = focused ?? days.at(-1)?.day;
+
+  const move = (event: KeyboardEvent<HTMLElement>) => {
+    const step = { ArrowUp: -1, ArrowDown: 1, ArrowLeft: -7, ArrowRight: 7 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    const from = days.findIndex((day) => day.day === event.currentTarget.dataset.day);
+    const to = days[Math.min(days.length - 1, Math.max(0, from + step))];
+    scroller.current?.querySelector<HTMLElement>(`[data-day="${to?.day}"]`)?.focus();
+  };
   const scroller = useRef<HTMLDivElement>(null);
 
   // Where the months do not fit, start at the latest one.
@@ -43,7 +56,12 @@ export function ActivityHeatmap({
         </p>
       </div>
 
-      <div ref={scroller} tabIndex={0} aria-label="Activity by month" className="overflow-x-auto pb-1">
+      <div
+        ref={scroller}
+        role="group"
+        aria-label="Activity by day. Use the arrow keys to move between days."
+        className="overflow-x-auto py-1"
+      >
         <div className="mx-auto flex w-max gap-2.5">
           {months.map((month) => (
             <div key={month.key} className="flex flex-col items-center gap-1.5">
@@ -57,7 +75,14 @@ export function ActivityHeatmap({
                           role="img"
                           aria-label={describe(day)}
                           title={describe(day)}
+                          data-day={day.day}
+                          tabIndex={day.day === tabDay ? 0 : -1}
                           onClick={() => setSelected(describe(day))}
+                          onFocus={() => {
+                            setFocused(day.day);
+                            setSelected(describe(day));
+                          }}
+                          onKeyDown={move}
                           className={dot}
                           style={{ backgroundColor: SHADES[day.level] }}
                         />

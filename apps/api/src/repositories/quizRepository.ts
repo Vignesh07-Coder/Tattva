@@ -1,6 +1,7 @@
 import type { QuizQuestion, QuizSummary } from '@tattva/contracts';
 import { getAdminClient } from '../integrations/supabase/client';
 import { arrangeOptions } from '../services/quizScoring';
+import type { BadgeQuiz } from '../services/badges';
 
 /**
  * Quiz content. The tables are closed to browsers, so this uses the admin
@@ -101,4 +102,18 @@ export async function listPublishedQuizTitles(rowIds: string[]): Promise<QuizTit
   return ((data ?? []) as unknown as Array<{ id: string; slug: string; title: string; exams: { title: string } }>).map(
     (row) => ({ rowId: row.id, quizId: row.slug, quizTitle: row.title, subjectTitle: row.exams.title }),
   );
+}
+
+/** Published and archived quizzes, so retiring a quiz never takes a badge away. */
+export async function listQuizzesForBadges(): Promise<BadgeQuiz[]> {
+  const { data, error } = await getAdminClient()
+    .from('quizzes')
+    .select('id, exam_id, unit_position')
+    .neq('status', 'draft');
+  if (error) throw new Error(`Failed to load quizzes: ${error.message}`);
+  return (data ?? []).map((row) => ({
+    rowId: row.id as string,
+    examId: row.exam_id as string,
+    unit: row.unit_position as number | null,
+  }));
 }

@@ -53,3 +53,16 @@ export function buildHeatmap(
     return { key, label: first.toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' }), weeks };
   });
 }
+
+/** The text the Share button sends. Counts only, never personal details. */
+export function shareText(stats: { quizzesCompleted: number; averageScore: number | null; trapsResolved: number } | null): string {
+  const url = 'https://tattva-web-sepia.vercel.app';
+  const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+  const done = [
+    stats?.quizzesCompleted ? `${plural(stats.quizzesCompleted, 'quiz', 'quizzes')} done` : null,
+    stats && stats.averageScore !== null ? `${stats.averageScore}% average` : null,
+    stats?.trapsResolved ? `${plural(stats.trapsResolved, 'trap')} resolved` : null,
+  ].filter(Boolean);
+  const progress = done.length ? `: ${done.join(', ')}` : '';
+  return `I'm preparing for SEE on Tattva${progress}.\nPractise here: ${url}`;
+}

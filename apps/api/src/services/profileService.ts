@@ -1,11 +1,12 @@
 import type { SupabaseClient, User } from '@supabase/supabase-js';
-import type { ProfileIdentity, ProfileStats, ProfileSummaryResponse } from '@tattva/contracts';
+import type { ProfileBadge, ProfileIdentity, ProfileStats, ProfileSummaryResponse } from '@tattva/contracts';
 import { getAdminClient } from '../integrations/supabase/client';
 import { findProfile, listAttempts, type ProfileRow } from '../repositories/profileRepository';
-import { listPublishedQuizTitles, type QuizTitle } from '../repositories/quizRepository';
+import { listPublishedQuizTitles, listQuizzesForBadges, type QuizTitle } from '../repositories/quizRepository';
 import { readStamina } from '../repositories/questionNodeRepository';
 import { listAllNodesForUser, type NodeForStamina } from '../repositories/staminaLedgerRepository';
 import { logger } from '../utils/logger';
+import { computeBadges } from './badges';
 import { computeStreakDays, countActivityByDay } from './streak';
 
 /** Display name, then Google name, then the email's first part. Never an id. */
@@ -90,6 +91,15 @@ async function loadStats(client: SupabaseClient, userId: string): Promise<Profil
   return computeStats(nodes, attempts, new Date(), quizzes);
 }
 
+async function loadBadges(client: SupabaseClient, userId: string): Promise<ProfileBadge[]> {
+  const [nodes, attempts, quizzes] = await Promise.all([
+    listAllNodesForUser(client, userId),
+    listAttempts(client, userId),
+    listQuizzesForBadges(),
+  ]);
+  return computeBadges(nodes, attempts, quizzes);
+}
+
 async function section<T>(name: string, load: Promise<T>): Promise<T | null> {
   try {
     return await load;
@@ -104,9 +114,10 @@ export async function getProfileSummary(
   client: SupabaseClient,
   userId: string,
 ): Promise<ProfileSummaryResponse['data']> {
-  const [identity, stats] = await Promise.all([
+  const [identity, stats, badges] = await Promise.all([
     section('identity', loadIdentity(client, userId)),
     section('stats', loadStats(client, userId)),
+    section('badges', loadBadges(client, userId)),
   ]);
-  return { identity, stats };
+  return { identity, stats, badges };
 }

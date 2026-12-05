@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildHeatmap, formatDay, heatLevel, initials } from './profile';
+import { buildHeatmap, formatDay, heatLevel, initials, shareText } from './profile';
 
 describe('profile formatting', () => {
   it('takes initials from the first and last words', () => {
@@ -34,5 +34,14 @@ describe('activity heatmap', () => {
     expect(december).toHaveLength(1);
     expect(december[0]![6]).toEqual({ day: '2026-12-05', count: 2, level: 2 });
     expect(december.flat().filter(Boolean)).toHaveLength(5);
+  });
+});
+
+describe('shareText', () => {
+  it('lists only what the learner has done', () => {
+    expect(shareText({ quizzesCompleted: 12, averageScore: 78, trapsResolved: 1 })).toContain(
+      'Tattva: 12 quizzes done, 78% average, 1 trap resolved.',
+    );
+    expect(shareText({ quizzesCompleted: 0, averageScore: null, trapsResolved: 0 })).toContain('on Tattva.\n');
   });
 });
