@@ -30,6 +30,12 @@ export const profileStatsSchema = z.object({
   bestScore: z.number().nullable(),
   trapsResolved: z.number().int(),
   streakDays: z.number().int(),
+  /** The tried quiz with the lowest score on its latest attempt. */
+  needsPractice: z
+    .object({ quizId: z.string(), quizTitle: z.string(), subjectTitle: z.string(), scorePct: z.number().int() })
+    .nullable(),
+  /** Days with activity in the past 53 weeks, by Asia/Kolkata date. */
+  activity: z.array(z.object({ day: z.string(), count: z.number().int() })),
 });
 
 export type ProfileStats = z.infer<typeof profileStatsSchema>;

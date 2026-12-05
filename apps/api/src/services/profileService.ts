@@ -2,10 +2,11 @@ import type { SupabaseClient, User } from '@supabase/supabase-js';
 import type { ProfileIdentity, ProfileStats, ProfileSummaryResponse } from '@tattva/contracts';
 import { getAdminClient } from '../integrations/supabase/client';
 import { findProfile, listAttempts, type ProfileRow } from '../repositories/profileRepository';
+import { listPublishedQuizTitles, type QuizTitle } from '../repositories/quizRepository';
 import { readStamina } from '../repositories/questionNodeRepository';
 import { listAllNodesForUser, type NodeForStamina } from '../repositories/staminaLedgerRepository';
 import { logger } from '../utils/logger';
-import { computeStreakDays } from './streak';
+import { computeStreakDays, countActivityByDay } from './streak';
 
 /** Display name, then Google name, then the email's first part. Never an id. */
 export function resolveName(profile: ProfileRow | null, user: Pick<User, 'email' | 'user_metadata'>): string {
@@ -16,10 +17,38 @@ export function resolveName(profile: ProfileRow | null, user: Pick<User, 'email'
   return local ? local.charAt(0).toUpperCase() + local.slice(1) : 'Learner';
 }
 
+type Attempt = { quizRowId: string; scorePct: number; completedAt: string };
+
+/** Lowest latest score among tried quizzes; a tie goes to the older attempt. */
+export function findNeedsPractice(
+  attempts: ReadonlyArray<Attempt>,
+  quizzes: ReadonlyArray<QuizTitle>,
+): ProfileStats['needsPractice'] {
+  const latest = new Map<string, Attempt>();
+  for (const attempt of attempts) {
+    const seen = latest.get(attempt.quizRowId);
+    if (!seen || Date.parse(attempt.completedAt) > Date.parse(seen.completedAt)) latest.set(attempt.quizRowId, attempt);
+  }
+  const [weakest] = quizzes
+    .flatMap((quiz) => {
+      const attempt = latest.get(quiz.rowId);
+      return attempt ? [{ quiz, attempt }] : [];
+    })
+    .sort(
+      (a, b) =>
+        a.attempt.scorePct - b.attempt.scorePct ||
+        Date.parse(a.attempt.completedAt) - Date.parse(b.attempt.completedAt),
+    );
+  if (!weakest) return null;
+  const { quizId, quizTitle, subjectTitle } = weakest.quiz;
+  return { quizId, quizTitle, subjectTitle, scorePct: Math.round(weakest.attempt.scorePct) };
+}
+
 export function computeStats(
   nodes: ReadonlyArray<NodeForStamina>,
-  attempts: ReadonlyArray<{ scorePct: number; completedAt: string }>,
+  attempts: ReadonlyArray<Attempt>,
   now: Date = new Date(),
+  quizzes: ReadonlyArray<QuizTitle> = [],
 ): ProfileStats {
   const scores = attempts.map((a) => a.scorePct);
   const resolved = nodes.flatMap((n) => (n.isTrap && n.trapResolvedAt ? [n.trapResolvedAt] : []));
@@ -30,6 +59,8 @@ export function computeStats(
     bestScore: scores.length ? Math.round(Math.max(...scores)) : null,
     trapsResolved: resolved.length,
     streakDays: computeStreakDays(activity, now),
+    activity: countActivityByDay(activity, now),
+    needsPractice: findNeedsPractice(attempts, quizzes),
   };
 }
 
@@ -55,7 +86,8 @@ async function loadIdentity(client: SupabaseClient, userId: string): Promise<Pro
 
 async function loadStats(client: SupabaseClient, userId: string): Promise<ProfileStats> {
   const [nodes, attempts] = await Promise.all([listAllNodesForUser(client, userId), listAttempts(client, userId)]);
-  return computeStats(nodes, attempts);
+  const quizzes = await listPublishedQuizTitles([...new Set(attempts.map((a) => a.quizRowId))]);
+  return computeStats(nodes, attempts, new Date(), quizzes);
 }
 
 async function section<T>(name: string, load: Promise<T>): Promise<T | null> {

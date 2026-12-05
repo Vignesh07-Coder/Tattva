@@ -35,11 +35,11 @@ export async function saveProfile(admin: SupabaseClient, userId: string, update:
 export async function listAttempts(
   client: SupabaseClient,
   userId: string,
-): Promise<Array<{ scorePct: number; completedAt: string }>> {
+): Promise<Array<{ quizRowId: string; scorePct: number; completedAt: string }>> {
   const { data, error } = await client
     .from('exam_attempts')
-    .select('score_pct, completed_at')
+    .select('quiz_id, score_pct, completed_at')
     .eq('user_id', userId);
   if (error) throw new Error(`Failed to load attempts: ${error.message}`);
-  return (data ?? []).map((row) => ({ scorePct: Number(row.score_pct), completedAt: row.completed_at as string }));
+  return (data ?? []).map((row) => ({ quizRowId: row.quiz_id as string, scorePct: Number(row.score_pct), completedAt: row.completed_at as string }));
 }

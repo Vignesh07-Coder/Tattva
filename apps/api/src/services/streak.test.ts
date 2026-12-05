@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { computeStreakDays } from './streak';
+import { computeStreakDays, countActivityByDay } from './streak';
 
 const now = new Date('2026-12-05T10:00:00+05:30');
 
@@ -20,5 +20,19 @@ describe('computeStreakDays', () => {
 
   it('counts several activities on one day once', () => {
     expect(computeStreakDays(['2026-12-05T01:00:00+05:30', '2026-12-05T09:00:00+05:30'], now)).toBe(1);
+  });
+});
+
+describe('countActivityByDay', () => {
+  it('groups by India day, oldest first, and drops days older than the grid', () => {
+    expect(
+      countActivityByDay(
+        ['2026-12-04T20:00:00Z', '2026-12-05T01:00:00Z', '2026-12-04T10:00:00Z', '2024-01-01T10:00:00Z'],
+        now,
+      ),
+    ).toEqual([
+      { day: '2026-12-04', count: 1 },
+      { day: '2026-12-05', count: 2 },
+    ]);
   });
 });

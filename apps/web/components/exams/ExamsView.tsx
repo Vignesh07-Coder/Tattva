@@ -104,7 +104,7 @@ function PracticeCard({
 }
 
 /** Syllabus checklists. Each line's status is computed by the server from the library. */
-export const ExamsView: React.FC = () => {
+export const ExamsView: React.FC<{ initialQuizId?: string | null }> = ({ initialQuizId }) => {
   const [category, setCategory] = useState<ExamCategory>('semester');
   const [exams, setExams] = useState<ExamOutline[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -124,10 +124,16 @@ export const ExamsView: React.FC = () => {
 
   const [quizzes, setQuizzes] = useState<QuizSummary[] | null>(null);
   const [quizzesFailed, setQuizzesFailed] = useState(false);
+  const [quiz, setQuiz] = useState<QuizSummary | null>(null);
   useEffect(() => {
     let active = true;
     listQuizzes()
-      .then((response) => active && setQuizzes(response.data))
+      .then((response) => {
+        if (!active) return;
+        setQuizzes(response.data);
+        const requested = response.data.find((q) => q.id === initialQuizId);
+        if (requested) setQuiz(requested);
+      })
       .catch((error) => {
         console.warn('Could not load quizzes', error);
         if (active) setQuizzesFailed(true);
@@ -135,9 +141,7 @@ export const ExamsView: React.FC = () => {
     return () => {
       active = false;
     };
-  }, []);
-
-  const [quiz, setQuiz] = useState<QuizSummary | null>(null);
+  }, [initialQuizId]);
   const [revising, setRevising] = useState(false);
   const semesters = groupBySemester(exams ?? []);
 

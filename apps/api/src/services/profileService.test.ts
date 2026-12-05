@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { computeStats, resolveName } from './profileService';
+import { computeStats, findNeedsPractice, resolveName } from './profileService';
 
 const node = (isTrap: boolean, trapResolvedAt: string | null) => ({
   id: 'n',
@@ -26,12 +26,20 @@ describe('computeStats', () => {
     const stats = computeStats(
       [],
       [
-        { scorePct: 65, completedAt: at },
-        { scorePct: 90.5, completedAt: at },
+        { quizRowId: 'a', scorePct: 65, completedAt: at },
+        { quizRowId: 'b', scorePct: 90.5, completedAt: at },
       ],
       new Date('2026-12-05T06:00:00Z'),
     );
-    expect(stats).toEqual({ quizzesCompleted: 2, averageScore: 78, bestScore: 91, trapsResolved: 0, streakDays: 1 });
+    expect(stats).toEqual({
+      quizzesCompleted: 2,
+      averageScore: 78,
+      bestScore: 91,
+      trapsResolved: 0,
+      streakDays: 1,
+      activity: [{ day: '2026-12-05', count: 2 }],
+      needsPractice: null,
+    });
   });
 });
 
@@ -43,5 +51,25 @@ describe('resolveName', () => {
     expect(resolveName(null, user)).toBe('Asha K');
     expect(resolveName(null, { email: 'asha@example.com', user_metadata: {} })).toBe('Asha');
     expect(resolveName(null, { email: undefined, user_metadata: {} })).toBe('Learner');
+  });
+});
+
+describe('findNeedsPractice', () => {
+  const quiz = (rowId: string) => ({ rowId, quizId: rowId, quizTitle: rowId, subjectTitle: 'S' });
+  const attempt = (quizRowId: string, scorePct: number, day: number) => ({
+    quizRowId,
+    scorePct,
+    completedAt: `2026-12-0${day}T10:00:00Z`,
+  });
+
+  it('uses the latest score of each quiz, not an earlier worse one', () => {
+    const attempts = [attempt('a', 10, 1), attempt('a', 90, 3), attempt('b', 60, 2)];
+    expect(findNeedsPractice(attempts, [quiz('a'), quiz('b')])).toMatchObject({ quizId: 'b', scorePct: 60 });
+  });
+
+  it('breaks a tie with the older attempt, and skips quizzes no longer published', () => {
+    const attempts = [attempt('a', 50, 3), attempt('b', 50, 2), attempt('gone', 0, 1)];
+    expect(findNeedsPractice(attempts, [quiz('a'), quiz('b')])?.quizId).toBe('b');
+    expect(findNeedsPractice([], [quiz('a')])).toBeNull();
   });
 });

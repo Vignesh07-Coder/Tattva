@@ -57,16 +57,16 @@ export function EditProfileSheet({
         <h2 id="edit-profile-title" className="font-display text-lg font-semibold">
           Edit profile
         </h2>
-        <label className="block text-xs text-fg-muted">
+        <label className="block text-xs text-fg-body">
           Display name
           <input className={field} value={name} onChange={(e) => setName(e.target.value)} required minLength={2} maxLength={40} />
         </label>
-        <label className="block text-xs text-fg-muted">
+        <label className="block text-xs text-fg-body">
           College
           <input className={field} value={college} onChange={(e) => setCollege(e.target.value)} maxLength={100} />
         </label>
         <div className="grid grid-cols-2 gap-3">
-          <label className="block text-xs text-fg-muted">
+          <label className="block text-xs text-fg-body">
             Branch
             <select className={field} value={branch} onChange={(e) => setBranch(e.target.value)}>
               <option value="">Select</option>
@@ -77,7 +77,7 @@ export function EditProfileSheet({
               ))}
             </select>
           </label>
-          <label className="block text-xs text-fg-muted">
+          <label className="block text-xs text-fg-body">
             Semester
             <select className={field} value={semester} onChange={(e) => setSemester(e.target.value)}>
               <option value="">Select</option>
@@ -95,13 +95,13 @@ export function EditProfileSheet({
           </p>
         )}
         <div className="flex justify-end gap-2 pt-1">
-          <button type="button" onClick={onClose} className="min-h-11 rounded-lg px-4 text-sm text-fg-muted hover:text-fg cursor-pointer">
+          <button type="button" onClick={onClose} className="min-h-11 rounded-lg px-4 text-sm text-fg-body hover:text-fg cursor-pointer">
             Cancel
           </button>
           <button
             type="submit"
             disabled={saving}
-            className="min-h-11 rounded-lg bg-gold px-5 text-sm font-semibold text-gold-ink hover:bg-gold-hover disabled:opacity-60 cursor-pointer"
+            className="min-h-11 rounded-lg bg-gold-hover px-5 text-sm font-semibold text-gold-ink disabled:opacity-60 cursor-pointer"
           >
             {saving ? 'Saving…' : 'Save'}
           </button>

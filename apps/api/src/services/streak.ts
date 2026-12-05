@@ -25,3 +25,17 @@ export function computeStreakDays(timestamps: ReadonlyArray<string>, now: Date =
   }
   return streak;
 }
+
+/** Activity per India day over the past 53 weeks, oldest first. */
+export function countActivityByDay(
+  timestamps: ReadonlyArray<string>,
+  now: Date = new Date(),
+): Array<{ day: string; count: number }> {
+  const oldest = dayFormat.format(now.getTime() - 370 * DAY_MS);
+  const counts = new Map<string, number>();
+  for (const ts of timestamps) {
+    const day = dayFormat.format(new Date(ts));
+    if (day >= oldest) counts.set(day, (counts.get(day) ?? 0) + 1);
+  }
+  return [...counts].sort(([a], [b]) => a.localeCompare(b)).map(([day, count]) => ({ day, count }));
+}

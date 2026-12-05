@@ -261,7 +261,7 @@ Related: [ARCHITECTURE.md](ARCHITECTURE.md) · [DATABASE.md](DATABASE.md) · [im
 
 ### Profile
 
-`GET /api/v1/me/profile` (authenticated) returns `ProfileSummaryResponse`: `identity` and `stats`, each null if it could not be loaded. `PATCH /api/v1/me/profile` takes `ProfileUpdate` and returns the new summary. Every count is computed on the server; the streak uses Asia/Kolkata days.
+`GET /api/v1/me/profile` (authenticated) returns `ProfileSummaryResponse`: `identity` and `stats`, each null if it could not be loaded. `PATCH /api/v1/me/profile` takes `ProfileUpdate` and returns the new summary. `stats.needsPractice` is the tried quiz with the lowest latest score. Every count is computed on the server; the streak and `stats.activity` (counts per day for the past 53 weeks) use Asia/Kolkata days.
 
 ## 7. Consistency with the domain model
 
