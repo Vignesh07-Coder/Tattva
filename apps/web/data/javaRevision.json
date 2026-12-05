@@ -1,0 +1,169 @@
+{
+ "units": [
+  "Unit 1: Fundamentals",
+  "Unit 2: Packages, Interfaces, Lambdas",
+  "Unit 3: Strings and Exceptions",
+  "Unit 4: Wrappers and Collections"
+ ],
+ "questions": [
+  {
+   "unit": 1,
+   "question": "Why is Java called platform independent?",
+   "answer": "javac compiles source code into bytecode, not machine code. Any system with a JVM can run that same bytecode.",
+   "killConfusion": "Java is platform independent; the JVM is not. Each operating system needs its own JVM."
+  },
+  {
+   "unit": 1,
+   "question": "What is the difference between JDK, JRE and JVM?",
+   "answer": "JVM executes bytecode. JRE is the JVM plus the libraries needed to run programs. JDK is the development kit: the runtime plus javac, the debugger and other tools."
+  },
+  {
+   "unit": 1,
+   "question": "Why is the main() method public static void?",
+   "answer": "public lets the JVM access it, static lets the JVM call it without an object, and void means it returns nothing."
+  },
+  {
+   "unit": 1,
+   "question": "What is the difference between a constructor and a method?",
+   "answer": "A constructor has the class name, no return type, and runs when an object is created. A method has a return type, any valid name, and runs when it is called."
+  },
+  {
+   "unit": 1,
+   "question": "What is the difference between method overloading and overriding?",
+   "answer": "Overloading: same name, different parameter lists, resolved at compile time. Overriding: a subclass replaces an inherited method with the same signature, resolved at run time."
+  },
+  {
+   "unit": 1,
+   "question": "What is the difference between abstraction and encapsulation?",
+   "answer": "Abstraction shows what an object does and hides how, using abstract classes or interfaces. Encapsulation bundles data with methods and protects the data, usually with private fields.",
+   "killConfusion": "Abstraction hides complexity. Encapsulation protects data."
+  },
+  {
+   "unit": 1,
+   "question": "What are autoboxing and unboxing?",
+   "answer": "Autoboxing converts a primitive to its wrapper automatically, such as int to Integer. Unboxing does the reverse."
+  },
+  {
+   "unit": 2,
+   "question": "What is a package, and why do we use it?",
+   "answer": "A package is a namespace for related classes and interfaces. It organises code, avoids name clashes and controls access."
+  },
+  {
+   "unit": 2,
+   "question": "What is the difference between a static nested class and an inner class?",
+   "answer": "A static nested class needs no outer object and can directly use only the outer class's static members. An inner class belongs to an outer object and can use all its members."
+  },
+  {
+   "unit": 2,
+   "question": "What is the difference between a local class and an anonymous class?",
+   "answer": "A local class has a name and is declared inside a block. An anonymous class has no name and is declared and instantiated in one expression."
+  },
+  {
+   "unit": 2,
+   "question": "What is the difference between an abstract class and an interface?",
+   "answer": "An abstract class can have constructors and instance fields, and a class extends only one. An interface has only constant fields, no constructors, and a class can implement many.",
+   "killConfusion": "Interfaces are not limited to abstract methods: default and static methods came in Java 8, private methods in Java 9."
+  },
+  {
+   "unit": 2,
+   "question": "Why were default methods added to interfaces?",
+   "answer": "They let new methods be added to an interface without breaking existing implementing classes. Classes may use or override them.",
+   "killConfusion": "Here default is a keyword for a method body. It is not the same as default (package-private) access."
+  },
+  {
+   "unit": 2,
+   "question": "What is a functional interface, and how is it related to a lambda expression?",
+   "answer": "It has exactly one abstract method. A lambda is a short way to provide the implementation of that method."
+  },
+  {
+   "unit": 2,
+   "question": "What does \"effectively final\" mean?",
+   "answer": "A local variable that is never reassigned after it gets its value. Local classes, anonymous classes and lambdas can use only such local variables."
+  },
+  {
+   "unit": 2,
+   "question": "Why can't a static method use this or access instance variables directly?",
+   "answer": "A static method belongs to the class and can run without any object, so there is no current object for this to refer to."
+  },
+  {
+   "unit": 3,
+   "question": "Why are Strings immutable in Java?",
+   "answer": "It allows safe sharing through the string pool, safer use in file paths and class loading, safe use across threads, and a stable hash code for keys."
+  },
+  {
+   "unit": 3,
+   "question": "What is the difference between == and equals() for Strings?",
+   "answer": "== checks whether two references point to the same object. equals() checks whether the characters are the same.",
+   "killConfusion": "Two literals may give true with == because of the pool. Still use equals() to compare text."
+  },
+  {
+   "unit": 3,
+   "question": "How many objects can new String(\"REVA\") create?",
+   "answer": "Up to two: the literal \"REVA\" in the string pool, if it is not already there, and a new object on the heap.",
+   "killConfusion": "The variable holds only a reference; it is not a third object. The pool is part of the heap."
+  },
+  {
+   "unit": 3,
+   "question": "What is the difference between String, StringBuilder and StringBuffer?",
+   "answer": "String is immutable. StringBuilder is mutable and not synchronized, so usually faster. StringBuffer is mutable and synchronized."
+  },
+  {
+   "unit": 3,
+   "question": "What is the difference between checked and unchecked exceptions?",
+   "answer": "The compiler forces you to catch or declare checked exceptions. Unchecked exceptions are RuntimeException and its subclasses, and are not forced.",
+   "killConfusion": "Errors are also unchecked. So \"everything except RuntimeException is checked\" is wrong."
+  },
+  {
+   "unit": 3,
+   "question": "What is the difference between throw and throws?",
+   "answer": "throw raises one exception object inside a block. throws appears in a method signature and declares the exception types it may pass to its caller."
+  },
+  {
+   "unit": 3,
+   "question": "What is the difference between final, finally and finalize()?",
+   "answer": "final prevents reassignment, overriding or inheritance. finally is a cleanup block after try. finalize() was a method called before garbage collection."
+  },
+  {
+   "unit": 3,
+   "question": "Does the finally block always execute?",
+   "answer": "It runs after try whether or not an exception occurs, even when try or catch returns.",
+   "killConfusion": "Not always: System.exit() or a JVM crash can stop it from running."
+  },
+  {
+   "unit": 3,
+   "question": "How do you create a custom exception?",
+   "answer": "Extend Exception for a checked exception, or RuntimeException for an unchecked one, add a constructor that calls super(message), and use throw."
+  },
+  {
+   "unit": 4,
+   "question": "Why do we need wrapper classes?",
+   "answer": "Collections and generics work only with objects, not primitives. Wrappers also provide utility methods such as Integer.parseInt()."
+  },
+  {
+   "unit": 4,
+   "question": "What is the difference between ArrayList and LinkedList?",
+   "answer": "ArrayList uses a dynamic array and gives fast access by index. LinkedList uses a doubly linked list and adds or removes quickly at the ends."
+  },
+  {
+   "unit": 4,
+   "question": "What is the difference between List, Set and Map?",
+   "answer": "List is ordered and allows duplicates. Set holds no duplicates. Map stores key-value pairs with unique keys.",
+   "killConfusion": "Map is part of the Collections Framework but does not extend the Collection interface."
+  },
+  {
+   "unit": 4,
+   "question": "What is the difference between HashSet and TreeSet?",
+   "answer": "HashSet uses hashing, has no guaranteed order and usually takes constant time. TreeSet keeps elements sorted and takes logarithmic time."
+  },
+  {
+   "unit": 4,
+   "question": "What is the difference between HashMap and Hashtable?",
+   "answer": "HashMap is not synchronized and allows one null key and null values. Hashtable is synchronized and allows neither."
+  },
+  {
+   "unit": 4,
+   "question": "What is the difference between Comparable and Comparator?",
+   "answer": "Comparable gives a class its natural order through compareTo(). Comparator is a separate object that defines another order through compare()."
+  }
+ ]
+}

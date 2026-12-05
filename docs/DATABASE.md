@@ -171,6 +171,10 @@ Migration `supabase/migrations/20261203120000_library_data_model.sql`. Topics an
 
 **Test:** `apps/api/src/db/libraryDataModel.test.ts` applies all migrations to PGlite (Postgres in process) and checks these rules. Supabase's roles and `auth` schema are stand-ins there, so check a real project after migrating.
 
+### 3.12 Practice quizzes (`quizzes`, `questions`, `quiz_questions`, `exam_attempts`)
+
+Migration `supabase/migrations/20261205120000_quizzes.sql`. A subject is an `exams` row. Questions are stored once per subject with their origin; `quiz_questions` orders them within a quiz. A quiz is `draft`, `published` or `archived`. Only the API (service role) reads or writes these; learners read their own `exam_attempts`. Content is imported from `supabase/quiz-content/` (see its README).
+
 ## 4. `trap_metadata` shape (Proposed, pending UX finalization)
 
 ```json

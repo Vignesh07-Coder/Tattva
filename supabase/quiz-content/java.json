@@ -1,9 +1,1139 @@
 {
+ "exam": {
+  "slug": "reva-s3-oop-java",
+  "title": "Object Oriented Programming using Java",
+  "institution": "REVA University",
+  "semester": 3
+ },
+ "questions": [
+  {
+   "id": "j1-1",
+   "question": "What does \"Write Once, Run Anywhere\" mean in Java?",
+   "options": [
+    "Java converts directly to every machine's code at compile time",
+    "Source code runs without compilation",
+    "Compiled bytecode runs on any system that has a JVM",
+    "One program runs only on the machine that compiled it"
+   ],
+   "answer": 2,
+   "explanation": "javac produces bytecode, and each platform's JVM executes it.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j1-2",
+   "question": "Which of these contains the Java compiler, javac?",
+   "options": [
+    "JRE",
+    "JVM",
+    "Bytecode",
+    "JDK"
+   ],
+   "answer": 3,
+   "explanation": "The JDK holds the development tools and includes what is needed to run programs.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j1-3",
+   "question": "Which component loads, verifies and executes bytecode?",
+   "options": [
+    "javac",
+    "JVM",
+    "Debugger",
+    "JDK documentation tool"
+   ],
+   "answer": 1,
+   "explanation": "The JVM is the runtime engine for bytecode.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j1-4",
+   "question": "How many primitive data types does Java have?",
+   "options": [
+    "9",
+    "7",
+    "8",
+    "6"
+   ],
+   "answer": 2,
+   "explanation": "byte, short, int, long, float, double, char and boolean.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j1-5",
+   "question": "What is the size of a char in Java?",
+   "options": [
+    "4 bytes",
+    "2 bytes",
+    "1 byte",
+    "Depends on the operating system"
+   ],
+   "answer": 1,
+   "explanation": "char is a 16-bit UTF-16 code unit.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j1-6",
+   "question": "Why is main() declared static?",
+   "options": [
+    "So it can be overridden",
+    "So it is private to the class",
+    "So the JVM can call it without creating an object",
+    "So it can return a value"
+   ],
+   "answer": 2,
+   "explanation": "A static method belongs to the class itself.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j1-7",
+   "question": "Which Scanner method reads a whole line of text?",
+   "options": [
+    "next()",
+    "nextString()",
+    "readLine()",
+    "nextLine()"
+   ],
+   "answer": 3,
+   "explanation": "next() stops at whitespace; nextLine() reads to the end of the line.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j1-8",
+   "question": "Which loop always executes its body at least once?",
+   "options": [
+    "for-each",
+    "do-while",
+    "while",
+    "for"
+   ],
+   "answer": 1,
+   "explanation": "do-while checks the condition after the body.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j1-9",
+   "question": "Which statement about a constructor is correct?",
+   "options": [
+    "It must return void",
+    "It can have any name",
+    "It has the class name and no return type",
+    "It must be static"
+   ],
+   "answer": 2,
+   "explanation": "A constructor initialises a new object.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j1-10",
+   "question": "Method overloading is an example of",
+   "options": [
+    "Runtime polymorphism",
+    "Inheritance only",
+    "Encapsulation",
+    "Compile-time polymorphism"
+   ],
+   "answer": 3,
+   "explanation": "The compiler picks the method from the argument types.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j1-11",
+   "question": "Which combination is the usual way to achieve encapsulation?",
+   "options": [
+    "Abstract methods only",
+    "Private fields with public getters and setters",
+    "Public fields with private methods",
+    "Static fields only"
+   ],
+   "answer": 1,
+   "explanation": "Data is hidden and accessed in a controlled way.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j1-12",
+   "question": "What is printed?\nString s = null;\nSystem.out.println(s + 1 + 2);",
+   "options": [
+    "NullPointerException",
+    "null3",
+    "3",
+    "null12"
+   ],
+   "answer": 3,
+   "explanation": "Concatenation runs left to right, and a null reference becomes the text \"null\".",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j1-13",
+   "question": "What is printed?\nSystem.out.println(1 + 2 + \"3\" + 4 + 5);",
+   "options": [
+    "15",
+    "339",
+    "3345",
+    "12345"
+   ],
+   "answer": 2,
+   "explanation": "1 + 2 is added first; once a String appears, the rest are joined.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j1-14",
+   "question": "What is printed?\nInteger a = 127, b = 127;\nInteger c = 128, d = 128;\nSystem.out.println((a == b) + \" \" + (c == d));",
+   "options": [
+    "true true",
+    "false true",
+    "true false",
+    "false false"
+   ],
+   "answer": 2,
+   "explanation": "Autoboxing reuses cached Integer objects from -128 to 127 by default.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j1-15",
+   "question": "What is printed?\nint i = 5;\ni = i++ + ++i;\nSystem.out.println(i);",
+   "options": [
+    "11",
+    "10",
+    "13",
+    "12"
+   ],
+   "answer": 3,
+   "explanation": "i++ gives 5 and makes i 6; ++i makes it 7; 5 + 7 = 12.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j1-16",
+   "question": "What is the result?\nbyte b = 10;\nb = b + 5;",
+   "options": [
+    "Compilation error",
+    "b becomes 15",
+    "Runtime exception",
+    "b becomes 5"
+   ],
+   "answer": 0,
+   "explanation": "b + 5 is an int; assigning it to a byte needs a cast. b += 5 would compile.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j1-17",
+   "question": "A class declares only the constructor Student(int id). What happens with new Student()?",
+   "options": [
+    "Compilation error",
+    "Runtime exception",
+    "The default constructor runs",
+    "id is set to 0"
+   ],
+   "answer": 0,
+   "explanation": "The compiler adds a default constructor only when you declare none.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j1-18",
+   "question": "What is printed?\nclass A { static void f() { System.out.print(\"A\"); } }\nclass B extends A { static void f() { System.out.print(\"B\"); } }\n// in main:\nA x = new B();\nx.f();",
+   "options": [
+    "Compilation error",
+    "A",
+    "B",
+    "AB"
+   ],
+   "answer": 1,
+   "explanation": "Static methods are hidden, not overridden; the reference type decides.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j1-19",
+   "question": "Which change alone does NOT overload a method?",
+   "options": [
+    "Changing the order of different parameter types",
+    "Changing only the return type",
+    "Changing a parameter type",
+    "Changing the number of parameters"
+   ],
+   "answer": 1,
+   "explanation": "Overloads need different parameter lists.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j1-20",
+   "question": "What happens here?\nInteger x = null;\nint y = x;",
+   "options": [
+    "y becomes null",
+    "y becomes 0",
+    "Compilation error",
+    "NullPointerException at run time"
+   ],
+   "answer": 3,
+   "explanation": "Unboxing calls x.intValue() on a null reference.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j2-1",
+   "question": "What is a package in Java?",
+   "options": [
+    "A namespace that groups related classes and interfaces",
+    "A method that returns a class",
+    "A compressed Java source file",
+    "A type of constructor"
+   ],
+   "answer": 0,
+   "explanation": "Packages organise types and avoid name clashes.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j2-2",
+   "question": "Which package is imported automatically?",
+   "options": [
+    "java.util",
+    "java.lang",
+    "java.net",
+    "java.io"
+   ],
+   "answer": 1,
+   "explanation": "String, System and Math come from java.lang.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j2-3",
+   "question": "Which command compiles Simple.java and creates its package folders in the current directory?",
+   "options": [
+    "javac -p Simple.java",
+    "java -d . Simple",
+    "javac Simple.java -run",
+    "javac -d . Simple.java"
+   ],
+   "answer": 3,
+   "explanation": "-d names the destination for class files.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j2-4",
+   "question": "Which keyword is used by a class to use an interface?",
+   "options": [
+    "imports",
+    "implements",
+    "inherits",
+    "extends"
+   ],
+   "answer": 1,
+   "explanation": "A class implements interfaces and extends a class.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j2-5",
+   "question": "Fields declared in an interface are by default",
+   "options": [
+    "protected final",
+    "public static final",
+    "private static",
+    "public and mutable"
+   ],
+   "answer": 1,
+   "explanation": "Interface fields are constants.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j2-6",
+   "question": "Which nested class can be created without an object of the outer class?",
+   "options": [
+    "None of them",
+    "Member inner class",
+    "Local class inside an instance method",
+    "Static nested class"
+   ],
+   "answer": 3,
+   "explanation": "It holds no reference to an outer instance.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j2-7",
+   "question": "An anonymous class is one that",
+   "options": [
+    "Has no name and is declared and instantiated together",
+    "Cannot have methods",
+    "Can be reused by name anywhere",
+    "Is always static"
+   ],
+   "answer": 0,
+   "explanation": "It is meant for one-time use.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j2-8",
+   "question": "A functional interface has exactly",
+   "options": [
+    "One abstract method",
+    "One method of any kind",
+    "No methods",
+    "Two abstract methods"
+   ],
+   "answer": 0,
+   "explanation": "It may also have default and static methods.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j2-9",
+   "question": "How is a static method of interface MathUtils called?",
+   "options": [
+    "super.square(6)",
+    "obj.square(6) on an implementing object",
+    "this.square(6)",
+    "MathUtils.square(6)"
+   ],
+   "answer": 3,
+   "explanation": "Interface static methods are called through the interface name.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j2-10",
+   "question": "Private methods in interfaces were added in",
+   "options": [
+    "Java 7",
+    "Java 9",
+    "Java 8",
+    "Java 11"
+   ],
+   "answer": 1,
+   "explanation": "They share code between default and static methods.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j2-11",
+   "question": "How many copies of a static variable exist for a class?",
+   "options": [
+    "One per package import",
+    "One per object",
+    "One per method",
+    "One, shared by all objects"
+   ],
+   "answer": 3,
+   "explanation": "It belongs to the class.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j2-12",
+   "question": "A class implements two interfaces that both have default void hello(). What must the class do?",
+   "options": [
+    "Override hello()",
+    "Nothing; the last interface wins",
+    "Nothing; the first interface wins",
+    "Declare itself static"
+   ],
+   "answer": 0,
+   "explanation": "The conflict is a compile error until the class overrides it.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j2-13",
+   "question": "Inside that overriding method, how do you call interface A's default hello()?",
+   "options": [
+    "this.A.hello()",
+    "super.A.hello()",
+    "A.super.hello()",
+    "A.hello()"
+   ],
+   "answer": 2,
+   "explanation": "InterfaceName.super.method() selects that default.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j2-14",
+   "question": "A superclass method and an interface default method have the same signature. Which runs on the subclass object?",
+   "options": [
+    "The interface default method",
+    "Compilation fails",
+    "The superclass method",
+    "Both, superclass first"
+   ],
+   "answer": 2,
+   "explanation": "A class method wins over a default method.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j2-15",
+   "question": "How do you create a member inner class Inner when you have an Outer object o?",
+   "options": [
+    "new Outer.Inner()",
+    "Outer.new Inner()",
+    "o.new Inner()",
+    "o.Inner.new()"
+   ],
+   "answer": 2,
+   "explanation": "An inner object is tied to an outer object.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j2-16",
+   "question": "What is the result?\nint n = 10;\nRunnable r = () -> System.out.println(n);\nn++;",
+   "options": [
+    "Prints 10 when run",
+    "Runtime exception",
+    "Compilation error",
+    "Prints 11 when run"
+   ],
+   "answer": 2,
+   "explanation": "A captured local variable must be effectively final.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j2-17",
+   "question": "Inside a lambda written in an instance method, what does this refer to?",
+   "options": [
+    "The enclosing object",
+    "The functional interface",
+    "The lambda object itself",
+    "Nothing; it is not allowed"
+   ],
+   "answer": 0,
+   "explanation": "A lambda does not create a new meaning for this; an anonymous class does.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j2-18",
+   "question": "What is printed?\nclass T { static int c; static void hi() { System.out.print(\"hi\" + c); } }\n// in main:\nT t = null;\nt.hi();",
+   "options": [
+    "Compilation error",
+    "NullPointerException",
+    "hi",
+    "hi0"
+   ],
+   "answer": 3,
+   "explanation": "A static call uses the reference's type, so no object is needed.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j2-19",
+   "question": "What happens with import java.util.*; and import java.sql.*; when the code uses the simple name Date?",
+   "options": [
+    "Compilation error: the name is ambiguous",
+    "java.util.Date is chosen",
+    "java.sql.Date is chosen",
+    "Runtime exception"
+   ],
+   "answer": 0,
+   "explanation": "Name the class explicitly or import the one you want.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j2-20",
+   "question": "Does import java.util.*; also import java.util.concurrent?",
+   "options": [
+    "No, sub-packages are imported separately",
+    "Only their public classes",
+    "Only at run time",
+    "Yes, all sub-packages"
+   ],
+   "answer": 0,
+   "explanation": "A wildcard covers only the types directly in that package.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j3-1",
+   "question": "Strings in Java are",
+   "options": [
+    "Immutable",
+    "Primitive",
+    "Mutable",
+    "Always stored on the stack"
+   ],
+   "answer": 0,
+   "explanation": "Any change creates a new String.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j3-2",
+   "question": "What does equals() compare for two Strings?",
+   "options": [
+    "Their hash codes only",
+    "Only their lengths",
+    "Their characters",
+    "Their references"
+   ],
+   "answer": 2,
+   "explanation": "== compares references.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j3-3",
+   "question": "Which class is mutable and synchronized?",
+   "options": [
+    "StringTokenizer",
+    "StringBuilder",
+    "StringBuffer",
+    "String"
+   ],
+   "answer": 2,
+   "explanation": "StringBuffer methods are synchronized.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j3-4",
+   "question": "What is the default capacity of an empty StringBuffer?",
+   "options": [
+    "10",
+    "32",
+    "16",
+    "0"
+   ],
+   "answer": 2,
+   "explanation": "It grows when more space is needed.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j3-5",
+   "question": "Which method removes leading and trailing spaces?",
+   "options": [
+    "trim()",
+    "cut()",
+    "clean()",
+    "strip(int)"
+   ],
+   "answer": 0,
+   "explanation": "trim() returns a new String.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j3-6",
+   "question": "What is the root class of the exception hierarchy?",
+   "options": [
+    "Error",
+    "Exception",
+    "RuntimeException",
+    "Throwable"
+   ],
+   "answer": 3,
+   "explanation": "Exception and Error both extend Throwable.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j3-7",
+   "question": "Which of these is a checked exception?",
+   "options": [
+    "IOException",
+    "ArithmeticException",
+    "ArrayIndexOutOfBoundsException",
+    "NullPointerException"
+   ],
+   "answer": 0,
+   "explanation": "The compiler requires it to be handled or declared.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j3-8",
+   "question": "Which keyword declares that a method may throw an exception?",
+   "options": [
+    "finally",
+    "throws",
+    "catch",
+    "throw"
+   ],
+   "answer": 1,
+   "explanation": "throw raises an exception; throws declares it.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j3-9",
+   "question": "Which block is used for cleanup whether or not an exception occurs?",
+   "options": [
+    "finally",
+    "catch",
+    "try",
+    "throw"
+   ],
+   "answer": 0,
+   "explanation": "It runs after try and any matching catch.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j3-10",
+   "question": "A resource used in try-with-resources must implement",
+   "options": [
+    "AutoCloseable",
+    "Runnable",
+    "Serializable",
+    "Comparable"
+   ],
+   "answer": 0,
+   "explanation": "close() is then called automatically.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j3-11",
+   "question": "Which method returns the next token of a StringTokenizer?",
+   "options": [
+    "getToken()",
+    "split()",
+    "next()",
+    "nextToken()"
+   ],
+   "answer": 3,
+   "explanation": "hasMoreTokens() checks whether one remains.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j3-12",
+   "question": "What is printed?\nString a = \"java\";\nString b = new String(\"java\");\nSystem.out.println((a == b) + \" \" + (a == b.intern()));",
+   "options": [
+    "true true",
+    "false false",
+    "true false",
+    "false true"
+   ],
+   "answer": 3,
+   "explanation": "new makes a separate object; intern() returns the pooled one.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j3-13",
+   "question": "What is printed?\nString a = \"ab\";\nfinal String f = \"a\";\nString g = \"a\";\nSystem.out.println((a == f + \"b\") + \" \" + (a == g + \"b\"));",
+   "options": [
+    "false false",
+    "true false",
+    "false true",
+    "true true"
+   ],
+   "answer": 1,
+   "explanation": "f + \"b\" is a compile-time constant from the pool; g + \"b\" is built at run time.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j3-14",
+   "question": "What does this method return?\nstatic int f() {\n  try { return 1; }\n  finally { return 2; }\n}",
+   "options": [
+    "3",
+    "Compilation error",
+    "1",
+    "2"
+   ],
+   "answer": 3,
+   "explanation": "A return in finally overrides the earlier one. It compiles, usually with a warning.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j3-15",
+   "question": "What does this method return?\nstatic int f() {\n  int x = 1;\n  try { return x; }\n  finally { x = 2; }\n}",
+   "options": [
+    "2",
+    "0",
+    "Compilation error",
+    "1"
+   ],
+   "answer": 3,
+   "explanation": "The return value is saved before finally changes x.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j3-16",
+   "question": "catch (Exception e) is written before catch (ArithmeticException e). What happens?",
+   "options": [
+    "The second block handles it",
+    "Both blocks run",
+    "The first block handles it",
+    "Compilation error"
+   ],
+   "answer": 3,
+   "explanation": "The second block can never be reached.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j3-17",
+   "question": "In which case will finally NOT run?",
+   "options": [
+    "try executes a return",
+    "An exception is not caught",
+    "catch throws another exception",
+    "System.exit(0) is called inside try"
+   ],
+   "answer": 3,
+   "explanation": "System.exit stops the JVM.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j3-18",
+   "question": "What is printed?\nString s = \"a,b,,,\";\nSystem.out.println(s.split(\",\").length);",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 0,
+   "explanation": "split() drops trailing empty strings.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j3-19",
+   "question": "What is printed?\nStringBuffer sb = new StringBuffer();\nsb.append(\"java is my favourite language\");\nSystem.out.println(sb.length() + \" \" + sb.capacity());",
+   "options": [
+    "29 34",
+    "29 29",
+    "34 34",
+    "29 16"
+   ],
+   "answer": 0,
+   "explanation": "Capacity grows to the larger of (16 x 2) + 2 and the length needed.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j3-20",
+   "question": "What is printed?\nStringBuilder a = new StringBuilder(\"x\");\nStringBuilder b = new StringBuilder(\"x\");\nSystem.out.println(a.equals(b));",
+   "options": [
+    "true",
+    "x",
+    "false",
+    "Compilation error"
+   ],
+   "answer": 2,
+   "explanation": "StringBuilder does not override equals(), so references are compared.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j4-1",
+   "question": "What is the wrapper class for int?",
+   "options": [
+    "Integer",
+    "Number",
+    "Int",
+    "Long"
+   ],
+   "answer": 0,
+   "explanation": "int wraps to Integer and char to Character.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j4-2",
+   "question": "Converting a primitive to its wrapper automatically is called",
+   "options": [
+    "Casting down",
+    "Autoboxing",
+    "Unboxing",
+    "Serialization"
+   ],
+   "answer": 1,
+   "explanation": "The reverse is unboxing.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j4-3",
+   "question": "Which interface does NOT extend Collection?",
+   "options": [
+    "Set",
+    "Queue",
+    "Map",
+    "List"
+   ],
+   "answer": 2,
+   "explanation": "Map stores key-value pairs and has its own hierarchy.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j4-4",
+   "question": "Which collection rejects duplicate elements?",
+   "options": [
+    "LinkedList",
+    "Set",
+    "List",
+    "ArrayList"
+   ],
+   "answer": 1,
+   "explanation": "A Set holds each element once.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j4-5",
+   "question": "Which Set keeps its elements sorted?",
+   "options": [
+    "LinkedHashSet",
+    "HashSet",
+    "None of them",
+    "TreeSet"
+   ],
+   "answer": 3,
+   "explanation": "TreeSet orders by natural order or a Comparator.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j4-6",
+   "question": "ArrayList is internally based on",
+   "options": [
+    "A tree",
+    "A dynamic array",
+    "A hash table",
+    "A doubly linked list"
+   ],
+   "answer": 1,
+   "explanation": "So access by index is fast.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j4-7",
+   "question": "LinkedList is internally based on",
+   "options": [
+    "A dynamic array",
+    "A doubly linked list",
+    "A hash table",
+    "A binary tree"
+   ],
+   "answer": 1,
+   "explanation": "Each node links to the previous and next.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j4-8",
+   "question": "A Stack follows",
+   "options": [
+    "Last in, first out",
+    "First in, first out",
+    "Sorted order",
+    "Priority order"
+   ],
+   "answer": 0,
+   "explanation": "push adds and pop removes from the top.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j4-9",
+   "question": "Which keyword defines a list of named constants as a type?",
+   "options": [
+    "final class",
+    "enum",
+    "static",
+    "const"
+   ],
+   "answer": 1,
+   "explanation": "Each constant is an object of the enum type.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j4-10",
+   "question": "Which enum method returns all constants?",
+   "options": [
+    "valueOf()",
+    "values()",
+    "list()",
+    "all()"
+   ],
+   "answer": 1,
+   "explanation": "valueOf(name) returns one constant.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j4-11",
+   "question": "Which class is the older synchronized counterpart of ArrayList?",
+   "options": [
+    "HashSet",
+    "ArrayDeque",
+    "Vector",
+    "LinkedList"
+   ],
+   "answer": 2,
+   "explanation": "Vector methods are synchronized.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j4-12",
+   "question": "What is printed?\nList<Integer> l = new ArrayList<>(List.of(10, 20, 30));\nl.remove(1);\nSystem.out.println(l);",
+   "options": [
+    "[10, 20, 30]",
+    "IndexOutOfBoundsException",
+    "[10, 30]",
+    "[20, 30]"
+   ],
+   "answer": 2,
+   "explanation": "remove(int) removes by index; use remove(Integer.valueOf(x)) to remove a value.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j4-13",
+   "question": "What is printed?\nPriorityQueue<Integer> q = new PriorityQueue<>(List.of(5, 1, 4));\nSystem.out.println(q.poll() + \" \" + q.poll());",
+   "options": [
+    "5 1",
+    "1 4",
+    "5 4",
+    "1 5"
+   ],
+   "answer": 1,
+   "explanation": "poll() always removes the smallest by natural order.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j4-14",
+   "question": "What happens?\nfor (String s : list) {\n  if (s.equals(\"a\")) list.remove(s);\n}\n// list is an ArrayList containing a, b, c",
+   "options": [
+    "All elements are removed",
+    "Compilation error",
+    "a is removed safely",
+    "ConcurrentModificationException"
+   ],
+   "answer": 3,
+   "explanation": "Use Iterator.remove() or removeIf() instead.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j4-15",
+   "question": "A class used as a HashMap key overrides equals() but not hashCode(). What is the risk?",
+   "options": [
+    "The map becomes sorted",
+    "Compilation error",
+    "An equal key may not be found",
+    "put() always throws"
+   ],
+   "answer": 2,
+   "explanation": "Equal objects must return equal hash codes.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j4-16",
+   "question": "What happens when null is added to a TreeSet with natural ordering?",
+   "options": [
+    "NullPointerException",
+    "It is stored first",
+    "It is stored last",
+    "It is silently ignored"
+   ],
+   "answer": 0,
+   "explanation": "TreeSet must compare elements, and null cannot be compared.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j4-17",
+   "question": "Which allows one null key?",
+   "options": [
+    "Hashtable",
+    "None of these",
+    "HashMap",
+    "TreeMap with natural ordering"
+   ],
+   "answer": 2,
+   "explanation": "Hashtable rejects null keys and values.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j4-18",
+   "question": "Which Map remembers insertion order?",
+   "options": [
+    "TreeMap",
+    "HashMap",
+    "Hashtable",
+    "LinkedHashMap"
+   ],
+   "answer": 3,
+   "explanation": "TreeMap sorts by key instead.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j4-19",
+   "question": "What is the difference between Comparable and Comparator?",
+   "options": [
+    "Both define only equals()",
+    "Comparable defines compareTo() inside the class; Comparator defines compare() outside it",
+    "Comparable can give many orders; Comparator only one",
+    "Comparator defines compareTo() inside the class"
+   ],
+   "answer": 1,
+   "explanation": "A class has one natural order but can have many Comparators.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  },
+  {
+   "id": "j4-20",
+   "question": "What happens?\nenum C { RED, GREEN }\n// in main:\nC.valueOf(\"red\");",
+   "options": [
+    "Returns RED",
+    "IllegalArgumentException",
+    "Returns null",
+    "Compilation error"
+   ],
+   "answer": 1,
+   "explanation": "The name must match exactly, including case.",
+   "explanationOrigin": "ai",
+   "origin": "Course unit slides"
+  }
+ ],
  "quizzes": [
   {
-   "id": "java-1",
+   "slug": "java-1",
    "title": "Unit 1: Fundamentals",
-   "questionIds": [
+   "unit": 1,
+   "status": "published",
+   "items": [
     "j1-1",
     "j1-2",
     "j1-3",
@@ -27,9 +1157,11 @@
    ]
   },
   {
-   "id": "java-2",
+   "slug": "java-2",
    "title": "Unit 2: Packages, Interfaces, Lambdas",
-   "questionIds": [
+   "unit": 2,
+   "status": "published",
+   "items": [
     "j2-1",
     "j2-2",
     "j2-3",
@@ -53,9 +1185,11 @@
    ]
   },
   {
-   "id": "java-3",
+   "slug": "java-3",
    "title": "Unit 3: Strings and Exceptions",
-   "questionIds": [
+   "unit": 3,
+   "status": "published",
+   "items": [
     "j3-1",
     "j3-2",
     "j3-3",
@@ -79,9 +1213,11 @@
    ]
   },
   {
-   "id": "java-4",
+   "slug": "java-4",
    "title": "Unit 4: Wrappers and Collections",
-   "questionIds": [
+   "unit": 4,
+   "status": "published",
+   "items": [
     "j4-1",
     "j4-2",
     "j4-3",
@@ -103,1209 +1239,6 @@
     "j4-19",
     "j4-20"
    ]
-  }
- ],
- "questions": [
-  {
-   "id": "j1-1",
-   "question": "What does \"Write Once, Run Anywhere\" mean in Java?",
-   "options": [
-    "Java converts directly to every machine's code at compile time",
-    "Source code runs without compilation",
-    "Compiled bytecode runs on any system that has a JVM",
-    "One program runs only on the machine that compiled it"
-   ],
-   "answer": 2,
-   "explanation": "javac produces bytecode, and each platform's JVM executes it.",
-   "hard": false
-  },
-  {
-   "id": "j1-2",
-   "question": "Which of these contains the Java compiler, javac?",
-   "options": [
-    "JRE",
-    "JVM",
-    "Bytecode",
-    "JDK"
-   ],
-   "answer": 3,
-   "explanation": "The JDK holds the development tools and includes what is needed to run programs.",
-   "hard": false
-  },
-  {
-   "id": "j1-3",
-   "question": "Which component loads, verifies and executes bytecode?",
-   "options": [
-    "javac",
-    "JVM",
-    "Debugger",
-    "JDK documentation tool"
-   ],
-   "answer": 1,
-   "explanation": "The JVM is the runtime engine for bytecode.",
-   "hard": false
-  },
-  {
-   "id": "j1-4",
-   "question": "How many primitive data types does Java have?",
-   "options": [
-    "9",
-    "7",
-    "8",
-    "6"
-   ],
-   "answer": 2,
-   "explanation": "byte, short, int, long, float, double, char and boolean.",
-   "hard": false
-  },
-  {
-   "id": "j1-5",
-   "question": "What is the size of a char in Java?",
-   "options": [
-    "4 bytes",
-    "2 bytes",
-    "1 byte",
-    "Depends on the operating system"
-   ],
-   "answer": 1,
-   "explanation": "char is a 16-bit UTF-16 code unit.",
-   "hard": false
-  },
-  {
-   "id": "j1-6",
-   "question": "Why is main() declared static?",
-   "options": [
-    "So it can be overridden",
-    "So it is private to the class",
-    "So the JVM can call it without creating an object",
-    "So it can return a value"
-   ],
-   "answer": 2,
-   "explanation": "A static method belongs to the class itself.",
-   "hard": false
-  },
-  {
-   "id": "j1-7",
-   "question": "Which Scanner method reads a whole line of text?",
-   "options": [
-    "next()",
-    "nextString()",
-    "readLine()",
-    "nextLine()"
-   ],
-   "answer": 3,
-   "explanation": "next() stops at whitespace; nextLine() reads to the end of the line.",
-   "hard": false
-  },
-  {
-   "id": "j1-8",
-   "question": "Which loop always executes its body at least once?",
-   "options": [
-    "for-each",
-    "do-while",
-    "while",
-    "for"
-   ],
-   "answer": 1,
-   "explanation": "do-while checks the condition after the body.",
-   "hard": false
-  },
-  {
-   "id": "j1-9",
-   "question": "Which statement about a constructor is correct?",
-   "options": [
-    "It must return void",
-    "It can have any name",
-    "It has the class name and no return type",
-    "It must be static"
-   ],
-   "answer": 2,
-   "explanation": "A constructor initialises a new object.",
-   "hard": false
-  },
-  {
-   "id": "j1-10",
-   "question": "Method overloading is an example of",
-   "options": [
-    "Runtime polymorphism",
-    "Inheritance only",
-    "Encapsulation",
-    "Compile-time polymorphism"
-   ],
-   "answer": 3,
-   "explanation": "The compiler picks the method from the argument types.",
-   "hard": false
-  },
-  {
-   "id": "j1-11",
-   "question": "Which combination is the usual way to achieve encapsulation?",
-   "options": [
-    "Abstract methods only",
-    "Private fields with public getters and setters",
-    "Public fields with private methods",
-    "Static fields only"
-   ],
-   "answer": 1,
-   "explanation": "Data is hidden and accessed in a controlled way.",
-   "hard": false
-  },
-  {
-   "id": "j1-12",
-   "question": "What is printed?\nString s = null;\nSystem.out.println(s + 1 + 2);",
-   "options": [
-    "NullPointerException",
-    "null3",
-    "3",
-    "null12"
-   ],
-   "answer": 3,
-   "explanation": "Concatenation runs left to right, and a null reference becomes the text \"null\".",
-   "hard": true
-  },
-  {
-   "id": "j1-13",
-   "question": "What is printed?\nSystem.out.println(1 + 2 + \"3\" + 4 + 5);",
-   "options": [
-    "15",
-    "339",
-    "3345",
-    "12345"
-   ],
-   "answer": 2,
-   "explanation": "1 + 2 is added first; once a String appears, the rest are joined.",
-   "hard": true
-  },
-  {
-   "id": "j1-14",
-   "question": "What is printed?\nInteger a = 127, b = 127;\nInteger c = 128, d = 128;\nSystem.out.println((a == b) + \" \" + (c == d));",
-   "options": [
-    "true true",
-    "false true",
-    "true false",
-    "false false"
-   ],
-   "answer": 2,
-   "explanation": "Autoboxing reuses cached Integer objects from -128 to 127 by default.",
-   "hard": true
-  },
-  {
-   "id": "j1-15",
-   "question": "What is printed?\nint i = 5;\ni = i++ + ++i;\nSystem.out.println(i);",
-   "options": [
-    "11",
-    "10",
-    "13",
-    "12"
-   ],
-   "answer": 3,
-   "explanation": "i++ gives 5 and makes i 6; ++i makes it 7; 5 + 7 = 12.",
-   "hard": true
-  },
-  {
-   "id": "j1-16",
-   "question": "What is the result?\nbyte b = 10;\nb = b + 5;",
-   "options": [
-    "Compilation error",
-    "b becomes 15",
-    "Runtime exception",
-    "b becomes 5"
-   ],
-   "answer": 0,
-   "explanation": "b + 5 is an int; assigning it to a byte needs a cast. b += 5 would compile.",
-   "hard": true
-  },
-  {
-   "id": "j1-17",
-   "question": "A class declares only the constructor Student(int id). What happens with new Student()?",
-   "options": [
-    "Compilation error",
-    "Runtime exception",
-    "The default constructor runs",
-    "id is set to 0"
-   ],
-   "answer": 0,
-   "explanation": "The compiler adds a default constructor only when you declare none.",
-   "hard": true
-  },
-  {
-   "id": "j1-18",
-   "question": "What is printed?\nclass A { static void f() { System.out.print(\"A\"); } }\nclass B extends A { static void f() { System.out.print(\"B\"); } }\n// in main:\nA x = new B();\nx.f();",
-   "options": [
-    "Compilation error",
-    "A",
-    "B",
-    "AB"
-   ],
-   "answer": 1,
-   "explanation": "Static methods are hidden, not overridden; the reference type decides.",
-   "hard": true
-  },
-  {
-   "id": "j1-19",
-   "question": "Which change alone does NOT overload a method?",
-   "options": [
-    "Changing the order of different parameter types",
-    "Changing only the return type",
-    "Changing a parameter type",
-    "Changing the number of parameters"
-   ],
-   "answer": 1,
-   "explanation": "Overloads need different parameter lists.",
-   "hard": true
-  },
-  {
-   "id": "j1-20",
-   "question": "What happens here?\nInteger x = null;\nint y = x;",
-   "options": [
-    "y becomes null",
-    "y becomes 0",
-    "Compilation error",
-    "NullPointerException at run time"
-   ],
-   "answer": 3,
-   "explanation": "Unboxing calls x.intValue() on a null reference.",
-   "hard": true
-  },
-  {
-   "id": "j2-1",
-   "question": "What is a package in Java?",
-   "options": [
-    "A namespace that groups related classes and interfaces",
-    "A method that returns a class",
-    "A compressed Java source file",
-    "A type of constructor"
-   ],
-   "answer": 0,
-   "explanation": "Packages organise types and avoid name clashes.",
-   "hard": false
-  },
-  {
-   "id": "j2-2",
-   "question": "Which package is imported automatically?",
-   "options": [
-    "java.util",
-    "java.lang",
-    "java.net",
-    "java.io"
-   ],
-   "answer": 1,
-   "explanation": "String, System and Math come from java.lang.",
-   "hard": false
-  },
-  {
-   "id": "j2-3",
-   "question": "Which command compiles Simple.java and creates its package folders in the current directory?",
-   "options": [
-    "javac -p Simple.java",
-    "java -d . Simple",
-    "javac Simple.java -run",
-    "javac -d . Simple.java"
-   ],
-   "answer": 3,
-   "explanation": "-d names the destination for class files.",
-   "hard": false
-  },
-  {
-   "id": "j2-4",
-   "question": "Which keyword is used by a class to use an interface?",
-   "options": [
-    "imports",
-    "implements",
-    "inherits",
-    "extends"
-   ],
-   "answer": 1,
-   "explanation": "A class implements interfaces and extends a class.",
-   "hard": false
-  },
-  {
-   "id": "j2-5",
-   "question": "Fields declared in an interface are by default",
-   "options": [
-    "protected final",
-    "public static final",
-    "private static",
-    "public and mutable"
-   ],
-   "answer": 1,
-   "explanation": "Interface fields are constants.",
-   "hard": false
-  },
-  {
-   "id": "j2-6",
-   "question": "Which nested class can be created without an object of the outer class?",
-   "options": [
-    "None of them",
-    "Member inner class",
-    "Local class inside an instance method",
-    "Static nested class"
-   ],
-   "answer": 3,
-   "explanation": "It holds no reference to an outer instance.",
-   "hard": false
-  },
-  {
-   "id": "j2-7",
-   "question": "An anonymous class is one that",
-   "options": [
-    "Has no name and is declared and instantiated together",
-    "Cannot have methods",
-    "Can be reused by name anywhere",
-    "Is always static"
-   ],
-   "answer": 0,
-   "explanation": "It is meant for one-time use.",
-   "hard": false
-  },
-  {
-   "id": "j2-8",
-   "question": "A functional interface has exactly",
-   "options": [
-    "One abstract method",
-    "One method of any kind",
-    "No methods",
-    "Two abstract methods"
-   ],
-   "answer": 0,
-   "explanation": "It may also have default and static methods.",
-   "hard": false
-  },
-  {
-   "id": "j2-9",
-   "question": "How is a static method of interface MathUtils called?",
-   "options": [
-    "super.square(6)",
-    "obj.square(6) on an implementing object",
-    "this.square(6)",
-    "MathUtils.square(6)"
-   ],
-   "answer": 3,
-   "explanation": "Interface static methods are called through the interface name.",
-   "hard": false
-  },
-  {
-   "id": "j2-10",
-   "question": "Private methods in interfaces were added in",
-   "options": [
-    "Java 7",
-    "Java 9",
-    "Java 8",
-    "Java 11"
-   ],
-   "answer": 1,
-   "explanation": "They share code between default and static methods.",
-   "hard": false
-  },
-  {
-   "id": "j2-11",
-   "question": "How many copies of a static variable exist for a class?",
-   "options": [
-    "One per package import",
-    "One per object",
-    "One per method",
-    "One, shared by all objects"
-   ],
-   "answer": 3,
-   "explanation": "It belongs to the class.",
-   "hard": false
-  },
-  {
-   "id": "j2-12",
-   "question": "A class implements two interfaces that both have default void hello(). What must the class do?",
-   "options": [
-    "Override hello()",
-    "Nothing; the last interface wins",
-    "Nothing; the first interface wins",
-    "Declare itself static"
-   ],
-   "answer": 0,
-   "explanation": "The conflict is a compile error until the class overrides it.",
-   "hard": true
-  },
-  {
-   "id": "j2-13",
-   "question": "Inside that overriding method, how do you call interface A's default hello()?",
-   "options": [
-    "this.A.hello()",
-    "super.A.hello()",
-    "A.super.hello()",
-    "A.hello()"
-   ],
-   "answer": 2,
-   "explanation": "InterfaceName.super.method() selects that default.",
-   "hard": true
-  },
-  {
-   "id": "j2-14",
-   "question": "A superclass method and an interface default method have the same signature. Which runs on the subclass object?",
-   "options": [
-    "The interface default method",
-    "Compilation fails",
-    "The superclass method",
-    "Both, superclass first"
-   ],
-   "answer": 2,
-   "explanation": "A class method wins over a default method.",
-   "hard": true
-  },
-  {
-   "id": "j2-15",
-   "question": "How do you create a member inner class Inner when you have an Outer object o?",
-   "options": [
-    "new Outer.Inner()",
-    "Outer.new Inner()",
-    "o.new Inner()",
-    "o.Inner.new()"
-   ],
-   "answer": 2,
-   "explanation": "An inner object is tied to an outer object.",
-   "hard": true
-  },
-  {
-   "id": "j2-16",
-   "question": "What is the result?\nint n = 10;\nRunnable r = () -> System.out.println(n);\nn++;",
-   "options": [
-    "Prints 10 when run",
-    "Runtime exception",
-    "Compilation error",
-    "Prints 11 when run"
-   ],
-   "answer": 2,
-   "explanation": "A captured local variable must be effectively final.",
-   "hard": true
-  },
-  {
-   "id": "j2-17",
-   "question": "Inside a lambda written in an instance method, what does this refer to?",
-   "options": [
-    "The enclosing object",
-    "The functional interface",
-    "The lambda object itself",
-    "Nothing; it is not allowed"
-   ],
-   "answer": 0,
-   "explanation": "A lambda does not create a new meaning for this; an anonymous class does.",
-   "hard": true
-  },
-  {
-   "id": "j2-18",
-   "question": "What is printed?\nclass T { static int c; static void hi() { System.out.print(\"hi\" + c); } }\n// in main:\nT t = null;\nt.hi();",
-   "options": [
-    "Compilation error",
-    "NullPointerException",
-    "hi",
-    "hi0"
-   ],
-   "answer": 3,
-   "explanation": "A static call uses the reference's type, so no object is needed.",
-   "hard": true
-  },
-  {
-   "id": "j2-19",
-   "question": "What happens with import java.util.*; and import java.sql.*; when the code uses the simple name Date?",
-   "options": [
-    "Compilation error: the name is ambiguous",
-    "java.util.Date is chosen",
-    "java.sql.Date is chosen",
-    "Runtime exception"
-   ],
-   "answer": 0,
-   "explanation": "Name the class explicitly or import the one you want.",
-   "hard": true
-  },
-  {
-   "id": "j2-20",
-   "question": "Does import java.util.*; also import java.util.concurrent?",
-   "options": [
-    "No, sub-packages are imported separately",
-    "Only their public classes",
-    "Only at run time",
-    "Yes, all sub-packages"
-   ],
-   "answer": 0,
-   "explanation": "A wildcard covers only the types directly in that package.",
-   "hard": true
-  },
-  {
-   "id": "j3-1",
-   "question": "Strings in Java are",
-   "options": [
-    "Immutable",
-    "Primitive",
-    "Mutable",
-    "Always stored on the stack"
-   ],
-   "answer": 0,
-   "explanation": "Any change creates a new String.",
-   "hard": false
-  },
-  {
-   "id": "j3-2",
-   "question": "What does equals() compare for two Strings?",
-   "options": [
-    "Their hash codes only",
-    "Only their lengths",
-    "Their characters",
-    "Their references"
-   ],
-   "answer": 2,
-   "explanation": "== compares references.",
-   "hard": false
-  },
-  {
-   "id": "j3-3",
-   "question": "Which class is mutable and synchronized?",
-   "options": [
-    "StringTokenizer",
-    "StringBuilder",
-    "StringBuffer",
-    "String"
-   ],
-   "answer": 2,
-   "explanation": "StringBuffer methods are synchronized.",
-   "hard": false
-  },
-  {
-   "id": "j3-4",
-   "question": "What is the default capacity of an empty StringBuffer?",
-   "options": [
-    "10",
-    "32",
-    "16",
-    "0"
-   ],
-   "answer": 2,
-   "explanation": "It grows when more space is needed.",
-   "hard": false
-  },
-  {
-   "id": "j3-5",
-   "question": "Which method removes leading and trailing spaces?",
-   "options": [
-    "trim()",
-    "cut()",
-    "clean()",
-    "strip(int)"
-   ],
-   "answer": 0,
-   "explanation": "trim() returns a new String.",
-   "hard": false
-  },
-  {
-   "id": "j3-6",
-   "question": "What is the root class of the exception hierarchy?",
-   "options": [
-    "Error",
-    "Exception",
-    "RuntimeException",
-    "Throwable"
-   ],
-   "answer": 3,
-   "explanation": "Exception and Error both extend Throwable.",
-   "hard": false
-  },
-  {
-   "id": "j3-7",
-   "question": "Which of these is a checked exception?",
-   "options": [
-    "IOException",
-    "ArithmeticException",
-    "ArrayIndexOutOfBoundsException",
-    "NullPointerException"
-   ],
-   "answer": 0,
-   "explanation": "The compiler requires it to be handled or declared.",
-   "hard": false
-  },
-  {
-   "id": "j3-8",
-   "question": "Which keyword declares that a method may throw an exception?",
-   "options": [
-    "finally",
-    "throws",
-    "catch",
-    "throw"
-   ],
-   "answer": 1,
-   "explanation": "throw raises an exception; throws declares it.",
-   "hard": false
-  },
-  {
-   "id": "j3-9",
-   "question": "Which block is used for cleanup whether or not an exception occurs?",
-   "options": [
-    "finally",
-    "catch",
-    "try",
-    "throw"
-   ],
-   "answer": 0,
-   "explanation": "It runs after try and any matching catch.",
-   "hard": false
-  },
-  {
-   "id": "j3-10",
-   "question": "A resource used in try-with-resources must implement",
-   "options": [
-    "AutoCloseable",
-    "Runnable",
-    "Serializable",
-    "Comparable"
-   ],
-   "answer": 0,
-   "explanation": "close() is then called automatically.",
-   "hard": false
-  },
-  {
-   "id": "j3-11",
-   "question": "Which method returns the next token of a StringTokenizer?",
-   "options": [
-    "getToken()",
-    "split()",
-    "next()",
-    "nextToken()"
-   ],
-   "answer": 3,
-   "explanation": "hasMoreTokens() checks whether one remains.",
-   "hard": false
-  },
-  {
-   "id": "j3-12",
-   "question": "What is printed?\nString a = \"java\";\nString b = new String(\"java\");\nSystem.out.println((a == b) + \" \" + (a == b.intern()));",
-   "options": [
-    "true true",
-    "false false",
-    "true false",
-    "false true"
-   ],
-   "answer": 3,
-   "explanation": "new makes a separate object; intern() returns the pooled one.",
-   "hard": true
-  },
-  {
-   "id": "j3-13",
-   "question": "What is printed?\nString a = \"ab\";\nfinal String f = \"a\";\nString g = \"a\";\nSystem.out.println((a == f + \"b\") + \" \" + (a == g + \"b\"));",
-   "options": [
-    "false false",
-    "true false",
-    "false true",
-    "true true"
-   ],
-   "answer": 1,
-   "explanation": "f + \"b\" is a compile-time constant from the pool; g + \"b\" is built at run time.",
-   "hard": true
-  },
-  {
-   "id": "j3-14",
-   "question": "What does this method return?\nstatic int f() {\n  try { return 1; }\n  finally { return 2; }\n}",
-   "options": [
-    "3",
-    "Compilation error",
-    "1",
-    "2"
-   ],
-   "answer": 3,
-   "explanation": "A return in finally overrides the earlier one. It compiles, usually with a warning.",
-   "hard": true
-  },
-  {
-   "id": "j3-15",
-   "question": "What does this method return?\nstatic int f() {\n  int x = 1;\n  try { return x; }\n  finally { x = 2; }\n}",
-   "options": [
-    "2",
-    "0",
-    "Compilation error",
-    "1"
-   ],
-   "answer": 3,
-   "explanation": "The return value is saved before finally changes x.",
-   "hard": true
-  },
-  {
-   "id": "j3-16",
-   "question": "catch (Exception e) is written before catch (ArithmeticException e). What happens?",
-   "options": [
-    "The second block handles it",
-    "Both blocks run",
-    "The first block handles it",
-    "Compilation error"
-   ],
-   "answer": 3,
-   "explanation": "The second block can never be reached.",
-   "hard": true
-  },
-  {
-   "id": "j3-17",
-   "question": "In which case will finally NOT run?",
-   "options": [
-    "try executes a return",
-    "An exception is not caught",
-    "catch throws another exception",
-    "System.exit(0) is called inside try"
-   ],
-   "answer": 3,
-   "explanation": "System.exit stops the JVM.",
-   "hard": true
-  },
-  {
-   "id": "j3-18",
-   "question": "What is printed?\nString s = \"a,b,,,\";\nSystem.out.println(s.split(\",\").length);",
-   "options": [
-    "2",
-    "3",
-    "4",
-    "5"
-   ],
-   "answer": 0,
-   "explanation": "split() drops trailing empty strings.",
-   "hard": true
-  },
-  {
-   "id": "j3-19",
-   "question": "What is printed?\nStringBuffer sb = new StringBuffer();\nsb.append(\"java is my favourite language\");\nSystem.out.println(sb.length() + \" \" + sb.capacity());",
-   "options": [
-    "29 34",
-    "29 29",
-    "34 34",
-    "29 16"
-   ],
-   "answer": 0,
-   "explanation": "Capacity grows to the larger of (16 x 2) + 2 and the length needed.",
-   "hard": true
-  },
-  {
-   "id": "j3-20",
-   "question": "What is printed?\nStringBuilder a = new StringBuilder(\"x\");\nStringBuilder b = new StringBuilder(\"x\");\nSystem.out.println(a.equals(b));",
-   "options": [
-    "true",
-    "x",
-    "false",
-    "Compilation error"
-   ],
-   "answer": 2,
-   "explanation": "StringBuilder does not override equals(), so references are compared.",
-   "hard": true
-  },
-  {
-   "id": "j4-1",
-   "question": "What is the wrapper class for int?",
-   "options": [
-    "Integer",
-    "Number",
-    "Int",
-    "Long"
-   ],
-   "answer": 0,
-   "explanation": "int wraps to Integer and char to Character.",
-   "hard": false
-  },
-  {
-   "id": "j4-2",
-   "question": "Converting a primitive to its wrapper automatically is called",
-   "options": [
-    "Casting down",
-    "Autoboxing",
-    "Unboxing",
-    "Serialization"
-   ],
-   "answer": 1,
-   "explanation": "The reverse is unboxing.",
-   "hard": false
-  },
-  {
-   "id": "j4-3",
-   "question": "Which interface does NOT extend Collection?",
-   "options": [
-    "Set",
-    "Queue",
-    "Map",
-    "List"
-   ],
-   "answer": 2,
-   "explanation": "Map stores key-value pairs and has its own hierarchy.",
-   "hard": false
-  },
-  {
-   "id": "j4-4",
-   "question": "Which collection rejects duplicate elements?",
-   "options": [
-    "LinkedList",
-    "Set",
-    "List",
-    "ArrayList"
-   ],
-   "answer": 1,
-   "explanation": "A Set holds each element once.",
-   "hard": false
-  },
-  {
-   "id": "j4-5",
-   "question": "Which Set keeps its elements sorted?",
-   "options": [
-    "LinkedHashSet",
-    "HashSet",
-    "None of them",
-    "TreeSet"
-   ],
-   "answer": 3,
-   "explanation": "TreeSet orders by natural order or a Comparator.",
-   "hard": false
-  },
-  {
-   "id": "j4-6",
-   "question": "ArrayList is internally based on",
-   "options": [
-    "A tree",
-    "A dynamic array",
-    "A hash table",
-    "A doubly linked list"
-   ],
-   "answer": 1,
-   "explanation": "So access by index is fast.",
-   "hard": false
-  },
-  {
-   "id": "j4-7",
-   "question": "LinkedList is internally based on",
-   "options": [
-    "A dynamic array",
-    "A doubly linked list",
-    "A hash table",
-    "A binary tree"
-   ],
-   "answer": 1,
-   "explanation": "Each node links to the previous and next.",
-   "hard": false
-  },
-  {
-   "id": "j4-8",
-   "question": "A Stack follows",
-   "options": [
-    "Last in, first out",
-    "First in, first out",
-    "Sorted order",
-    "Priority order"
-   ],
-   "answer": 0,
-   "explanation": "push adds and pop removes from the top.",
-   "hard": false
-  },
-  {
-   "id": "j4-9",
-   "question": "Which keyword defines a list of named constants as a type?",
-   "options": [
-    "final class",
-    "enum",
-    "static",
-    "const"
-   ],
-   "answer": 1,
-   "explanation": "Each constant is an object of the enum type.",
-   "hard": false
-  },
-  {
-   "id": "j4-10",
-   "question": "Which enum method returns all constants?",
-   "options": [
-    "valueOf()",
-    "values()",
-    "list()",
-    "all()"
-   ],
-   "answer": 1,
-   "explanation": "valueOf(name) returns one constant.",
-   "hard": false
-  },
-  {
-   "id": "j4-11",
-   "question": "Which class is the older synchronized counterpart of ArrayList?",
-   "options": [
-    "HashSet",
-    "ArrayDeque",
-    "Vector",
-    "LinkedList"
-   ],
-   "answer": 2,
-   "explanation": "Vector methods are synchronized.",
-   "hard": false
-  },
-  {
-   "id": "j4-12",
-   "question": "What is printed?\nList<Integer> l = new ArrayList<>(List.of(10, 20, 30));\nl.remove(1);\nSystem.out.println(l);",
-   "options": [
-    "[10, 20, 30]",
-    "IndexOutOfBoundsException",
-    "[10, 30]",
-    "[20, 30]"
-   ],
-   "answer": 2,
-   "explanation": "remove(int) removes by index; use remove(Integer.valueOf(x)) to remove a value.",
-   "hard": true
-  },
-  {
-   "id": "j4-13",
-   "question": "What is printed?\nPriorityQueue<Integer> q = new PriorityQueue<>(List.of(5, 1, 4));\nSystem.out.println(q.poll() + \" \" + q.poll());",
-   "options": [
-    "5 1",
-    "1 4",
-    "5 4",
-    "1 5"
-   ],
-   "answer": 1,
-   "explanation": "poll() always removes the smallest by natural order.",
-   "hard": true
-  },
-  {
-   "id": "j4-14",
-   "question": "What happens?\nfor (String s : list) {\n  if (s.equals(\"a\")) list.remove(s);\n}\n// list is an ArrayList containing a, b, c",
-   "options": [
-    "All elements are removed",
-    "Compilation error",
-    "a is removed safely",
-    "ConcurrentModificationException"
-   ],
-   "answer": 3,
-   "explanation": "Use Iterator.remove() or removeIf() instead.",
-   "hard": true
-  },
-  {
-   "id": "j4-15",
-   "question": "A class used as a HashMap key overrides equals() but not hashCode(). What is the risk?",
-   "options": [
-    "The map becomes sorted",
-    "Compilation error",
-    "An equal key may not be found",
-    "put() always throws"
-   ],
-   "answer": 2,
-   "explanation": "Equal objects must return equal hash codes.",
-   "hard": true
-  },
-  {
-   "id": "j4-16",
-   "question": "What happens when null is added to a TreeSet with natural ordering?",
-   "options": [
-    "NullPointerException",
-    "It is stored first",
-    "It is stored last",
-    "It is silently ignored"
-   ],
-   "answer": 0,
-   "explanation": "TreeSet must compare elements, and null cannot be compared.",
-   "hard": true
-  },
-  {
-   "id": "j4-17",
-   "question": "Which allows one null key?",
-   "options": [
-    "Hashtable",
-    "None of these",
-    "HashMap",
-    "TreeMap with natural ordering"
-   ],
-   "answer": 2,
-   "explanation": "Hashtable rejects null keys and values.",
-   "hard": true
-  },
-  {
-   "id": "j4-18",
-   "question": "Which Map remembers insertion order?",
-   "options": [
-    "TreeMap",
-    "HashMap",
-    "Hashtable",
-    "LinkedHashMap"
-   ],
-   "answer": 3,
-   "explanation": "TreeMap sorts by key instead.",
-   "hard": true
-  },
-  {
-   "id": "j4-19",
-   "question": "What is the difference between Comparable and Comparator?",
-   "options": [
-    "Both define only equals()",
-    "Comparable defines compareTo() inside the class; Comparator defines compare() outside it",
-    "Comparable can give many orders; Comparator only one",
-    "Comparator defines compareTo() inside the class"
-   ],
-   "answer": 1,
-   "explanation": "A class has one natural order but can have many Comparators.",
-   "hard": true
-  },
-  {
-   "id": "j4-20",
-   "question": "What happens?\nenum C { RED, GREEN }\n// in main:\nC.valueOf(\"red\");",
-   "options": [
-    "Returns RED",
-    "IllegalArgumentException",
-    "Returns null",
-    "Compilation error"
-   ],
-   "answer": 1,
-   "explanation": "The name must match exactly, including case.",
-   "hard": true
-  }
- ],
- "revision": [
-  {
-   "unit": 1,
-   "question": "Why is Java called platform independent?",
-   "answer": "javac compiles source code into bytecode, not machine code. Any system with a JVM can run that same bytecode.",
-   "killConfusion": "Java is platform independent; the JVM is not. Each operating system needs its own JVM."
-  },
-  {
-   "unit": 1,
-   "question": "What is the difference between JDK, JRE and JVM?",
-   "answer": "JVM executes bytecode. JRE is the JVM plus the libraries needed to run programs. JDK is the development kit: the runtime plus javac, the debugger and other tools."
-  },
-  {
-   "unit": 1,
-   "question": "Why is the main() method public static void?",
-   "answer": "public lets the JVM access it, static lets the JVM call it without an object, and void means it returns nothing."
-  },
-  {
-   "unit": 1,
-   "question": "What is the difference between a constructor and a method?",
-   "answer": "A constructor has the class name, no return type, and runs when an object is created. A method has a return type, any valid name, and runs when it is called."
-  },
-  {
-   "unit": 1,
-   "question": "What is the difference between method overloading and overriding?",
-   "answer": "Overloading: same name, different parameter lists, resolved at compile time. Overriding: a subclass replaces an inherited method with the same signature, resolved at run time."
-  },
-  {
-   "unit": 1,
-   "question": "What is the difference between abstraction and encapsulation?",
-   "answer": "Abstraction shows what an object does and hides how, using abstract classes or interfaces. Encapsulation bundles data with methods and protects the data, usually with private fields.",
-   "killConfusion": "Abstraction hides complexity. Encapsulation protects data."
-  },
-  {
-   "unit": 1,
-   "question": "What are autoboxing and unboxing?",
-   "answer": "Autoboxing converts a primitive to its wrapper automatically, such as int to Integer. Unboxing does the reverse."
-  },
-  {
-   "unit": 2,
-   "question": "What is a package, and why do we use it?",
-   "answer": "A package is a namespace for related classes and interfaces. It organises code, avoids name clashes and controls access."
-  },
-  {
-   "unit": 2,
-   "question": "What is the difference between a static nested class and an inner class?",
-   "answer": "A static nested class needs no outer object and can directly use only the outer class's static members. An inner class belongs to an outer object and can use all its members."
-  },
-  {
-   "unit": 2,
-   "question": "What is the difference between a local class and an anonymous class?",
-   "answer": "A local class has a name and is declared inside a block. An anonymous class has no name and is declared and instantiated in one expression."
-  },
-  {
-   "unit": 2,
-   "question": "What is the difference between an abstract class and an interface?",
-   "answer": "An abstract class can have constructors and instance fields, and a class extends only one. An interface has only constant fields, no constructors, and a class can implement many.",
-   "killConfusion": "Interfaces are not limited to abstract methods: default and static methods came in Java 8, private methods in Java 9."
-  },
-  {
-   "unit": 2,
-   "question": "Why were default methods added to interfaces?",
-   "answer": "They let new methods be added to an interface without breaking existing implementing classes. Classes may use or override them.",
-   "killConfusion": "Here default is a keyword for a method body. It is not the same as default (package-private) access."
-  },
-  {
-   "unit": 2,
-   "question": "What is a functional interface, and how is it related to a lambda expression?",
-   "answer": "It has exactly one abstract method. A lambda is a short way to provide the implementation of that method."
-  },
-  {
-   "unit": 2,
-   "question": "What does \"effectively final\" mean?",
-   "answer": "A local variable that is never reassigned after it gets its value. Local classes, anonymous classes and lambdas can use only such local variables."
-  },
-  {
-   "unit": 2,
-   "question": "Why can't a static method use this or access instance variables directly?",
-   "answer": "A static method belongs to the class and can run without any object, so there is no current object for this to refer to."
-  },
-  {
-   "unit": 3,
-   "question": "Why are Strings immutable in Java?",
-   "answer": "It allows safe sharing through the string pool, safer use in file paths and class loading, safe use across threads, and a stable hash code for keys."
-  },
-  {
-   "unit": 3,
-   "question": "What is the difference between == and equals() for Strings?",
-   "answer": "== checks whether two references point to the same object. equals() checks whether the characters are the same.",
-   "killConfusion": "Two literals may give true with == because of the pool. Still use equals() to compare text."
-  },
-  {
-   "unit": 3,
-   "question": "How many objects can new String(\"REVA\") create?",
-   "answer": "Up to two: the literal \"REVA\" in the string pool, if it is not already there, and a new object on the heap.",
-   "killConfusion": "The variable holds only a reference; it is not a third object. The pool is part of the heap."
-  },
-  {
-   "unit": 3,
-   "question": "What is the difference between String, StringBuilder and StringBuffer?",
-   "answer": "String is immutable. StringBuilder is mutable and not synchronized, so usually faster. StringBuffer is mutable and synchronized."
-  },
-  {
-   "unit": 3,
-   "question": "What is the difference between checked and unchecked exceptions?",
-   "answer": "The compiler forces you to catch or declare checked exceptions. Unchecked exceptions are RuntimeException and its subclasses, and are not forced.",
-   "killConfusion": "Errors are also unchecked. So \"everything except RuntimeException is checked\" is wrong."
-  },
-  {
-   "unit": 3,
-   "question": "What is the difference between throw and throws?",
-   "answer": "throw raises one exception object inside a block. throws appears in a method signature and declares the exception types it may pass to its caller."
-  },
-  {
-   "unit": 3,
-   "question": "What is the difference between final, finally and finalize()?",
-   "answer": "final prevents reassignment, overriding or inheritance. finally is a cleanup block after try. finalize() was a method called before garbage collection."
-  },
-  {
-   "unit": 3,
-   "question": "Does the finally block always execute?",
-   "answer": "It runs after try whether or not an exception occurs, even when try or catch returns.",
-   "killConfusion": "Not always: System.exit() or a JVM crash can stop it from running."
-  },
-  {
-   "unit": 3,
-   "question": "How do you create a custom exception?",
-   "answer": "Extend Exception for a checked exception, or RuntimeException for an unchecked one, add a constructor that calls super(message), and use throw."
-  },
-  {
-   "unit": 4,
-   "question": "Why do we need wrapper classes?",
-   "answer": "Collections and generics work only with objects, not primitives. Wrappers also provide utility methods such as Integer.parseInt()."
-  },
-  {
-   "unit": 4,
-   "question": "What is the difference between ArrayList and LinkedList?",
-   "answer": "ArrayList uses a dynamic array and gives fast access by index. LinkedList uses a doubly linked list and adds or removes quickly at the ends."
-  },
-  {
-   "unit": 4,
-   "question": "What is the difference between List, Set and Map?",
-   "answer": "List is ordered and allows duplicates. Set holds no duplicates. Map stores key-value pairs with unique keys.",
-   "killConfusion": "Map is part of the Collections Framework but does not extend the Collection interface."
-  },
-  {
-   "unit": 4,
-   "question": "What is the difference between HashSet and TreeSet?",
-   "answer": "HashSet uses hashing, has no guaranteed order and usually takes constant time. TreeSet keeps elements sorted and takes logarithmic time."
-  },
-  {
-   "unit": 4,
-   "question": "What is the difference between HashMap and Hashtable?",
-   "answer": "HashMap is not synchronized and allows one null key and null values. Hashtable is synchronized and allows neither."
-  },
-  {
-   "unit": 4,
-   "question": "What is the difference between Comparable and Comparator?",
-   "answer": "Comparable gives a class its natural order through compareTo(). Comparator is a separate object that defines another order through compare()."
   }
  ]
 }

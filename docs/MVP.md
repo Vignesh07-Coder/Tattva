@@ -125,6 +125,10 @@ Earlier steps 1 and 2 (this document, stop overclaiming) are merged. Estimate th
 - AI cost per helpful exploration is measured.
 - 5 to 10 learners have been observed using it, and at least 3 return unprompted.
 
-## 10. Not in this stage
+## 10. Profile refinements (decided 2026-12-04)
+
+The learner profile gets server-computed progress, SEE readiness, badges and a streak. This is the decision CLAUDE.md §2 asks for before extending streaks. Built in phases; recording finished quiz attempts comes first.
+
+## 11. Not in this stage
 
 Creator channels and public uploads, shared workspaces and collaboration, Competitive exam checklists, note export, provider adapter cleanup, multilingual and heritage workflows, institutions, billing, and new Community features. Cognitive Stamina, streaks, traps and Research Mode stay as they are until decided.

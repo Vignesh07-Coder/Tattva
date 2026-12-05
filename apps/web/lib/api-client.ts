@@ -36,6 +36,13 @@ import {
   type CommunityPost,
   type CommunityComment,
   listEnrollmentsResponseSchema,
+  examAttemptResponseSchema,
+  listQuizzesResponseSchema,
+  quizResponseSchema,
+  type ListQuizzesResponse,
+  type QuizResponse,
+  type ExamAttemptRequest,
+  type ExamAttemptResponse,
   listExamsResponseSchema,
   type ListExamsResponse,
   enrollResponseSchema,
@@ -243,4 +250,20 @@ export function createCommunityComment(postId: string, body: string): Promise<{ 
     method: 'POST',
     body: JSON.stringify({ body }),
   });
+}
+
+/** Records a finished quiz. The server scores it; resending the same attemptId is harmless. */
+export function submitExamAttempt(body: ExamAttemptRequest): Promise<ExamAttemptResponse> {
+  return authedRequest('/api/v1/exam-attempts', examAttemptResponseSchema, {
+    method: 'POST',
+    body: JSON.stringify(body),
+  });
+}
+
+export function listQuizzes(): Promise<ListQuizzesResponse> {
+  return authedRequest('/api/v1/quizzes', listQuizzesResponseSchema);
+}
+
+export function getQuiz(quizId: string): Promise<QuizResponse> {
+  return authedRequest(`/api/v1/quizzes/${encodeURIComponent(quizId)}`, quizResponseSchema);
 }

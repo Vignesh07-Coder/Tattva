@@ -1,74 +1,35 @@
-import bank from '../data/icclQuiz.json';
-import explanations from '../data/icclExplanations.json';
-import java from '../data/javaQuiz.json';
+import type { QuizQuestion, QuizSummary } from '@tattva/contracts';
 
-export interface QuizItem {
-  id: string;
-  question: string;
-  options: string[];
-  /** Index into `options`. */
-  answer: number;
-  /** One-line reason, written by AI; a correction note where one exists. */
-  explanation: string;
-}
-
-export interface Mock {
-  id: string;
-  subject: string;
-  title: string;
-}
-
-export const ICCL_MOCKS: ReadonlyArray<Mock> = bank.mocks.map(({ id, title }) => ({ id, title, subject: 'ICCL' }));
-
-export const JAVA_QUIZZES: ReadonlyArray<Mock> = java.quizzes.map(({ id, title }) => ({ id, title, subject: 'Java' }));
-
-export const JAVA_REVISION: ReadonlyArray<{ unit: number; question: string; answer: string; killConfusion?: string }> =
-  java.revision;
-
-/** A mock's questions in order, with options arranged as that mock shows them. */
-export function mockQuestions(mockId: string): QuizItem[] {
-  const javaQuiz = java.quizzes.find((quiz) => quiz.id === mockId);
-  if (javaQuiz) {
-    const byJavaId = new Map(java.questions.map((item) => [item.id, item]));
-    return javaQuiz.questionIds.map((id) => byJavaId.get(id)!);
-  }
-
-  const mock = bank.mocks.find((m) => m.id === mockId);
-  if (!mock) return [];
-  const byId = new Map(bank.questions.map((q) => [q.id, q]));
-
-  return mock.items.map((item) => {
-    const [id, order] = item as [string, number[]];
-    const q = byId.get(id)!;
-    return {
-      id,
-      question: q.question,
-      options: order.map((i) => q.options[i]!),
-      answer: order.indexOf(q.answer),
-      explanation: ('note' in q && q.note) || (explanations as Record<string, string>)[id] || '',
-    };
-  });
-}
-
-export function score(questions: ReadonlyArray<QuizItem>, chosen: Readonly<Record<string, number>>): number {
+export function score(questions: ReadonlyArray<QuizQuestion>, chosen: Readonly<Record<string, number>>): number {
   return questions.filter((q) => chosen[q.id] === q.answer).length;
+}
+
+/** Quizzes grouped by subject, keeping the order they arrive in. */
+export function groupBySubject(quizzes: ReadonlyArray<QuizSummary>) {
+  const groups = new Map<string, { subject: QuizSummary['subject']; quizzes: QuizSummary[] }>();
+  for (const quiz of quizzes) {
+    const group = groups.get(quiz.subject.slug) ?? { subject: quiz.subject, quizzes: [] };
+    group.quizzes.push(quiz);
+    groups.set(quiz.subject.slug, group);
+  }
+  return [...groups.values()];
 }
 
 /** Question id to the index of the chosen option. */
 export type Choices = Record<string, number>;
 
-const progressKey = (mockId: string) => `tattva_quiz_${mockId}`;
+const progressKey = (quizId: string) => `tattva_quiz_${quizId}`;
 
 /**
  * Progress stays on this device. The chosen option's text is stored, not its
  * position, so a later change to the question bank cannot move a saved answer.
  * Blocked or damaged storage never breaks the quiz.
  */
-export function loadProgress(mockId: string): Choices {
+export function loadProgress(quizId: string, questions: ReadonlyArray<QuizQuestion>): Choices {
   try {
-    const saved = JSON.parse(localStorage.getItem(progressKey(mockId)) ?? '{}') as Record<string, unknown>;
+    const saved = JSON.parse(localStorage.getItem(progressKey(quizId)) ?? '{}') as Record<string, unknown>;
     const chosen: Choices = {};
-    for (const q of mockQuestions(mockId)) {
+    for (const q of questions) {
       const index = q.options.indexOf(saved[q.id] as string);
       if (index >= 0) chosen[q.id] = index;
     }
@@ -78,15 +39,46 @@ export function loadProgress(mockId: string): Choices {
   }
 }
 
-export function saveProgress(mockId: string, chosen: Readonly<Choices>): void {
-  const saved: Record<string, string> = {};
-  for (const q of mockQuestions(mockId)) {
+/** The answers as option text: what is saved on the device and what the server scores. */
+export function answerTexts(questions: ReadonlyArray<QuizQuestion>, chosen: Readonly<Choices>): Record<string, string> {
+  const answers: Record<string, string> = {};
+  for (const q of questions) {
     const index = chosen[q.id];
-    if (index !== undefined) saved[q.id] = q.options[index]!;
+    if (index !== undefined) answers[q.id] = q.options[index]!;
   }
+  return answers;
+}
+
+export function saveProgress(quizId: string, questions: ReadonlyArray<QuizQuestion>, chosen: Readonly<Choices>): void {
   try {
-    localStorage.setItem(progressKey(mockId), JSON.stringify(saved));
+    localStorage.setItem(progressKey(quizId), JSON.stringify(answerTexts(questions, chosen)));
   } catch {
     // Storage full or blocked: the quiz still works, it just is not saved.
+  }
+}
+
+/** A finished attempt. The id lets a resend be recognised as the same attempt. */
+export interface AttemptMarker {
+  id: string;
+  saved: boolean;
+}
+
+const attemptKey = (quizId: string) => `tattva_attempt_${quizId}`;
+
+export function loadAttempt(quizId: string): AttemptMarker | null {
+  try {
+    const marker = JSON.parse(localStorage.getItem(attemptKey(quizId)) ?? 'null') as Partial<AttemptMarker> | null;
+    return typeof marker?.id === 'string' ? { id: marker.id, saved: marker.saved === true } : null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveAttempt(quizId: string, marker: AttemptMarker | null): void {
+  try {
+    if (marker) localStorage.setItem(attemptKey(quizId), JSON.stringify(marker));
+    else localStorage.removeItem(attemptKey(quizId));
+  } catch {
+    // Storage blocked: the attempt is still sent, it just cannot be resent after a reload.
   }
 }

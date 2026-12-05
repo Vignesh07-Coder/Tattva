@@ -1,7 +1,10 @@
 'use client';
 
 import React from 'react';
-import { JAVA_QUIZZES, JAVA_REVISION } from '../../lib/quiz';
+import revision from '../../data/javaRevision.json';
+
+/** The one subject that has a revision sheet so far. */
+export const REVISION_SUBJECT = 'reva-s3-oop-java';
 
 /** The 30 viva/interview questions with short answers, grouped by unit. */
 export const RevisionSheet: React.FC<{ onClose: () => void }> = ({ onClose }) => (
@@ -10,10 +13,10 @@ export const RevisionSheet: React.FC<{ onClose: () => void }> = ({ onClose }) =>
       ← Back to Exams
     </button>
     <h1 className="font-display text-3xl">Java · Revision sheet</h1>
-    {JAVA_QUIZZES.map((quiz, unit) => (
-      <section key={quiz.id} className="space-y-3">
-        <h2 className="text-sm font-semibold text-fg-muted">{quiz.title}</h2>
-        {JAVA_REVISION.map((item, n) =>
+    {revision.units.map((title, unit) => (
+      <section key={title} className="space-y-3">
+        <h2 className="text-sm font-semibold text-fg-muted">{title}</h2>
+        {revision.questions.map((item, n) =>
           item.unit !== unit + 1 ? null : (
             <article key={item.question} className="rounded-2xl border border-line bg-surface-2 p-4">
               <h3 className="text-sm font-semibold">

@@ -9,6 +9,8 @@ import { sourcesRouter } from './sources.routes';
 import { communityRouter } from './community.routes';
 import { enrollmentsRouter } from './enrollments.routes';
 import { examsRouter } from './exams.routes';
+import { examAttemptsRouter } from './exam-attempts.routes';
+import { quizzesRouter } from './quizzes.routes';
 
 /**
  * Root router. Product routes mount under /api/v1 (docs/API_CONTRACTS.md);
@@ -28,5 +30,7 @@ v1Router.use('/sources', sourcesRouter);
 v1Router.use('/community', communityRouter);
 v1Router.use('/enrollments', enrollmentsRouter);
 v1Router.use('/exams', examsRouter);
+v1Router.use('/exam-attempts', examAttemptsRouter);
+v1Router.use('/quizzes', quizzesRouter);
 
 rootRouter.use('/api/v1', v1Router);

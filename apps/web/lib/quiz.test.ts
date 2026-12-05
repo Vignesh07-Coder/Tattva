@@ -1,105 +1,74 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import bank from '../data/icclQuiz.json';
-import { ICCL_MOCKS, JAVA_QUIZZES, JAVA_REVISION, loadProgress, mockQuestions, saveProgress, score } from './quiz';
+import { groupBySubject, loadAttempt, loadProgress, saveAttempt, saveProgress, score } from './quiz';
 
-const all = ICCL_MOCKS.flatMap((m) => mockQuestions(m.id));
-
-describe('ICCL mock quizzes', () => {
-  it('has four mocks of 100 different questions, 80 from the practice document', () => {
-    expect(ICCL_MOCKS).toHaveLength(4);
-    const documentIds = new Set(bank.questions.filter((q) => q.source === 'practice-document').map((q) => q.id));
-    for (const mock of ICCL_MOCKS) {
-      const ids = mockQuestions(mock.id).map((q) => q.id);
-      expect(new Set(ids).size).toBe(100);
-      expect(ids.filter((id) => documentIds.has(id))).toHaveLength(80);
-    }
-  });
-
-  it('uses every question, and every document question at least twice', () => {
-    const uses = new Map<string, number>();
-    all.forEach((q) => uses.set(q.id, (uses.get(q.id) ?? 0) + 1));
-    for (const q of bank.questions) {
-      expect(uses.get(q.id) ?? 0, q.question).toBeGreaterThanOrEqual(q.source === 'slides' ? 1 : 2);
-    }
-  });
-
-  it('keeps the right answer when options are reordered', () => {
-    const byId = new Map(bank.questions.map((q) => [q.id, q]));
-    for (const q of all) {
-      const original = byId.get(q.id)!;
-      expect(q.options[q.answer]).toBe(original.options[original.answer]);
-    }
-  });
-
-  it('has no repeated question text or repeated option', () => {
-    const texts = bank.questions.map((q) => q.question.toLowerCase());
-    expect(new Set(texts).size).toBe(texts.length);
-    for (const q of bank.questions) expect(new Set(q.options).size, q.question).toBe(q.options.length);
-  });
-
-  it('explains every question', () => {
-    for (const q of all) expect(q.explanation, q.question).not.toBe('');
-  });
-
-  it('scores only correct choices', () => {
-    const questions = mockQuestions('mock-1');
-    const [first, second] = questions;
-    expect(score(questions, { [first!.id]: first!.answer, [second!.id]: (second!.answer + 1) % 4 })).toBe(1);
-  });
+const question = (id: string) => ({
+  id,
+  question: id,
+  options: ['a', 'b', 'c'],
+  answer: 1,
+  explanation: '',
+  explanationOrigin: 'ai' as const,
 });
+const questions = [question('q1'), question('q2')];
 
-describe('Java quizzes and revision sheet', () => {
-  it('has four quizzes of 20 different, explained questions', () => {
-    expect(JAVA_QUIZZES).toHaveLength(4);
-    for (const quiz of JAVA_QUIZZES) {
-      const questions = mockQuestions(quiz.id);
-      expect(new Set(questions.map((q) => q.question)).size).toBe(20);
-      for (const q of questions) {
-        expect(new Set(q.options).size, q.question).toBe(4);
-        expect(q.options[q.answer], q.question).toBeDefined();
-        expect(q.explanation, q.question).not.toBe('');
-      }
-    }
+function useStorage() {
+  const store = new Map<string, string>();
+  vi.stubGlobal('localStorage', {
+    getItem: (key: string) => store.get(key) ?? null,
+    setItem: (key: string, value: string) => store.set(key, value),
+    removeItem: (key: string) => store.delete(key),
+  });
+  return store;
+}
+afterEach(() => vi.unstubAllGlobals());
+
+describe('quiz helpers', () => {
+  it('scores only correct choices', () => {
+    expect(score(questions, { q1: 1, q2: 0 })).toBe(1);
   });
 
-  it('has 30 revision questions, each ending with a question mark', () => {
-    expect(JAVA_REVISION).toHaveLength(30);
-    for (const item of JAVA_REVISION) expect(item.question.endsWith('?'), item.question).toBe(true);
+  it('groups quizzes by subject in order', () => {
+    const quiz = (id: string, slug: string) => ({
+      id,
+      title: id,
+      unit: null,
+      questionCount: 1,
+      subject: { slug, title: slug, institution: 'I', semester: 3 },
+    });
+    const groups = groupBySubject([quiz('a', 'x'), quiz('b', 'y'), quiz('c', 'x')]);
+    expect(groups.map((g) => [g.subject.slug, g.quizzes.map((q) => q.id)])).toEqual([
+      ['x', ['a', 'c']],
+      ['y', ['b']],
+    ]);
   });
 });
 
 describe('saved progress', () => {
-  const useStorage = () => {
-    const store = new Map<string, string>();
-    vi.stubGlobal('localStorage', {
-      getItem: (key: string) => store.get(key) ?? null,
-      setItem: (key: string, value: string) => store.set(key, value),
-    });
-    return store;
-  };
-  afterEach(() => vi.unstubAllGlobals());
-
-  it('restores answers for the same mock only', () => {
-    useStorage();
-    const [first] = mockQuestions('mock-1');
-    saveProgress('mock-1', { [first!.id]: 2 });
-    expect(loadProgress('mock-1')).toEqual({ [first!.id]: 2 });
-    expect(loadProgress('mock-2')).toEqual({});
-  });
-
-  it('clears when saved empty', () => {
-    useStorage();
-    const [first] = mockQuestions('mock-1');
-    saveProgress('mock-1', { [first!.id]: 1 });
-    saveProgress('mock-1', {});
-    expect(loadProgress('mock-1')).toEqual({});
+  it('restores answers by option text, for the same quiz only', () => {
+    const store = useStorage();
+    store.set('tattva_quiz_one', JSON.stringify({ q1: 'c', q2: 'gone' }));
+    expect(loadProgress('one', questions)).toEqual({ q1: 2 });
+    expect(loadProgress('two', questions)).toEqual({});
+    saveProgress('one', questions, { q2: 0 });
+    expect(loadProgress('one', questions)).toEqual({ q2: 0 });
   });
 
   it('ignores damaged or blocked storage', () => {
-    useStorage().set('tattva_quiz_mock-1', 'not json');
-    expect(loadProgress('mock-1')).toEqual({});
+    useStorage().set('tattva_quiz_one', 'not json');
+    expect(loadProgress('one', questions)).toEqual({});
     vi.unstubAllGlobals();
-    expect(loadProgress('mock-1')).toEqual({});
-    expect(() => saveProgress('mock-1', {})).not.toThrow();
+    expect(loadProgress('one', questions)).toEqual({});
+    expect(() => saveProgress('one', questions, {})).not.toThrow();
+  });
+});
+
+describe('attempt marker', () => {
+  it('is kept per quiz and can be cleared', () => {
+    useStorage();
+    saveAttempt('one', { id: 'a', saved: false });
+    expect(loadAttempt('one')).toEqual({ id: 'a', saved: false });
+    expect(loadAttempt('two')).toBeNull();
+    saveAttempt('one', null);
+    expect(loadAttempt('one')).toBeNull();
   });
 });
