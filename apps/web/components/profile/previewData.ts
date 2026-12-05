@@ -1,14 +1,29 @@
 import { BADGE_IDS, type ProfileBadge, type ProfileSummaryResponse } from '@tattva/contracts';
 
-/**
- * Made-up data for designing the profile locally (`?view=profile&preview=sample`
- * or `preview=empty`). Never used in a production build.
- */
-export function previewSummary(): ProfileSummaryResponse['data'] | null {
+const MODES = ['sample', 'empty', 'loading', 'error'];
+
+function previewMode(): string | null {
   if (process.env.NODE_ENV !== 'development' || typeof window === 'undefined') return null;
   const mode = new URLSearchParams(window.location.search).get('preview');
-  if (mode !== 'sample' && mode !== 'empty') return null;
-  const sample = mode === 'sample';
+  return mode && MODES.includes(mode) ? mode : null;
+}
+
+export const isPreview = () => previewMode() !== null;
+
+/**
+ * Made-up responses for designing the profile locally, with
+ * `?view=profile&preview=` sample, empty, loading or error. Never used in a
+ * production build.
+ */
+export function previewSummary(): Promise<ProfileSummaryResponse> | null {
+  const mode = previewMode();
+  if (!mode) return null;
+  if (mode === 'loading') return new Promise(() => {});
+  if (mode === 'error') return Promise.resolve({ data: { identity: null, stats: null, badges: null } });
+  return Promise.resolve({ data: sampleData(mode === 'sample') });
+}
+
+function sampleData(sample: boolean): ProfileSummaryResponse['data'] {
 
   const day = (ago: number) => new Date(Date.now() - ago * 86_400_000).toISOString().slice(0, 10);
 

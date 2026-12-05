@@ -60,7 +60,7 @@ export function BadgesRow({ badges }: { badges: ProfileBadge[] }) {
                 className={`relative grid h-12 w-12 place-items-center rounded-full border transition-transform hover:scale-105 cursor-pointer motion-reduce:transform-none motion-reduce:transition-none ${
                   badge.earnedAt
                     ? 'border-gold-line bg-gold-wash text-gold-hover'
-                    : 'border-line bg-surface-2 text-fg-faint'
+                    : 'border-line bg-surface-2 text-fg-muted opacity-80'
                 } ${badge.id === openId ? 'ring-2 ring-gold-hover' : ''}`}
               >
                 <Icon aria-hidden className="h-5 w-5" />

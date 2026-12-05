@@ -95,3 +95,18 @@ body {
     background-color 400ms ease,
     color 400ms ease;
 }
+
+/* Profile cards fade in and rise once, 40ms apart. */
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card-in {
+    animation: card-in 220ms ease-out backwards;
+    animation-delay: calc(var(--card-index, 0) * 40ms);
+  }
+}
