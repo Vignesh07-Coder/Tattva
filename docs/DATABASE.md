@@ -175,6 +175,10 @@ Migration `supabase/migrations/20261203120000_library_data_model.sql`. Topics an
 
 Migration `supabase/migrations/20261205120000_quizzes.sql`. A subject is an `exams` row. Questions are stored once per subject with their origin; `quiz_questions` orders them within a quiz. A quiz is `draft`, `published` or `archived`. Only the API (service role) reads or writes these; learners read their own `exam_attempts`. Content is imported from `supabase/quiz-content/` (see its README).
 
+### 3.13 `profiles`
+
+Migration `supabase/migrations/20261205130000_profiles.sql`: display name, college, branch, semester. Learners read their own row; only the API writes. The same migration adds `question_nodes.trap_attempts`, incremented by `record_trap_attempt` on each evaluated trap answer.
+
 ## 4. `trap_metadata` shape (Proposed, pending UX finalization)
 
 ```json

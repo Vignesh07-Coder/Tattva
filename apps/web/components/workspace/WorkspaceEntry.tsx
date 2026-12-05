@@ -406,11 +406,13 @@ export function WorkspaceEntry() {
         ) : activeView === 'profile' ? (
           <div className="h-full overflow-y-auto">
             <ProfileView
-              userId={currentUser.id}
-              staminaBalance={stamina.balance}
-              streakDays={stamina.streakDays}
+              isAnonymous={currentUser.isAnonymous}
+              onSaveAccount={() => setAccountModal({ mode: 'save', notice: null })}
               inquiries={inquiries}
-              conqueredInquiryIds={stamina.conqueredInquiryIds}
+              onStartInquiry={() => {
+                setCreatePrefill({});
+                setActiveView('create');
+              }}
               onSelectInquiry={handleSelectInquiry}
             />
           </div>
@@ -421,6 +423,7 @@ export function WorkspaceEntry() {
             initialNodes={workspaceData.nodes}
             initialConceptGraph={workspaceData.conceptGraph}
             initialStamina={stamina}
+            onStaminaChange={setStamina}
             inquiryId={activeInquiryId}
             onDeleteInquiry={() => void handleDeleteInquiry(activeInquiryId)}
             inquiries={inquiries}

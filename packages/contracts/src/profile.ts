@@ -1,0 +1,45 @@
+import { z } from 'zod';
+
+export const BRANCHES = ['CSE', 'ISE', 'AIML', 'ECE', 'Other'] as const;
+
+export const profileUpdateSchema = z.object({
+  displayName: z.string().trim().min(2).max(40),
+  college: z.string().trim().max(100),
+  branch: z.enum(BRANCHES).nullable(),
+  semester: z.number().int().min(1).max(8).nullable(),
+});
+
+export type ProfileUpdate = z.infer<typeof profileUpdateSchema>;
+
+export const profileIdentitySchema = z.object({
+  name: z.string(),
+  avatarUrl: z.string().nullable(),
+  college: z.string().nullable(),
+  branch: z.enum(BRANCHES).nullable(),
+  semester: z.number().int().nullable(),
+  memberSince: z.string(),
+  stamina: z.number().int(),
+});
+
+export type ProfileIdentity = z.infer<typeof profileIdentitySchema>;
+
+export const profileStatsSchema = z.object({
+  quizzesCompleted: z.number().int(),
+  /** Null until a quiz is finished. */
+  averageScore: z.number().nullable(),
+  bestScore: z.number().nullable(),
+  trapsResolved: z.number().int(),
+  streakDays: z.number().int(),
+});
+
+export type ProfileStats = z.infer<typeof profileStatsSchema>;
+
+/** Each section is null if it could not be loaded, so the rest still shows. */
+export const profileSummaryResponseSchema = z.object({
+  data: z.object({
+    identity: profileIdentitySchema.nullable(),
+    stats: profileStatsSchema.nullable(),
+  }),
+});
+
+export type ProfileSummaryResponse = z.infer<typeof profileSummaryResponseSchema>;

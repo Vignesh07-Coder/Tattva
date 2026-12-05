@@ -152,6 +152,9 @@ export async function submitTrapAttempt(accessToken: string, userId: string, nod
   if (typeof metadata.scenario !== 'string') throw new ApiError(422, 'invalid_trap_data', 'Trap metadata is incomplete.');
   if (!isSupabaseAdminConfigured()) throw new ApiError(503, 'admin_database_not_configured', 'Set SUPABASE_SERVICE_ROLE_KEY in apps/api/.env.local to resolve traps.');
   const evaluation = await evaluateTrap(response, metadata.scenario);
+  // Count every evaluated answer. A failed count must not block the learner.
+  const counted = await getAdminClient().rpc('record_trap_attempt', { p_node_id: nodeId });
+  if (counted.error) logger.warn({ err: counted.error, nodeId }, 'Failed to count trap attempt');
   if (!evaluation.survived) return { result: 'retry' as const, feedback: evaluation.feedback };
   const trapResolvedAt = await resolveTrapForUser(getAdminClient(), userId, nodeId);
   return { result: 'survived' as const, trapResolvedAt, staminaAwarded: null };

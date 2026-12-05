@@ -38,6 +38,9 @@ import {
   listEnrollmentsResponseSchema,
   examAttemptResponseSchema,
   listQuizzesResponseSchema,
+  profileSummaryResponseSchema,
+  type ProfileSummaryResponse,
+  type ProfileUpdate,
   quizResponseSchema,
   type ListQuizzesResponse,
   type QuizResponse,
@@ -266,4 +269,15 @@ export function listQuizzes(): Promise<ListQuizzesResponse> {
 
 export function getQuiz(quizId: string): Promise<QuizResponse> {
   return authedRequest(`/api/v1/quizzes/${encodeURIComponent(quizId)}`, quizResponseSchema);
+}
+
+export function getProfile(): Promise<ProfileSummaryResponse> {
+  return authedRequest('/api/v1/me/profile', profileSummaryResponseSchema);
+}
+
+export function updateProfile(body: ProfileUpdate): Promise<ProfileSummaryResponse> {
+  return authedRequest('/api/v1/me/profile', profileSummaryResponseSchema, {
+    method: 'PATCH',
+    body: JSON.stringify(body),
+  });
 }
