@@ -1,8 +1,13 @@
 {
+ "exam": {
+  "slug": "reva-s3-iccl",
+  "title": "Indian Constitution & Cyber Law",
+  "institution": "REVA University",
+  "semester": 3
+ },
  "questions": [
   {
    "id": "p1",
-   "source": "practice-document",
    "question": "Judicial Review function of the Supreme Court means the power to",
    "options": [
     "Review the functioning of judiciary in the country",
@@ -10,11 +15,13 @@
     "Examine the constitutional validity of the laws",
     "Review its own judgement"
    ],
-   "answer": 2
+   "answer": 2,
+   "explanation": "Courts test whether a law is consistent with the Constitution and strike it down if it is not.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p2",
-   "source": "practice-document",
    "question": "The salary of the Chief Justice of India is paid out of",
    "options": [
     "Consolidated Account of India",
@@ -22,11 +29,13 @@
     "Consolidated Account maintained by RBI",
     "None of the above"
    ],
-   "answer": 1
+   "answer": 1,
+   "explanation": "Judges' salaries are charged on the Consolidated Fund of India, so Parliament does not vote on them (Art. 112(3)).",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p3",
-   "source": "practice-document",
    "question": "The Supreme Court of India comprises _____ Chief Justice and _____ other Judges",
    "options": [
     "One and 25",
@@ -35,11 +44,12 @@
     "One and 37"
    ],
    "answer": 3,
-   "note": "Updated: the strength was raised from 33 to 37 judges (besides the Chief Justice) in May 2026. The practice document marks 33."
+   "explanation": "Updated: the strength was raised from 33 to 37 judges (besides the Chief Justice) in May 2026. The practice document marks 33.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p4",
-   "source": "practice-document",
    "question": "Supreme Court Judges retire at the age of _____ years",
    "options": [
     "62",
@@ -47,11 +57,13 @@
     "64",
     "65"
    ],
-   "answer": 3
+   "answer": 3,
+   "explanation": "Article 124 fixes the retirement age of Supreme Court judges at 65.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p5",
-   "source": "practice-document",
    "question": "The President of India can get elected _____ number of times",
    "options": [
     "Once",
@@ -59,11 +71,13 @@
     "Three times",
     "No limit for getting elected"
    ],
-   "answer": 3
+   "answer": 3,
+   "explanation": "Article 57 makes a President eligible for re-election, with no limit on terms.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p6",
-   "source": "practice-document",
    "question": "_____ is the upper house of the Indian Parliament",
    "options": [
     "Lok Sabha",
@@ -71,11 +85,13 @@
     "Rashtrapati Bhavan",
     "Constituent Assembly"
    ],
-   "answer": 1
+   "answer": 1,
+   "explanation": "Rajya Sabha, the Council of States, is the upper house; Lok Sabha is the lower house.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p7",
-   "source": "practice-document",
    "question": "Which organ of the Parliament is called the \"Purse of the Nation\"?",
    "options": [
     "Reserve Bank of India",
@@ -83,11 +99,13 @@
     "Lok Sabha",
     "Rajya Sabha"
    ],
-   "answer": 2
+   "answer": 2,
+   "explanation": "Lok Sabha controls money: Money Bills start there and it has the final say on them.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p8",
-   "source": "practice-document",
    "question": "What is the minimum attendance required to conduct the proceedings of Lok Sabha and Rajya Sabha?",
    "options": [
     "10%",
@@ -95,11 +113,13 @@
     "Both a & b",
     "50%"
    ],
-   "answer": 2
+   "answer": 2,
+   "explanation": "Article 100 sets the quorum of each House at one-tenth of its total members.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p9",
-   "source": "practice-document",
    "question": "What is the maximum strength of Lok Sabha?",
    "options": [
     "545",
@@ -108,11 +128,12 @@
     "555"
    ],
    "answer": 1,
-   "note": "Updated: the maximum is 550 since the 104th Amendment ended Anglo-Indian nominations. The practice document marks 552."
+   "explanation": "Updated: the maximum is 550 since the 104th Amendment ended Anglo-Indian nominations. The practice document marks 552.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p10",
-   "source": "practice-document",
    "question": "Who was the first President of the Republic of India?",
    "options": [
     "M. K. Gandhi",
@@ -120,11 +141,13 @@
     "Pt. Jawaharlal Nehru",
     "Pt. Motilal Nehru"
    ],
-   "answer": 1
+   "answer": 1,
+   "explanation": "Dr. Rajendra Prasad was President from 1950 to 1962.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p11",
-   "source": "practice-document",
    "question": "A Bill is a",
    "options": [
     "Draft legislation",
@@ -132,11 +155,13 @@
     "A policy",
     "None of the above"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "A Bill is a proposed law; it becomes an Act after both Houses pass it and the President assents.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p12",
-   "source": "practice-document",
    "question": "The age of retirement of the Judges of the High Court is",
    "options": [
     "62 years",
@@ -144,11 +169,13 @@
     "65 years",
     "58 years"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "High Court judges retire at 62 (Art. 217).",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p13",
-   "source": "practice-document",
    "question": "The Chief Justice and other Judges of the High Court are appointed by the",
    "options": [
     "Chief Justice of the Supreme Court",
@@ -156,11 +183,13 @@
     "Governor of the concerned state",
     "President"
    ],
-   "answer": 3
+   "answer": 3,
+   "explanation": "The President appoints High Court judges under Article 217.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p14",
-   "source": "practice-document",
    "question": "The total number of High Courts in India at present is",
    "options": [
     "15",
@@ -168,11 +197,13 @@
     "20",
     "18"
    ],
-   "answer": 1
+   "answer": 1,
+   "explanation": "India has 25 High Courts; the newest, Andhra Pradesh, began in 2019.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p15",
-   "source": "practice-document",
    "question": "The Judges of the Supreme Court can be removed from office by the",
    "options": [
     "President on request of the Parliament",
@@ -180,11 +211,13 @@
     "Prime Minister",
     "None of the above"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "Article 124(4): the President removes a judge after both Houses pass the address by a special majority.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p16",
-   "source": "practice-document",
    "question": "For how long did the Constituent Assembly work on the Constitution of India?",
    "options": [
     "2 years, 11 months and 18 days",
@@ -192,11 +225,13 @@
     "4 years, 18 months and 6 days",
     "None of the above"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "The Assembly took 2 years, 11 months and 18 days to frame the Constitution.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p17",
-   "source": "practice-document",
    "question": "Which Article declares India as a Union of States?",
    "options": [
     "Art 356",
@@ -204,11 +239,13 @@
     "Art 1",
     "None of the above"
    ],
-   "answer": 2
+   "answer": 2,
+   "explanation": "Article 1 says India, that is Bharat, shall be a Union of States.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p18",
-   "source": "practice-document",
    "question": "The Chief Justice of India is appointed by",
    "options": [
     "Governor",
@@ -216,11 +253,13 @@
     "President",
     "Prime Minister"
    ],
-   "answer": 2
+   "answer": 2,
+   "explanation": "The President appoints the Chief Justice of India (Art. 124).",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p19",
-   "source": "practice-document",
    "question": "Which Article pertains to State Emergency?",
    "options": [
     "355",
@@ -228,11 +267,13 @@
     "365",
     "360"
    ],
-   "answer": 1
+   "answer": 1,
+   "explanation": "Article 356 covers failure of constitutional machinery in a State (President's Rule).",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p20",
-   "source": "practice-document",
    "question": "_____ is the official residence of the President of India",
    "options": [
     "Rashtrapati Bhavan",
@@ -240,11 +281,13 @@
     "Both a & c",
     "Rashtra Gruha"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "Rashtrapati Bhavan in New Delhi is the President's official residence.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p21",
-   "source": "practice-document",
    "question": "The Chairman of the State Planning Board is",
    "options": [
     "Prime Minister",
@@ -252,11 +295,13 @@
     "President",
     "Speaker of Lok Sabha"
    ],
-   "answer": 1
+   "answer": 1,
+   "explanation": "The Chief Minister chairs the State Planning Board.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p22",
-   "source": "practice-document",
    "question": "In the absence of the Governor, who acts as acting Governor?",
    "options": [
     "Chief Minister of the State",
@@ -264,11 +309,13 @@
     "Any other judge of the High Court",
     "New Governor"
    ],
-   "answer": 1
+   "answer": 1,
+   "explanation": "The Chief Justice of the State High Court usually acts as Governor in the Governor's absence.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p23",
-   "source": "practice-document",
    "question": "The Supreme Court started functioning on",
    "options": [
     "26th Nov 1949",
@@ -276,11 +323,13 @@
     "26th Jan 1949",
     "26th Nov 1950"
    ],
-   "answer": 1
+   "answer": 1,
+   "explanation": "It came into being on 26 January 1950; its first sitting was on 28 January.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p24",
-   "source": "practice-document",
    "question": "Which Article gives the Supreme Court power to strike down laws violating Fundamental Rights?",
    "options": [
     "11",
@@ -288,11 +337,13 @@
     "13",
     "14"
    ],
-   "answer": 2
+   "answer": 2,
+   "explanation": "Article 13 makes laws that violate Fundamental Rights void.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p25",
-   "source": "practice-document",
    "question": "Calcutta High Court was set up in the year",
    "options": [
     "1868",
@@ -300,11 +351,13 @@
     "1885",
     "1862"
    ],
-   "answer": 3
+   "answer": 3,
+   "explanation": "Calcutta High Court was established in 1862 and is the oldest in India.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p26",
-   "source": "practice-document",
    "question": "The concept of Public Interest Litigation was developed by",
    "options": [
     "Justice Madhav Iyer and Justice Venkatachalaiah",
@@ -312,11 +365,13 @@
     "Justice Krishna Iyer and Justice Madhav Iyer",
     "None of the above"
    ],
-   "answer": 1
+   "answer": 1,
+   "explanation": "Justices V. R. Krishna Iyer and P. N. Bhagwati pioneered PIL.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p27",
-   "source": "practice-document",
    "question": "Which Part of the Constitution deals with distribution of powers between Centre and States?",
    "options": [
     "X",
@@ -324,11 +379,13 @@
     "XI",
     "XXI"
    ],
-   "answer": 2
+   "answer": 2,
+   "explanation": "Part XI (Articles 245 to 263) deals with Union and State relations.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p28",
-   "source": "practice-document",
    "question": "The Election Commission is appointed by",
    "options": [
     "Election Commissioner",
@@ -336,11 +393,13 @@
     "Prime Minister",
     "President"
    ],
-   "answer": 3
+   "answer": 3,
+   "explanation": "The President appoints the Election Commissioners (Art. 324).",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p29",
-   "source": "practice-document",
    "question": "How many Articles were there originally in the Constitution of India?",
    "options": [
     "395",
@@ -348,11 +407,13 @@
     "403",
     "410"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "The original Constitution had 395 Articles.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p30",
-   "source": "practice-document",
    "question": "The Constitution is the supreme law of the land. It is protected by",
    "options": [
     "Supreme Court",
@@ -360,11 +421,13 @@
     "Constituent Assembly",
     "President"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "The Supreme Court is the guardian and final interpreter of the Constitution.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p31",
-   "source": "practice-document",
    "question": "Lok Sabha is also called",
    "options": [
     "House of People",
@@ -372,11 +435,13 @@
     "Both a & b",
     "None"
    ],
-   "answer": 2
+   "answer": 2,
+   "explanation": "Lok Sabha is also called the House of the People and the lower house.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p32",
-   "source": "practice-document",
    "question": "Rajya Sabha can retain a Money Bill for a duration of",
    "options": [
     "14 hours",
@@ -384,11 +449,13 @@
     "6 months",
     "6 days"
    ],
-   "answer": 1
+   "answer": 1,
+   "explanation": "Article 109: Rajya Sabha must return a Money Bill within 14 days.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p33",
-   "source": "practice-document",
    "question": "The Constitution of India provides for a",
    "options": [
     "Presidential form of Government",
@@ -396,11 +463,13 @@
     "Monarchy government",
     "Bicameral system of government"
    ],
-   "answer": 3
+   "answer": 3,
+   "explanation": "Parliament has two Houses, Lok Sabha and Rajya Sabha, so the system is bicameral.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p34",
-   "source": "practice-document",
    "question": "Who was the first Prime Minister of independent India?",
    "options": [
     "Pt. Jawaharlal Nehru",
@@ -409,11 +478,12 @@
     "Dr. Rajendra Prasad"
    ],
    "answer": 0,
-   "note": "The practice document appears to mark another option; Jawaharlal Nehru was the first Prime Minister."
+   "explanation": "The practice document appears to mark another option; Jawaharlal Nehru was the first Prime Minister.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p35",
-   "source": "practice-document",
    "question": "The terms 'Socialist', 'Secular' and 'Integrity' were added to the Preamble through which amendment?",
    "options": [
     "41st",
@@ -421,11 +491,13 @@
     "44th",
     "None of the above"
    ],
-   "answer": 1
+   "answer": 1,
+   "explanation": "The 42nd Amendment (1976) added these words to the Preamble.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p36",
-   "source": "practice-document",
    "question": "The procedure of amendment of the Constitution is laid out under Article",
    "options": [
     "360",
@@ -433,11 +505,13 @@
     "368",
     "None"
    ],
-   "answer": 2
+   "answer": 2,
+   "explanation": "Article 368 gives Parliament the power and procedure to amend the Constitution.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p37",
-   "source": "practice-document",
    "question": "The Directive Principles of State Policy were borrowed from",
    "options": [
     "USA",
@@ -445,11 +519,13 @@
     "Irish Constitution",
     "Switzerland"
    ],
-   "answer": 2
+   "answer": 2,
+   "explanation": "The Directive Principles were borrowed from the Irish Constitution.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p38",
-   "source": "practice-document",
    "question": "The Union List consists of _____ subjects",
    "options": [
     "47",
@@ -457,11 +533,13 @@
     "98",
     "None"
    ],
-   "answer": 2
+   "answer": 2,
+   "explanation": "The Union List is List I of the Seventh Schedule; it began with 97 entries, and course texts count 98.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p39",
-   "source": "practice-document",
    "question": "Which Article pertains to the Right to Education?",
    "options": [
     "20A",
@@ -469,11 +547,13 @@
     "22A",
     "None"
    ],
-   "answer": 1
+   "answer": 1,
+   "explanation": "Article 21A guarantees free and compulsory education for ages 6 to 14.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p40",
-   "source": "practice-document",
    "question": "Which Article prohibits bonded labour?",
    "options": [
     "23",
@@ -481,11 +561,13 @@
     "20",
     "19"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "Article 23 bans human trafficking, begar and other forced labour.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p41",
-   "source": "practice-document",
    "question": "Which are called the \"Instruments of Instructions\" to the Government?",
    "options": [
     "Constitution",
@@ -493,11 +575,13 @@
     "Fundamental Rights",
     "Directive Principles of State Policy"
    ],
-   "answer": 3
+   "answer": 3,
+   "explanation": "The Directive Principles continue the idea of the Instruments of Instructions in the 1935 Act.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p42",
-   "source": "practice-document",
    "question": "The Chairman of Rajya Sabha is also the _____ of India",
    "options": [
     "Prime Minister",
@@ -505,11 +589,13 @@
     "President",
     "Chief Justice"
    ],
-   "answer": 1
+   "answer": 1,
+   "explanation": "The Vice President is the ex officio Chairman of Rajya Sabha (Art. 64).",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p43",
-   "source": "practice-document",
    "question": "Who was the first Speaker of the first Lok Sabha?",
    "options": [
     "K. M. Munshi",
@@ -517,11 +603,13 @@
     "G. V. Mavlankar",
     "Dr. B. R. Ambedkar"
    ],
-   "answer": 2
+   "answer": 2,
+   "explanation": "G. V. Mavlankar was the first Speaker of the Lok Sabha, from 1952.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p44",
-   "source": "practice-document",
    "question": "The maximum membership allowed in Rajya Sabha by the Constitution is",
    "options": [
     "530",
@@ -529,11 +617,13 @@
     "250",
     "360"
    ],
-   "answer": 2
+   "answer": 2,
+   "explanation": "Article 80 limits Rajya Sabha to 250 members, 12 of them nominated.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p45",
-   "source": "practice-document",
    "question": "The Indian Constitution is based on the principles of",
    "options": [
     "Secularism",
@@ -542,11 +632,13 @@
     "Socialism",
     "All the above"
    ],
-   "answer": 4
+   "answer": 4,
+   "explanation": "The Constitution rests on all the principles listed.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p46",
-   "source": "practice-document",
    "question": "The High Courts and Supreme Court issue _____ for protection of Fundamental Rights",
    "options": [
     "Bills",
@@ -554,11 +646,13 @@
     "Writs",
     "Ordinances"
    ],
-   "answer": 2
+   "answer": 2,
+   "explanation": "Writs are issued under Article 32 (Supreme Court) and Article 226 (High Courts).",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p47",
-   "source": "practice-document",
    "question": "Who is the Commander-in-Chief of India's armed forces?",
    "options": [
     "Prime Minister",
@@ -566,11 +660,13 @@
     "President of India",
     "Chief of Defence Staff"
    ],
-   "answer": 2
+   "answer": 2,
+   "explanation": "Article 53 vests supreme command of the defence forces in the President.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p48",
-   "source": "practice-document",
    "question": "The Indian Constitution believes in Secularism. This means",
    "options": [
     "Religion is an affair of the State",
@@ -578,11 +674,13 @@
     "It is a private affair of the citizens",
     "None of the above"
    ],
-   "answer": 2
+   "answer": 2,
+   "explanation": "The State has no official religion; faith is each citizen's private matter.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p49",
-   "source": "practice-document",
    "question": "India has a _____ form of Government",
    "options": [
     "Parliamentary",
@@ -590,11 +688,13 @@
     "Dictatorial",
     "Monarchy"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "The government is parliamentary: the executive is drawn from and answerable to the legislature.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p50",
-   "source": "practice-document",
    "question": "Democracy means government",
    "options": [
     "By the people",
@@ -602,11 +702,13 @@
     "Of the people",
     "All the above"
    ],
-   "answer": 3
+   "answer": 3,
+   "explanation": "Democracy is government of, by and for the people, so every description applies.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p51",
-   "source": "practice-document",
    "question": "Who is the current Chief Minister of Karnataka?",
    "options": [
     "D. K. Shivakumar",
@@ -615,11 +717,12 @@
     "B. S. Yediyurappa"
    ],
    "answer": 0,
-   "note": "Updated: D. K. Shivakumar took office in June 2026. The practice document marks Siddaramaiah."
+   "explanation": "Updated: D. K. Shivakumar took office in June 2026. The practice document marks Siddaramaiah.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p52",
-   "source": "practice-document",
    "question": "The primary source of the Indian Constitution is the",
    "options": [
     "Irish Constitution",
@@ -627,11 +730,13 @@
     "Constitution of USA",
     "None of the above"
    ],
-   "answer": 1
+   "answer": 1,
+   "explanation": "The course treats the British Constitution as the primary source, notably for the parliamentary system.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p53",
-   "source": "practice-document",
    "question": "The Council of Ministers is responsible to the",
    "options": [
     "President",
@@ -639,11 +744,13 @@
     "Lok Sabha",
     "Rajya Sabha"
    ],
-   "answer": 2
+   "answer": 2,
+   "explanation": "Article 75(3): the Council of Ministers is collectively responsible to the Lok Sabha.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p54",
-   "source": "practice-document",
    "question": "Who was the President of the Constituent Assembly?",
    "options": [
     "Pt. Jawaharlal Nehru",
@@ -651,11 +758,13 @@
     "Dr. B. R. Ambedkar",
     "Dr. Rajendra Prasad"
    ],
-   "answer": 3
+   "answer": 3,
+   "explanation": "Dr. Rajendra Prasad was elected permanent President of the Constituent Assembly.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p55",
-   "source": "practice-document",
    "question": "Which writ protects you from illegal arrest or detention?",
    "options": [
     "Prohibition",
@@ -663,11 +772,13 @@
     "Habeas Corpus",
     "None of the above"
    ],
-   "answer": 2
+   "answer": 2,
+   "explanation": "Habeas Corpus orders a detained person to be produced before the court.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p56",
-   "source": "practice-document",
    "question": "The bicameral legislative system was borrowed from",
    "options": [
     "USA",
@@ -675,11 +786,13 @@
     "Irish Constitution",
     "Switzerland"
    ],
-   "answer": 1
+   "answer": 1,
+   "explanation": "The two-house legislature follows the British model.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p57",
-   "source": "practice-document",
    "question": "Which Article is called the Heart and Soul of the Indian Constitution?",
    "options": [
     "17",
@@ -687,11 +800,13 @@
     "21A",
     "51"
    ],
-   "answer": 1
+   "answer": 1,
+   "explanation": "Dr. Ambedkar called Article 32 the heart and soul because it enforces the other rights.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p58",
-   "source": "practice-document",
    "question": "The Council of States in India is generally known as",
    "options": [
     "Lok Sabha",
@@ -699,11 +814,13 @@
     "Parliament",
     "Ad hoc Committee"
    ],
-   "answer": 1
+   "answer": 1,
+   "explanation": "The Council of States is the Rajya Sabha.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p59",
-   "source": "practice-document",
    "question": "The Chairman of the Planning Commission was the",
    "options": [
     "Prime Minister",
@@ -712,11 +829,12 @@
     "Governor of RBI"
    ],
    "answer": 0,
-   "note": "The Planning Commission was replaced by NITI Aayog in 2015."
+   "explanation": "The Planning Commission was replaced by NITI Aayog in 2015.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p60",
-   "source": "practice-document",
    "question": "The President nominates _____ members to Rajya Sabha",
    "options": [
     "10",
@@ -724,11 +842,13 @@
     "2",
     "250"
    ],
-   "answer": 1
+   "answer": 1,
+   "explanation": "The President nominates 12 members with expertise in literature, science, art and social service.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p61",
-   "source": "practice-document",
    "question": "_____ is the nominal executive at the State level",
    "options": [
     "Chief Minister",
@@ -736,11 +856,13 @@
     "State Home Minister",
     "Prime Minister"
    ],
-   "answer": 1
+   "answer": 1,
+   "explanation": "The Governor is the nominal head of a State; the Chief Minister holds real power.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p62",
-   "source": "practice-document",
    "question": "Who chooses the Speaker of Lok Sabha?",
    "options": [
     "House of the People",
@@ -748,11 +870,13 @@
     "Council of States",
     "Election Commission"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "The members of the Lok Sabha elect their Speaker (Art. 93).",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p63",
-   "source": "practice-document",
    "question": "The power of Judicial Review of the Supreme Court is given by the",
    "options": [
     "President",
@@ -760,11 +884,13 @@
     "Constitution",
     "Chief Justice of India"
    ],
-   "answer": 2
+   "answer": 2,
+   "explanation": "Judicial review comes from the Constitution itself, through Articles 13, 32 and others.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p64",
-   "source": "practice-document",
    "question": "What is the tenure of the President of India?",
    "options": [
     "2 years",
@@ -772,11 +898,13 @@
     "4 years",
     "5 years"
    ],
-   "answer": 3
+   "answer": 3,
+   "explanation": "The President holds office for 5 years (Art. 56).",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p65",
-   "source": "practice-document",
    "question": "Who can declare Emergency in the country?",
    "options": [
     "Defence Minister",
@@ -784,11 +912,13 @@
     "Prime Minister",
     "President"
    ],
-   "answer": 3
+   "answer": 3,
+   "explanation": "The President proclaims an Emergency (Articles 352, 356 and 360).",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p66",
-   "source": "practice-document",
    "question": "The Constitution of India was drafted by the",
    "options": [
     "Constituent Assembly",
@@ -796,11 +926,13 @@
     "Lok Sabha",
     "Rajya Sabha"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "The Constituent Assembly drafted the Constitution.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p67",
-   "source": "practice-document",
    "question": "Who was the Chairman of the Drafting Committee of the Indian Constitution?",
    "options": [
     "Rajendra Prasad",
@@ -808,11 +940,13 @@
     "Tej Bahadur Sapru",
     "B. R. Ambedkar"
    ],
-   "answer": 3
+   "answer": 3,
+   "explanation": "Dr. B. R. Ambedkar chaired the Drafting Committee.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p68",
-   "source": "practice-document",
    "question": "The Indian Constitution was inaugurated on",
    "options": [
     "15th Aug 1947",
@@ -820,11 +954,13 @@
     "26th Jan 1950",
     "30th Jan 1950"
    ],
-   "answer": 2
+   "answer": 2,
+   "explanation": "The Constitution came into force on 26 January 1950.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p69",
-   "source": "practice-document",
    "question": "A constitution is",
    "options": [
     "A set of ordinary laws",
@@ -832,11 +968,13 @@
     "A set of official laws",
     "The basic structure defining the powers of the state and the rights and duties of the citizens"
    ],
-   "answer": 3
+   "answer": 3,
+   "explanation": "A constitution sets out the powers of the state and the rights and duties of citizens.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p70",
-   "source": "practice-document",
    "question": "Which of the following is correct regarding the Indian Constitution?",
    "options": [
     "It is completely based on the British Constitution",
@@ -844,11 +982,13 @@
     "It is made only on the Government of India Act, 1935",
     "It is a mixture of several Constitutions"
    ],
-   "answer": 3
+   "answer": 3,
+   "explanation": "India's Constitution draws on several others, including British, American and Irish.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p71",
-   "source": "practice-document",
    "question": "Expand PIL",
    "options": [
     "Private Interest Legislation",
@@ -856,11 +996,13 @@
     "Premier Indian League",
     "Premier International League"
    ],
-   "answer": 1
+   "answer": 1,
+   "explanation": "PIL stands for Public Interest Litigation.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p72",
-   "source": "practice-document",
    "question": "The members of the Constituent Assembly were",
    "options": [
     "Elected by Provincial Assemblies",
@@ -868,11 +1010,13 @@
     "Nominated by Chief Commissioners' Provinces",
     "All the above"
    ],
-   "answer": 3
+   "answer": 3,
+   "explanation": "Every description listed applies to the Assembly's members.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p73",
-   "source": "practice-document",
    "question": "Who acted as the Provisional President of the Constituent Assembly?",
    "options": [
     "Rajendra Prasad",
@@ -880,11 +1024,13 @@
     "Sachchidananda Sinha",
     "Sardar Vallabhbhai Patel"
    ],
-   "answer": 2
+   "answer": 2,
+   "explanation": "Sachchidananda Sinha, the oldest member, presided at the first meeting on 9 December 1946.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p74",
-   "source": "practice-document",
    "question": "The Constitution of India is",
    "options": [
     "Rigid",
@@ -892,11 +1038,13 @@
     "Partly rigid and partly flexible",
     "None of the above"
    ],
-   "answer": 2
+   "answer": 2,
+   "explanation": "Some parts need a special majority and State ratification, others only a simple majority.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p75",
-   "source": "practice-document",
    "question": "January 26th was selected for the inauguration of the Constitution because",
    "options": [
     "Quit India Movement was announced",
@@ -904,11 +1052,13 @@
     "The Constituent Assembly was established on it",
     "None of the above"
    ],
-   "answer": 1
+   "answer": 1,
+   "explanation": "26 January 1930 had been observed as Purna Swaraj (Independence) Day.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p76",
-   "source": "practice-document",
    "question": "The word 'WE' in the Preamble refers to the",
    "options": [
     "Citizens of India",
@@ -916,11 +1066,13 @@
     "All adult people in India",
     "All people above 25 years"
    ],
-   "answer": 1
+   "answer": 1,
+   "explanation": "The Preamble begins 'We, the people of India': authority comes from the people.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p77",
-   "source": "practice-document",
    "question": "By which Fundamental Right are other Fundamental Rights protected?",
    "options": [
     "Right to Constitutional Remedies",
@@ -928,11 +1080,13 @@
     "Right to freedom",
     "Right to equality"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "Article 32 lets citizens go to the Supreme Court to enforce the other rights.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p78",
-   "source": "practice-document",
    "question": "Which of the following is not a Fundamental Right?",
    "options": [
     "Right to speak",
@@ -940,11 +1094,13 @@
     "Right to carry out religious rituals",
     "Right to equality"
    ],
-   "answer": 1
+   "answer": 1,
+   "explanation": "There is no Fundamental Right to strike.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p79",
-   "source": "practice-document",
    "question": "Writs can be issued for the enforcement of Fundamental Rights by the",
    "options": [
     "Supreme Court",
@@ -952,11 +1108,13 @@
     "Parliament",
     "Both (a) and (b)"
    ],
-   "answer": 3
+   "answer": 3,
+   "explanation": "Both the Supreme Court (Art. 32) and High Courts (Art. 226) can issue writs.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "p80",
-   "source": "practice-document",
    "question": "The Constitution of India was adopted by the",
    "options": [
     "Parliament of India",
@@ -964,9 +1122,13 @@
     "Governor General",
     "British Parliament"
    ],
-   "answer": 1
+   "answer": 1,
+   "explanation": "The Constituent Assembly adopted the Constitution on 26 November 1949.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y1",
    "question": "The need for cyber laws primarily arose due to",
    "options": [
     "Increase in online transactions",
@@ -975,10 +1137,12 @@
     "Decrease in computer use"
    ],
    "answer": 0,
-   "id": "y1",
-   "source": "practice-document"
+   "explanation": "Growing online transactions created legal needs that older laws did not cover.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y2",
    "question": "Cyber law deals with",
    "options": [
     "Crimes committed offline",
@@ -987,10 +1151,12 @@
     "Medical negligence"
    ],
    "answer": 1,
-   "id": "y2",
-   "source": "practice-document"
+   "explanation": "Cyber law governs legal issues involving computers, networks and online activity.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y3",
    "question": "The first country to enact cyber laws was",
    "options": [
     "India",
@@ -999,10 +1165,12 @@
     "Germany"
    ],
    "answer": 1,
-   "id": "y3",
-   "source": "practice-document"
+   "explanation": "The United States passed early computer crime laws, such as the Computer Fraud and Abuse Act.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y4",
    "question": "Cyber law in India is governed mainly through",
    "options": [
     "Indian Penal Code",
@@ -1011,10 +1179,12 @@
     "CrPC"
    ],
    "answer": 1,
-   "id": "y4",
-   "source": "practice-document"
+   "explanation": "The Information Technology Act, 2000 is India's main cyber law.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y5",
    "question": "Cyber laws are important for",
    "options": [
     "Regulating physical markets",
@@ -1023,10 +1193,12 @@
     "Filing income tax returns"
    ],
    "answer": 2,
-   "id": "y5",
-   "source": "practice-document"
+   "explanation": "Legal protection makes digital transactions safer and more trustworthy.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y6",
    "question": "Self-regulation refers to",
    "options": [
     "Government controlling the internet",
@@ -1035,10 +1207,12 @@
     "Police monitoring online content"
    ],
    "answer": 2,
-   "id": "y6",
-   "source": "practice-document"
+   "explanation": "In self-regulation, platforms make and enforce their own rules.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y7",
    "question": "Co-regulation involves regulation by",
    "options": [
     "Only courts",
@@ -1047,10 +1221,12 @@
     "Only users"
    ],
    "answer": 1,
-   "id": "y7",
-   "source": "practice-document"
+   "explanation": "Co-regulation shares the job between industry and government.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y8",
    "question": "Government regulation of the internet focuses on",
    "options": [
     "Website design",
@@ -1059,10 +1235,12 @@
     "Online gaming"
    ],
    "answer": 1,
-   "id": "y8",
-   "source": "practice-document"
+   "explanation": "Government regulation mainly protects cyber security and public order.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y9",
    "question": "ICANN is responsible for",
    "options": [
     "Internet taxation",
@@ -1071,10 +1249,12 @@
     "Software licensing"
    ],
    "answer": 1,
-   "id": "y9",
-   "source": "practice-document"
+   "explanation": "ICANN coordinates the Domain Name System and IP address allocation.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y10",
    "question": "Net governance policies are coordinated internationally by",
    "options": [
     "G-20",
@@ -1083,10 +1263,12 @@
     "WTO"
    ],
    "answer": 2,
-   "id": "y10",
-   "source": "practice-document"
+   "explanation": "The ITU is the UN agency for information and communication technologies.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y11",
    "question": "Simple-unstructured cyber terror capability involves",
    "options": [
     "Highly trained professionals",
@@ -1095,10 +1277,12 @@
     "Government-level expertise"
    ],
    "answer": 1,
-   "id": "y11",
-   "source": "practice-document"
+   "explanation": "The simple-unstructured level uses basic skills and ready-made tools.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y12",
    "question": "Advanced-structured capability refers to",
    "options": [
     "Beginners",
@@ -1107,10 +1291,12 @@
     "Unskilled agents"
    ],
    "answer": 1,
-   "id": "y12",
-   "source": "practice-document"
+   "explanation": "The advanced-structured level can plan and run more complex, coordinated attacks.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y13",
    "question": "Integrated capability includes",
    "options": [
     "No digital tools",
@@ -1119,10 +1305,12 @@
     "Data entry activities"
    ],
    "answer": 1,
-   "id": "y13",
-   "source": "practice-document"
+   "explanation": "The integrated level is the highest, associated with state-sponsored operations.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y14",
    "question": "Cyber terrorism aims at",
    "options": [
     "Encouraging online banking",
@@ -1131,10 +1319,12 @@
     "Safe internet browsing"
    ],
    "answer": 1,
-   "id": "y14",
-   "source": "practice-document"
+   "explanation": "Cyber terrorism aims to cause fear, panic or serious disruption.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y15",
    "question": "Defacing government websites as a political threat is an example of",
    "options": [
     "Net neutrality",
@@ -1143,10 +1333,12 @@
     "Digital literacy"
    ],
    "answer": 1,
-   "id": "y15",
-   "source": "practice-document"
+   "explanation": "Attacking government websites to make a political threat is treated as cyber terrorism.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y16",
    "question": "Net neutrality ensures",
    "options": [
     "Differential pricing of data",
@@ -1155,10 +1347,12 @@
     "Unequal bandwidth"
    ],
    "answer": 1,
-   "id": "y16",
-   "source": "practice-document"
+   "explanation": "Net neutrality means providers treat all internet traffic equally.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y17",
    "question": "Violating net neutrality includes",
    "options": [
     "Allowing free browsing",
@@ -1167,10 +1361,12 @@
     "Public Wi-Fi service"
    ],
    "answer": 1,
-   "id": "y17",
-   "source": "practice-document"
+   "explanation": "Giving some sites priority breaks equal treatment of traffic.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y18",
    "question": "TRAI is responsible for",
    "options": [
     "Enforcing net neutrality in India",
@@ -1179,10 +1375,12 @@
     "Banking fraud detection"
    ],
    "answer": 0,
-   "id": "y18",
-   "source": "practice-document"
+   "explanation": "TRAI barred discriminatory data tariffs in 2016, protecting net neutrality.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y19",
    "question": "“Zero-rating” is related to",
    "options": [
     "Protecting user privacy",
@@ -1191,10 +1389,12 @@
     "Child safety online"
    ],
    "answer": 1,
-   "id": "y19",
-   "source": "practice-document"
+   "explanation": "Zero-rating lets chosen apps be used without counting against the data limit.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y20",
    "question": "Net neutrality protects",
    "options": [
     "Government restrictions",
@@ -1203,10 +1403,12 @@
     "Paid prioritisation"
    ],
    "answer": 2,
-   "id": "y20",
-   "source": "practice-document"
+   "explanation": "Net neutrality protects the user's right to an open internet.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y21",
    "question": "Phishing mainly targets",
    "options": [
     "Physical property",
@@ -1215,10 +1417,12 @@
     "Weather data"
    ],
    "answer": 1,
-   "id": "y21",
-   "source": "practice-document"
+   "explanation": "Phishing tricks people into giving up passwords, card details and other personal data.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y22",
    "question": "Identity theft involves stealing",
    "options": [
     "Vehicles",
@@ -1227,10 +1431,12 @@
     "Real estate"
    ],
    "answer": 1,
-   "id": "y22",
-   "source": "practice-document"
+   "explanation": "Identity theft is the misuse of another person's identifying data.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y23",
    "question": "DDoS attack means",
    "options": [
     "Disabling personal accounts",
@@ -1239,10 +1445,12 @@
     "Creating a backup"
    ],
    "answer": 1,
-   "id": "y23",
-   "source": "practice-document"
+   "explanation": "A DDoS attack floods a system from many sources so real users cannot reach it.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y24",
    "question": "Cyber stalking is directed at",
    "options": [
     "Buildings",
@@ -1251,10 +1459,12 @@
     "Parks"
    ],
    "answer": 1,
-   "id": "y24",
-   "source": "practice-document"
+   "explanation": "Cyber stalking is repeated online harassment or monitoring of a person.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y25",
    "question": "Ransomware is a type of",
    "options": [
     "Physical crime",
@@ -1263,10 +1473,12 @@
     "Online shopping method"
    ],
    "answer": 1,
-   "id": "y25",
-   "source": "practice-document"
+   "explanation": "Ransomware locks or encrypts data and demands payment.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y26",
    "question": "Cyber extortion includes",
    "options": [
     "Legal penalties",
@@ -1275,10 +1487,12 @@
     "Posting photographs"
    ],
    "answer": 1,
-   "id": "y26",
-   "source": "practice-document"
+   "explanation": "Cyber extortion uses threats, such as leaking data, to demand money.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y27",
    "question": "Data breaches involve",
    "options": [
     "Furniture damage",
@@ -1287,10 +1501,12 @@
     "Tax collection"
    ],
    "answer": 1,
-   "id": "y27",
-   "source": "practice-document"
+   "explanation": "A data breach is access to data without permission.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y28",
    "question": "Child pornography online is punishable under",
    "options": [
     "IT Act",
@@ -1299,10 +1515,12 @@
     "Consumer Act"
    ],
    "answer": 0,
-   "id": "y28",
-   "source": "practice-document"
+   "explanation": "Section 67B of the IT Act punishes child sexual abuse material online.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y29",
    "question": "Cyber grooming targets",
    "options": [
     "Children",
@@ -1311,10 +1529,12 @@
     "Factories"
    ],
    "answer": 0,
-   "id": "y29",
-   "source": "practice-document"
+   "explanation": "Grooming is building trust with a child online in order to exploit them.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y30",
    "question": "Online defamation falls under",
    "options": [
     "Criminal law",
@@ -1323,10 +1543,12 @@
     "Labour law"
    ],
    "answer": 0,
-   "id": "y30",
-   "source": "practice-document"
+   "explanation": "Defamation can be prosecuted as a criminal offence, online or offline.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y31",
    "question": "Cyber law in India was enacted in",
    "options": [
     "1995",
@@ -1335,10 +1557,12 @@
     "2018"
    ],
    "answer": 1,
-   "id": "y31",
-   "source": "practice-document"
+   "explanation": "The IT Act was enacted in 2000.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y32",
    "question": "The nodal agency for cybersecurity in India is",
    "options": [
     "CERT-In",
@@ -1347,10 +1571,12 @@
     "NITI Aayog"
    ],
    "answer": 0,
-   "id": "y32",
-   "source": "practice-document"
+   "explanation": "CERT-In is the national agency for incident response under Section 70B.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y33",
    "question": "The IT Act 2008 amendment strengthened",
    "options": [
     "Food safety",
@@ -1359,10 +1585,12 @@
     "GST rules"
    ],
    "answer": 1,
-   "id": "y33",
-   "source": "practice-document"
+   "explanation": "The 2008 amendment added stronger security and data protection provisions.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y34",
    "question": "Section 66A of IT Act was struck down due to",
    "options": [
     "Economic reasons",
@@ -1371,10 +1599,12 @@
     "Environmental concerns"
    ],
    "answer": 1,
-   "id": "y34",
-   "source": "practice-document"
+   "explanation": "Shreya Singhal v. Union of India (2015) struck down 66A for violating free speech.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y35",
    "question": "The latest cyber security policies focus on",
    "options": [
     "Employment",
@@ -1383,10 +1613,12 @@
     "Agriculture"
    ],
    "answer": 1,
-   "id": "y35",
-   "source": "practice-document"
+   "explanation": "Recent policy stresses security and the ability to recover from attacks.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y36",
    "question": "Section 43 deals with",
    "options": [
     "Theft of computers",
@@ -1395,10 +1627,12 @@
     "Marriage disputes"
    ],
    "answer": 1,
-   "id": "y36",
-   "source": "practice-document"
+   "explanation": "Section 43 imposes liability for unauthorised access to or damage of computer systems.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y37",
    "question": "Section 66C deals with",
    "options": [
     "Cyber terrorism",
@@ -1407,10 +1641,12 @@
     "Business laws"
    ],
    "answer": 1,
-   "id": "y37",
-   "source": "practice-document"
+   "explanation": "Section 66C punishes identity theft.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y38",
    "question": "Section 66F deals with",
    "options": [
     "Data entry",
@@ -1419,10 +1655,12 @@
     "Traffic rules"
    ],
    "answer": 1,
-   "id": "y38",
-   "source": "practice-document"
+   "explanation": "Section 66F defines and punishes cyber terrorism.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y39",
    "question": "Section 67 deals with publishing",
    "options": [
     "GST information",
@@ -1431,10 +1669,12 @@
     "Weather reports"
    ],
    "answer": 1,
-   "id": "y39",
-   "source": "practice-document"
+   "explanation": "Section 67 punishes publishing obscene material electronically.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y40",
    "question": "Section 69 empowers authorities to",
    "options": [
     "Buy domain names",
@@ -1443,10 +1683,12 @@
     "Collect taxes"
    ],
    "answer": 1,
-   "id": "y40",
-   "source": "practice-document"
+   "explanation": "Section 69 allows interception, monitoring and decryption on specified grounds.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y41",
    "question": "Section 65 deals with",
    "options": [
     "Tampering with computer source code",
@@ -1455,10 +1697,12 @@
     "Banking law"
    ],
    "answer": 0,
-   "id": "y41",
-   "source": "practice-document"
+   "explanation": "Section 65 punishes tampering with computer source code.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y42",
    "question": "Section 66E deals with",
    "options": [
     "Privacy violation",
@@ -1467,10 +1711,12 @@
     "Water pollution"
    ],
    "answer": 0,
-   "id": "y42",
-   "source": "practice-document"
+   "explanation": "Section 66E punishes capturing or sharing private images without consent.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y43",
    "question": "Punishment for hacking falls under",
    "options": [
     "Section 379",
@@ -1479,10 +1725,12 @@
     "Section 17"
    ],
    "answer": 1,
-   "id": "y43",
-   "source": "practice-document"
+   "explanation": "Section 66 covers computer-related offences done dishonestly or fraudulently, including hacking.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y44",
    "question": "Section 46 deals with",
    "options": [
     "Power to adjudicate (adjudicating officers)",
@@ -1491,11 +1739,12 @@
     "Medical consent"
    ],
    "answer": 0,
-   "id": "y44",
-   "source": "practice-document",
-   "note": "Corrected: Section 46 is the power to adjudicate. The practice document says appellate tribunal powers."
+   "explanation": "Corrected: Section 46 is the power to adjudicate. The practice document says appellate tribunal powers.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y45",
    "question": "Section 48 relates to",
    "options": [
     "The Appellate Tribunal",
@@ -1504,11 +1753,12 @@
     "Land registration"
    ],
    "answer": 0,
-   "id": "y45",
-   "source": "practice-document",
-   "note": "Corrected: Section 48 concerns the Appellate Tribunal (TDSAT since 2017). The practice document says adjudicating officers."
+   "explanation": "Corrected: Section 48 concerns the Appellate Tribunal (TDSAT since 2017). The practice document says adjudicating officers.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y46",
    "question": "Internet censorship refers to",
    "options": [
     "Free access to all sites",
@@ -1517,10 +1767,12 @@
     "Domain selling"
    ],
    "answer": 2,
-   "id": "y46",
-   "source": "practice-document"
+   "explanation": "Censorship means restricting or blocking access to online content.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y47",
    "question": "Government can block websites under",
    "options": [
     "Section 69A",
@@ -1529,10 +1781,12 @@
     "Section 2B"
    ],
    "answer": 0,
-   "id": "y47",
-   "source": "practice-document"
+   "explanation": "Section 69A lets the government block public access to information online.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y48",
    "question": "The purpose of censorship is to",
    "options": [
     "Promote illegal content",
@@ -1541,10 +1795,12 @@
     "Lower internet bills"
    ],
    "answer": 1,
-   "id": "y48",
-   "source": "practice-document"
+   "explanation": "Blocking is justified on grounds such as national security and public order.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y49",
    "question": "Examples of censored content include",
    "options": [
     "Exam results",
@@ -1553,10 +1809,12 @@
     "Cooking recipes"
    ],
    "answer": 1,
-   "id": "y49",
-   "source": "practice-document"
+   "explanation": "Terrorist propaganda is a common target of blocking.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y50",
    "question": "Over-censorship may negatively impact",
    "options": [
     "Freedom of speech",
@@ -1565,10 +1823,12 @@
     "Pollution control"
    ],
    "answer": 0,
-   "id": "y50",
-   "source": "practice-document"
+   "explanation": "Excessive blocking restricts lawful expression.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y51",
    "question": "The premier investigation agency for cyber crimes in India",
    "options": [
     "NCB",
@@ -1577,10 +1837,12 @@
     "FSSAI"
    ],
    "answer": 1,
-   "id": "y51",
-   "source": "practice-document"
+   "explanation": "The CBI is the central agency that investigates major cyber crimes.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y52",
    "question": "The Indian Cyber Crime Coordination Centre (I4C) works under",
    "options": [
     "Ministry of Home Affairs",
@@ -1589,10 +1851,12 @@
     "Ministry of Railways"
    ],
    "answer": 0,
-   "id": "y52",
-   "source": "practice-document"
+   "explanation": "I4C works under the Ministry of Home Affairs.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y53",
    "question": "State cyber cells function under",
    "options": [
     "State Police Departments",
@@ -1601,10 +1865,12 @@
     "Private companies"
    ],
    "answer": 0,
-   "id": "y53",
-   "source": "practice-document"
+   "explanation": "Cyber cells are part of the State police.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y54",
    "question": "CERT-In responds to",
    "options": [
     "Cyber security incidents",
@@ -1613,10 +1879,12 @@
     "Weather changes"
    ],
    "answer": 0,
-   "id": "y54",
-   "source": "practice-document"
+   "explanation": "CERT-In handles and responds to cyber security incidents.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y55",
    "question": "Cyber Forensic Labs help in",
    "options": [
     "Website development",
@@ -1625,10 +1893,12 @@
     "Building roads"
    ],
    "answer": 1,
-   "id": "y55",
-   "source": "practice-document"
+   "explanation": "Forensic labs recover and analyse digital evidence.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y56",
    "question": "NCIIPC protects",
    "options": [
     "National payment systems",
@@ -1637,10 +1907,12 @@
     "School records"
    ],
    "answer": 1,
-   "id": "y56",
-   "source": "practice-document"
+   "explanation": "NCIIPC protects critical information infrastructure under Section 70A.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y57",
    "question": "Interpol handles",
    "options": [
     "Local cyber issues",
@@ -1649,10 +1921,12 @@
     "Public buses"
    ],
    "answer": 1,
-   "id": "y57",
-   "source": "practice-document"
+   "explanation": "Interpol helps police in different countries cooperate.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y58",
    "question": "Cybercrime reporting portal is",
    "options": [
     "www.cybercrime.gov.in",
@@ -1661,10 +1935,12 @@
     "www.education.gov.in"
    ],
    "answer": 0,
-   "id": "y58",
-   "source": "practice-document"
+   "explanation": "The National Cyber Crime Reporting Portal is cybercrime.gov.in.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y59",
    "question": "CERT-In is part of",
    "options": [
     "Ministry of Electronics and IT",
@@ -1673,10 +1949,12 @@
     "Ministry of Science"
    ],
    "answer": 0,
-   "id": "y59",
-   "source": "practice-document"
+   "explanation": "CERT-In functions under the Ministry of Electronics and Information Technology.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y60",
    "question": "The purpose of cyber patrolling is to",
    "options": [
     "Encourage sales",
@@ -1685,10 +1963,12 @@
     "Promote tourism"
    ],
    "answer": 1,
-   "id": "y60",
-   "source": "practice-document"
+   "explanation": "Cyber patrolling watches online spaces to spot threats early.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y61",
    "question": "Botnets consist of",
    "options": [
     "Automated networks of infected computers",
@@ -1697,10 +1977,12 @@
     "Road networks"
    ],
    "answer": 0,
-   "id": "y61",
-   "source": "practice-document"
+   "explanation": "A botnet is a network of infected machines controlled remotely.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y62",
    "question": "Social engineering relies on",
    "options": [
     "Technical hacking",
@@ -1709,10 +1991,12 @@
     "Road construction"
    ],
    "answer": 1,
-   "id": "y62",
-   "source": "practice-document"
+   "explanation": "Social engineering manipulates people rather than breaking technology.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y63",
    "question": "Firewall acts as",
    "options": [
     "Physical wall",
@@ -1721,10 +2005,12 @@
     "Security filter for network traffic"
    ],
    "answer": 3,
-   "id": "y63",
-   "source": "practice-document"
+   "explanation": "A firewall filters incoming and outgoing network traffic.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y64",
    "question": "Encryption aims at",
    "options": [
     "Making data unreadable to unauthorized persons",
@@ -1733,10 +2019,12 @@
     "Creating websites"
    ],
    "answer": 0,
-   "id": "y64",
-   "source": "practice-document"
+   "explanation": "Encryption makes data unreadable without the key.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y65",
    "question": "Cyber hygiene refers to",
    "options": [
     "Brushing teeth",
@@ -1745,10 +2033,12 @@
     "Swimming"
    ],
    "answer": 1,
-   "id": "y65",
-   "source": "practice-document"
+   "explanation": "Cyber hygiene means everyday safe online habits.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y66",
    "question": "Two-factor authentication enhances",
    "options": [
     "Farming",
@@ -1757,10 +2047,12 @@
     "Mining"
    ],
    "answer": 1,
-   "id": "y66",
-   "source": "practice-document"
+   "explanation": "A second factor protects the account even if the password leaks.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y67",
    "question": "VPN helps in",
    "options": [
     "Hiding IP and encrypting connection",
@@ -1769,10 +2061,12 @@
     "Opening files"
    ],
    "answer": 0,
-   "id": "y67",
-   "source": "practice-document"
+   "explanation": "A VPN encrypts the connection and hides your IP address from sites.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y68",
    "question": "Spyware is used to",
    "options": [
     "Monitor user activity secretly",
@@ -1781,10 +2075,12 @@
     "Track exercise"
    ],
    "answer": 0,
-   "id": "y68",
-   "source": "practice-document"
+   "explanation": "Spyware secretly watches what a user does.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y69",
    "question": "A strong password includes",
    "options": [
     "Only letters",
@@ -1793,10 +2089,12 @@
     "Only name"
    ],
    "answer": 1,
-   "id": "y69",
-   "source": "practice-document"
+   "explanation": "Mixing letters, numbers and symbols makes a password harder to guess.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
+   "id": "y70",
    "question": "Digital signature ensures",
    "options": [
     "Identity verification and authentication",
@@ -1805,12 +2103,12 @@
     "Noise control"
    ],
    "answer": 0,
-   "id": "y70",
-   "source": "practice-document"
+   "explanation": "A digital signature verifies the signer and that the content is unchanged.",
+   "explanationOrigin": "ai",
+   "origin": "Course practice document"
   },
   {
    "id": "s1",
-   "source": "slides",
    "question": "Which organ of government is the law-making body?",
    "options": [
     "Legislature",
@@ -1818,11 +2116,13 @@
     "Judiciary",
     "Bureaucracy"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "The Legislature makes laws.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s2",
-   "source": "slides",
    "question": "Which organ of government implements the law?",
    "options": [
     "Legislature",
@@ -1830,11 +2130,13 @@
     "Judiciary",
     "Election Commission"
    ],
-   "answer": 1
+   "answer": 1,
+   "explanation": "The Executive carries out laws.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s3",
-   "source": "slides",
    "question": "Which are the four essential elements of a State?",
    "options": [
     "Population, Territory, Government, Sovereignty",
@@ -1842,11 +2144,13 @@
     "Territory, Language, Religion, Government",
     "People, Parliament, Police, Courts"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "A State needs population, territory, government and sovereignty.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s4",
-   "source": "slides",
    "question": "The supreme power of a State to make and enforce laws within its territory is called",
    "options": [
     "Internal sovereignty",
@@ -1854,11 +2158,13 @@
     "Judicial review",
     "Federalism"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "Internal sovereignty is supreme authority within the territory.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s5",
-   "source": "slides",
    "question": "A State's freedom from foreign control is called",
    "options": [
     "Internal sovereignty",
@@ -1866,11 +2172,13 @@
     "Republicanism",
     "Secularism"
    ],
-   "answer": 1
+   "answer": 1,
+   "explanation": "External sovereignty is freedom from foreign control.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s6",
-   "source": "slides",
    "question": "For administrative convenience, British India was first divided into which three provinces?",
    "options": [
     "West Bengal, Madras and Mumbai",
@@ -1878,11 +2186,13 @@
     "Delhi, Madras and Mysore",
     "Bihar, Orissa and Mumbai"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "The course material names West Bengal, Madras and Mumbai.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s7",
-   "source": "slides",
    "question": "Decentralisation of administration slowly began after which event?",
    "options": [
     "Sepoy Mutiny of 1857",
@@ -1890,11 +2200,13 @@
     "Jallianwala Bagh massacre",
     "Quit India Movement"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "Decentralisation began slowly after the 1857 uprising.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s8",
-   "source": "slides",
    "question": "The Simon Commission was sent to India in",
    "options": [
     "1919",
@@ -1902,11 +2214,13 @@
     "1935",
     "1946"
    ],
-   "answer": 1
+   "answer": 1,
+   "explanation": "The Simon Commission was sent in 1927 and was widely boycotted.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s9",
-   "source": "slides",
    "question": "Which Secretary of State asked Indian leaders to prepare a constitution acceptable to all parties?",
    "options": [
     "Lord Birkenhead",
@@ -1914,11 +2228,13 @@
     "Sir Stafford Cripps",
     "Lord Mountbatten"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "Lord Birkenhead, Secretary of State for India, issued the challenge.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s10",
-   "source": "slides",
    "question": "The Nehru Committee was headed by",
    "options": [
     "Pt. Motilal Nehru",
@@ -1926,11 +2242,13 @@
     "Surendranath Banerjee",
     "Dr. B. R. Ambedkar"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "Motilal Nehru headed the committee.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s11",
-   "source": "slides",
    "question": "Which is termed the \"Blueprint of the present Constitution\"?",
    "options": [
     "Nehru Report",
@@ -1938,11 +2256,13 @@
     "Cripps Proposal",
     "Objectives Resolution"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "The Nehru Report anticipated many features of the present Constitution.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s12",
-   "source": "slides",
    "question": "The Nehru Report recommended which legislature for the Provinces?",
    "options": [
     "Unicameral",
@@ -1950,11 +2270,13 @@
     "Tricameral",
     "No legislature"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "It proposed two houses at the Centre and one in the Provinces.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s13",
-   "source": "slides",
    "question": "Which Act provided for provincial autonomy?",
    "options": [
     "Government of India Act, 1935",
@@ -1962,11 +2284,13 @@
     "Indian Independence Act, 1947",
     "Indian Councils Act, 1909"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "The Government of India Act, 1935 introduced provincial autonomy.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s14",
-   "source": "slides",
    "question": "Which British Prime Minister promised to transfer power to Indians after World War II?",
    "options": [
     "Winston Churchill",
@@ -1974,11 +2298,13 @@
     "Neville Chamberlain",
     "Ramsay MacDonald"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "Churchill was Prime Minister during the war.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s15",
-   "source": "slides",
    "question": "The Cabinet Mission visited India in",
    "options": [
     "1942",
@@ -1986,11 +2312,13 @@
     "1946",
     "1947"
    ],
-   "answer": 2
+   "answer": 2,
+   "explanation": "The Cabinet Mission came to India in 1946.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s16",
-   "source": "slides",
    "question": "Who was NOT a member of the Cabinet Mission?",
    "options": [
     "A. V. Alexander",
@@ -1998,11 +2326,13 @@
     "Sir Stafford Cripps",
     "Lord Birkenhead"
    ],
-   "answer": 3
+   "answer": 3,
+   "explanation": "The Mission was Cripps, Pethick-Lawrence and A. V. Alexander.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s17",
-   "source": "slides",
    "question": "The Interim Government of September 1946 was led by",
    "options": [
     "Pt. Jawaharlal Nehru",
@@ -2010,11 +2340,13 @@
     "Dr. Rajendra Prasad",
     "Mahatma Gandhi"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "Jawaharlal Nehru led the Interim Government.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s18",
-   "source": "slides",
    "question": "How many members did the Constituent Assembly have when first formed?",
    "options": [
     "289",
@@ -2022,11 +2354,13 @@
     "389",
     "395"
    ],
-   "answer": 2
+   "answer": 2,
+   "explanation": "The Assembly was first constituted with 389 members.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s19",
-   "source": "slides",
    "question": "How many members of the original Constituent Assembly were from the native (princely) states?",
    "options": [
     "93",
@@ -2034,11 +2368,13 @@
     "4",
     "70"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "The princely states were allotted 93 seats.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s20",
-   "source": "slides",
    "question": "How many members remained in the Indian Constituent Assembly after Partition?",
    "options": [
     "299",
@@ -2047,11 +2383,12 @@
     "324"
    ],
    "answer": 0,
-   "note": "The slide says 289; the standard figure is 299."
+   "explanation": "The slide says 289; the standard figure is 299.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s21",
-   "source": "slides",
    "question": "Who presented the Objectives Resolution?",
    "options": [
     "Pt. Jawaharlal Nehru",
@@ -2059,11 +2396,13 @@
     "Dr. Rajendra Prasad",
     "K. M. Munshi"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "Nehru moved the Objectives Resolution in December 1946.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s22",
-   "source": "slides",
    "question": "The Objectives Resolution was adopted on",
    "options": [
     "22nd January 1947",
@@ -2071,11 +2410,13 @@
     "26th November 1949",
     "29th August 1947"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "The Assembly adopted it on 22 January 1947.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s23",
-   "source": "slides",
    "question": "The Drafting Committee was formed on",
    "options": [
     "29th August 1947",
@@ -2083,11 +2424,13 @@
     "26th November 1949",
     "21st February 1948"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "The Drafting Committee was formed on 29 August 1947.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s24",
-   "source": "slides",
    "question": "The first draft of the Constitution was submitted to the Constituent Assembly on",
    "options": [
     "21st February 1948",
@@ -2095,11 +2438,13 @@
     "29th August 1947",
     "26th November 1949"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "The first draft was submitted on 21 February 1948.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s25",
-   "source": "slides",
    "question": "How many Schedules did the Constitution have when it was adopted?",
    "options": [
     "8",
@@ -2107,11 +2452,13 @@
     "10",
     "22"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "The original Constitution had 8 Schedules.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s26",
-   "source": "slides",
    "question": "How many Schedules does the Constitution have now?",
    "options": [
     "8",
@@ -2119,11 +2466,13 @@
     "12",
     "22"
    ],
-   "answer": 2
+   "answer": 2,
+   "explanation": "Amendments have raised the Schedules to 12.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s27",
-   "source": "slides",
    "question": "Who described the Preamble as the \"political horoscope\" of the Constitution?",
    "options": [
     "K. M. Munshi",
@@ -2131,11 +2480,13 @@
     "Jawaharlal Nehru",
     "Alladi Krishnaswamy Ayyar"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "K. M. Munshi used this description.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s28",
-   "source": "slides",
    "question": "The words 'Socialist', 'Secular' and 'Integrity' were added on the recommendation of the",
    "options": [
     "Swaran Singh Committee",
@@ -2143,11 +2494,13 @@
     "Balwant Rai Mehta Committee",
     "Nehru Committee"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "The Swaran Singh Committee recommended the change made by the 42nd Amendment.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s29",
-   "source": "slides",
    "question": "Which term in the Preamble means the State recognises no official religion?",
    "options": [
     "Secular",
@@ -2155,11 +2508,13 @@
     "Socialist",
     "Republic"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "Secular means the State has no official religion.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s30",
-   "source": "slides",
    "question": "The term 'Republic' means that India has",
    "options": [
     "An elected head with power for a limited period",
@@ -2167,11 +2522,13 @@
     "No head of State",
     "A head nominated by Parliament for life"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "In a republic the head of State is elected for a fixed term.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s31",
-   "source": "slides",
    "question": "Abolition of forced labour and equitable distribution of wealth fall under which kind of justice?",
    "options": [
     "Social",
@@ -2179,11 +2536,13 @@
     "Political",
     "Legal"
    ],
-   "answer": 1
+   "answer": 1,
+   "explanation": "These aims concern economic justice.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s32",
-   "source": "slides",
    "question": "The ideal of a feeling of brotherhood is expressed by",
    "options": [
     "Fraternity",
@@ -2191,11 +2550,13 @@
     "Equality",
     "Justice"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "Fraternity means a sense of brotherhood among citizens.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s33",
-   "source": "slides",
    "question": "Which country is an example of a federal structure?",
    "options": [
     "USA",
@@ -2203,11 +2564,13 @@
     "Both a and b",
     "None of the above"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "The USA has separate federal and State governments.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s34",
-   "source": "slides",
    "question": "Fundamental Rights are contained in which Part of the Constitution?",
    "options": [
     "Part III",
@@ -2215,11 +2578,13 @@
     "Part IV-A",
     "Part XVIII"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "Fundamental Rights are in Part III.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s35",
-   "source": "slides",
    "question": "Directive Principles of State Policy are contained in Articles",
    "options": [
     "36 to 51",
@@ -2227,11 +2592,13 @@
     "51 to 60",
     "12 to 35"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "Directive Principles are Articles 36 to 51, in Part IV.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s36",
-   "source": "slides",
    "question": "In India, citizenship is",
    "options": [
     "Single",
@@ -2239,11 +2606,13 @@
     "Triple",
     "Optional"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "India has one citizenship for the whole country.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s37",
-   "source": "slides",
    "question": "Under Universal Adult Franchise, the minimum voting age in India is",
    "options": [
     "18",
@@ -2251,11 +2620,13 @@
     "25",
     "16"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "The voting age is 18, lowered from 21 by the 61st Amendment.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s38",
-   "source": "slides",
    "question": "National Emergency is dealt with under Article",
    "options": [
     "352",
@@ -2263,11 +2634,13 @@
     "360",
     "368"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "Article 352 covers National Emergency.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s39",
-   "source": "slides",
    "question": "Financial Emergency is dealt with under Article",
    "options": [
     "352",
@@ -2275,11 +2648,13 @@
     "360",
     "370"
    ],
-   "answer": 2
+   "answer": 2,
+   "explanation": "Article 360 covers Financial Emergency.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s40",
-   "source": "slides",
    "question": "Fundamental Rights in the Indian Constitution were borrowed from",
    "options": [
     "USA",
@@ -2287,11 +2662,13 @@
     "Ireland",
     "Canada"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "Fundamental Rights were inspired by the US Bill of Rights.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s41",
-   "source": "slides",
    "question": "The socialistic concept was borrowed from",
    "options": [
     "USSR",
@@ -2299,11 +2676,13 @@
     "England",
     "Australia"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "The socialist ideal was drawn from the USSR.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s42",
-   "source": "slides",
    "question": "The 106th Constitutional Amendment Act was passed in",
    "options": [
     "September 2023",
@@ -2311,11 +2690,13 @@
     "August 2019",
     "December 2022"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "The 106th Amendment was passed in September 2023.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s43",
-   "source": "slides",
    "question": "The Right to Property was removed from Fundamental Rights by which amendment?",
    "options": [
     "42nd",
@@ -2323,11 +2704,13 @@
     "86th",
     "106th"
    ],
-   "answer": 1
+   "answer": 1,
+   "explanation": "The 44th Amendment (1978) removed property from Fundamental Rights.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s44",
-   "source": "slides",
    "question": "Abolition of Untouchability is provided under Article",
    "options": [
     "14",
@@ -2335,11 +2718,13 @@
     "17",
     "18"
    ],
-   "answer": 2
+   "answer": 2,
+   "explanation": "Article 17 abolishes untouchability.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s45",
-   "source": "slides",
    "question": "Abolition of Titles is provided under Article",
    "options": [
     "16",
@@ -2347,11 +2732,13 @@
     "18",
     "19"
    ],
-   "answer": 2
+   "answer": 2,
+   "explanation": "Article 18 abolishes titles.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s46",
-   "source": "slides",
    "question": "Equality of opportunity in public employment is guaranteed by Article",
    "options": [
     "14",
@@ -2359,11 +2746,13 @@
     "16",
     "17"
    ],
-   "answer": 2
+   "answer": 2,
+   "explanation": "Article 16 guarantees equal opportunity in public employment.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s47",
-   "source": "slides",
    "question": "How many freedoms does Article 19 currently provide?",
    "options": [
     "Six",
@@ -2371,11 +2760,13 @@
     "Five",
     "Four"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "There are six; the property freedom was removed in 1978.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s48",
-   "source": "slides",
    "question": "Freedom of religion is covered by Articles",
    "options": [
     "19-22",
@@ -2383,11 +2774,13 @@
     "25-28",
     "29-30"
    ],
-   "answer": 2
+   "answer": 2,
+   "explanation": "Articles 25 to 28 cover freedom of religion.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s49",
-   "source": "slides",
    "question": "The right of minorities to establish educational institutions is under Article",
    "options": [
     "29",
@@ -2395,11 +2788,13 @@
     "31",
     "32"
    ],
-   "answer": 1
+   "answer": 1,
+   "explanation": "Article 30 protects minority educational institutions.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s50",
-   "source": "slides",
    "question": "High Courts can issue writs under Article",
    "options": [
     "32",
@@ -2407,11 +2802,13 @@
     "226",
     "368"
    ],
-   "answer": 2
+   "answer": 2,
+   "explanation": "Article 226 gives High Courts writ power.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s51",
-   "source": "slides",
    "question": "Which writ means \"We Order\" and directs a public authority to do its duty?",
    "options": [
     "Mandamus",
@@ -2419,11 +2816,13 @@
     "Quo Warranto",
     "Certiorari"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "Mandamus orders a public authority to perform its duty.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s52",
-   "source": "slides",
    "question": "Which writ is used against a person holding an office without lawful authority?",
    "options": [
     "Quo Warranto",
@@ -2431,11 +2830,13 @@
     "Habeas Corpus",
     "Prohibition"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "Quo Warranto asks by what authority a person holds an office.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s53",
-   "source": "slides",
    "question": "Which writ stops a lower court from proceeding with a case beyond its jurisdiction?",
    "options": [
     "Prohibition",
@@ -2443,11 +2844,13 @@
     "Mandamus",
     "Quo Warranto"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "Prohibition stops a lower court exceeding its jurisdiction.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s54",
-   "source": "slides",
    "question": "Through which writ does a superior court call for the records of a case from a lower court?",
    "options": [
     "Certiorari",
@@ -2455,11 +2858,13 @@
     "Mandamus",
     "Habeas Corpus"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "Certiorari calls up a case record from a lower court.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s55",
-   "source": "slides",
    "question": "The Latin term 'Habeas Corpus' means",
    "options": [
     "You may have the body",
@@ -2467,11 +2872,13 @@
     "By what authority",
     "To be certified"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "Habeas Corpus is Latin for 'you may have the body'.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s56",
-   "source": "slides",
    "question": "A detained person should be produced before the court within",
    "options": [
     "12 hours",
@@ -2479,11 +2886,13 @@
     "48 hours",
     "72 hours"
    ],
-   "answer": 1
+   "answer": 1,
+   "explanation": "Article 22 requires production before a magistrate within 24 hours.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s57",
-   "source": "slides",
    "question": "Article 21A was added by which Constitutional Amendment?",
    "options": [
     "86th",
@@ -2491,11 +2900,13 @@
     "44th",
     "106th"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "The 86th Amendment (2002) added Article 21A.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s58",
-   "source": "slides",
    "question": "The Right to Education covers children in the age group of",
    "options": [
     "6 to 14 years",
@@ -2503,11 +2914,13 @@
     "3 to 18 years",
     "6 to 18 years"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "Article 21A covers children aged 6 to 14.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s59",
-   "source": "slides",
    "question": "Fundamental Duties were added under which Article by the 42nd Amendment?",
    "options": [
     "51-A",
@@ -2515,11 +2928,13 @@
     "32",
     "48-A"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "The 42nd Amendment added Article 51-A.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   },
   {
    "id": "s60",
-   "source": "slides",
    "question": "Non-performance of Fundamental Duties is",
    "options": [
     "Not punishable by itself (non-justiciable)",
@@ -2527,13 +2942,18 @@
     "Punishable with imprisonment",
     "A ground to lose citizenship"
    ],
-   "answer": 0
+   "answer": 0,
+   "explanation": "Courts cannot directly enforce Fundamental Duties on their own.",
+   "explanationOrigin": "ai",
+   "origin": "Course slides"
   }
  ],
- "mocks": [
+ "quizzes": [
   {
-   "id": "mock-1",
+   "slug": "mock-1",
    "title": "SEE Mock 1",
+   "unit": null,
+   "status": "published",
    "items": [
     [
      "y17",
@@ -3439,8 +3859,10 @@
    ]
   },
   {
-   "id": "mock-2",
+   "slug": "mock-2",
    "title": "SEE Mock 2",
+   "unit": null,
+   "status": "published",
    "items": [
     [
      "p77",
@@ -4346,8 +4768,10 @@
    ]
   },
   {
-   "id": "mock-3",
+   "slug": "mock-3",
    "title": "SEE Mock 3",
+   "unit": null,
+   "status": "published",
    "items": [
     [
      "p32",
@@ -5252,8 +5676,10 @@
    ]
   },
   {
-   "id": "mock-4",
+   "slug": "mock-4",
    "title": "SEE Mock 4",
+   "unit": null,
+   "status": "published",
    "items": [
     [
      "s16",

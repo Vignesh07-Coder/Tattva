@@ -251,6 +251,14 @@ Related: [ARCHITECTURE.md](ARCHITECTURE.md) · [DATABASE.md](DATABASE.md) · [im
 
 `GET /api/v1/exams` (authenticated) returns `ListExamsResponse`: every exam with its syllabus lines in order, each with a computed `status` (`ready`, `partial`, `no_source`). An exam with no lines has no syllabus yet. Read-only.
 
+### Quizzes
+
+`GET /api/v1/quizzes` (authenticated) returns published quizzes with their subject. `GET /api/v1/quizzes/:quizId` returns one quiz's questions, answers and explanation origin. `GET /api/v1/exams` leaves out a subject that has quizzes but no syllabus.
+
+### Exam attempts
+
+`POST /api/v1/exam-attempts` (authenticated) takes `ExamAttemptRequest`: `attemptId` (client UUID), `quizId`, and `answers` (question id to chosen option text, every question). The server scores it against the stored quiz and returns `ExamAttemptResponse`. Resending an `attemptId` returns the first record. Errors: `400 invalid_attempt`, `429 rate_limited`, `503 admin_database_not_configured`. The quiz answers are sent to the browser for instant marking, so a score shows what was submitted, not that it was solved unaided.
+
 ## 7. Consistency with the domain model
 
 Every endpoint above reads or writes only the five entities defined in [DATABASE.md](DATABASE.md): `learning_sources`, `inquiries`, `question_nodes`, `follow_up_questions`, `wallet_transactions`. No endpoint references Tattva 200, Arena, or badge entities, consistent with their deferral in [ARCHITECTURE.md §10.9](ARCHITECTURE.md#109-explicitly-deferred-not-mvp).

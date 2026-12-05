@@ -1,23 +1,110 @@
 'use client';
 
-import React, { useMemo, useRef, useState } from 'react';
-import { loadProgress, mockQuestions, saveProgress, score, type Choices, type Mock } from '../../lib/quiz';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import type { QuizQuestion, QuizSummary } from '@tattva/contracts';
+import { getQuiz, submitExamAttempt } from '../../lib/api-client';
+import {
+  answerTexts,
+  loadAttempt,
+  loadProgress,
+  saveAttempt,
+  saveProgress,
+  score,
+  type AttemptMarker,
+  type Choices,
+} from '../../lib/quiz';
 
-/** One mock paper: each answer is marked as soon as it is picked. Progress is saved on this device only. */
-export const MockQuiz: React.FC<{ mock: Mock; onClose: () => void }> = ({ mock, onClose }) => {
-  const questions = useMemo(() => mockQuestions(mock.id), [mock.id]);
-  const [chosen, setChosen] = useState<Choices>(() => loadProgress(mock.id));
+/** Loads a quiz's questions, then shows it. */
+export const MockQuiz: React.FC<{ quiz: QuizSummary; onClose: () => void }> = ({ quiz, onClose }) => {
+  const [questions, setQuestions] = useState<QuizQuestion[] | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    getQuiz(quiz.id)
+      .then((response) => active && setQuestions(response.data.questions))
+      .catch((error) => {
+        console.warn('Could not load the quiz', error);
+        if (active) setLoadFailed(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, [quiz.id]);
+
+  if (questions) return <QuizPaper quiz={quiz} questions={questions} onClose={onClose} />;
+  return (
+    <div className="mx-auto max-w-3xl space-y-4 px-4 py-8 text-fg">
+      <button type="button" onClick={onClose} className="text-xs font-semibold text-fg-muted hover:text-fg cursor-pointer">
+        ← Back to Exams
+      </button>
+      <p role="status" className="text-sm text-fg-muted">
+        {loadFailed ? 'Could not load this quiz. Go back and try again.' : 'Loading quiz…'}
+      </p>
+    </div>
+  );
+};
+
+/** Each answer is marked as soon as it is picked. Answers are kept on this device; a finished attempt is also sent to the account. */
+function QuizPaper({ quiz, questions, onClose }: { quiz: QuizSummary; questions: QuizQuestion[]; onClose: () => void }) {
+  const [chosen, setChosen] = useState<Choices>(() => loadProgress(quiz.id, questions));
   const top = useRef<HTMLDivElement>(null);
   const answered = Object.keys(chosen).length;
   const progress = `${score(questions, chosen)} correct. ${answered} of ${questions.length} answered.`;
 
+  const [attempt, setAttempt] = useState<AttemptMarker | null>(() => loadAttempt(quiz.id));
+  const [failed, setFailed] = useState(false);
+  // The attempt on screen, so a late reply cannot mark a restarted quiz as saved.
+  const current = useRef(attempt?.id);
+
+  const send = useCallback(
+    (id: string, answers: Choices) => {
+      current.current = id;
+      submitExamAttempt({ attemptId: id, quizId: quiz.id, answers: answerTexts(questions, answers) })
+        .then(() => {
+          if (current.current !== id) return;
+          const saved = { id, saved: true };
+          saveAttempt(quiz.id, saved);
+          setAttempt(saved);
+        })
+        .catch((error) => {
+          console.warn('Could not save the attempt', error);
+          if (current.current === id) setFailed(true);
+        });
+    },
+    [quiz.id, questions],
+  );
+
+  // An attempt finished earlier but never confirmed is sent again on opening.
+  useEffect(() => {
+    const pending = loadAttempt(quiz.id);
+    const answers = loadProgress(quiz.id, questions);
+    if (pending && !pending.saved && Object.keys(answers).length === questions.length) send(pending.id, answers);
+  }, [quiz.id, questions, send]);
+
   const update = (next: Choices) => {
     setChosen(next);
-    saveProgress(mock.id, next);
+    saveProgress(quiz.id, questions, next);
+  };
+
+  const pickAnswer = (questionId: string, index: number) => {
+    const next = { ...chosen, [questionId]: index };
+    update(next);
+    if (Object.keys(next).length === questions.length) {
+      const marker = { id: crypto.randomUUID(), saved: false };
+      saveAttempt(quiz.id, marker);
+      setAttempt(marker);
+      setFailed(false);
+      send(marker.id, next);
+    }
   };
 
   const restart = () => {
     update({});
+    saveAttempt(quiz.id, null);
+    setAttempt(null);
+    setFailed(false);
+    current.current = undefined;
     top.current?.scrollIntoView();
   };
 
@@ -26,7 +113,7 @@ export const MockQuiz: React.FC<{ mock: Mock; onClose: () => void }> = ({ mock, 
       <button type="button" onClick={onClose} className="text-xs font-semibold text-fg-muted hover:text-fg cursor-pointer">
         ← Back to Exams
       </button>
-      <h1 className="font-display text-3xl">{mock.subject} · {mock.title}</h1>
+      <h1 className="font-display text-3xl">{quiz.subject.title} · {quiz.title}</h1>
       <p role="status" className="sticky top-0 z-10 bg-surface-1 py-2 text-sm font-semibold">
         {progress}
       </p>
@@ -65,7 +152,7 @@ export const MockQuiz: React.FC<{ mock: Mock; onClose: () => void }> = ({ mock, 
                           type="radio"
                           name={q.id}
                           checked={pick === i}
-                          onChange={() => update({ ...chosen, [q.id]: i })}
+                          onChange={() => pickAnswer(q.id, i)}
                           className="mt-1"
                         />
                         <span>
@@ -81,6 +168,7 @@ export const MockQuiz: React.FC<{ mock: Mock; onClose: () => void }> = ({ mock, 
               {done && pick !== q.answer && (
                 <p aria-live="polite" className="mt-2 text-xs text-fg-muted">
                   <strong className="text-fg">Correct answer: {q.options[q.answer]}.</strong> {q.explanation}
+                  {q.explanation && q.explanationOrigin === 'ai' && <span className="ml-1 italic">(AI-written explanation)</span>}
                 </p>
               )}
             </li>
@@ -89,6 +177,23 @@ export const MockQuiz: React.FC<{ mock: Mock; onClose: () => void }> = ({ mock, 
       </ol>
 
       <p className="text-sm font-semibold">{progress}</p>
+      {attempt && (
+        <p role="status" className="text-sm text-fg-muted">
+          {attempt.saved ? 'Attempt saved to your account.' : failed ? 'Could not save this attempt. ' : 'Saving attempt…'}
+          {!attempt.saved && failed && (
+            <button
+              type="button"
+              onClick={() => {
+                setFailed(false);
+                send(attempt.id, chosen);
+              }}
+              className="font-semibold text-gold cursor-pointer"
+            >
+              Retry
+            </button>
+          )}
+        </p>
+      )}
       <button
         type="button"
         onClick={restart}
@@ -96,7 +201,7 @@ export const MockQuiz: React.FC<{ mock: Mock; onClose: () => void }> = ({ mock, 
       >
         Start again
       </button>
-      <p className="text-xs text-fg-muted">Your answers are saved in this browser only.</p>
+      <p className="text-xs text-fg-muted">Answers in progress stay in this browser. A finished quiz is saved to your account.</p>
     </div>
   );
-};
+}

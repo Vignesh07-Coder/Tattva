@@ -9,3 +9,5 @@ export * from './voice';
 export * from './community';
 export * from './course-enrollment';
 export * from './library';
+export * from './exam-attempt';
+export * from './quiz';
