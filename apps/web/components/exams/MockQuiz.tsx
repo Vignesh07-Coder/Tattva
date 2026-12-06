@@ -114,7 +114,7 @@ function QuizPaper({ quiz, questions, onClose }: { quiz: QuizSummary; questions:
         ← Back to Exams
       </button>
       <h1 className="font-display text-3xl">{quiz.subject.title} · {quiz.title}</h1>
-      <p role="status" className="sticky top-0 z-10 bg-surface-1 py-2 text-sm font-semibold">
+      <p role="status" className="sticky top-0 z-10 -mx-4 border-b border-line bg-surface-1 px-4 py-2 text-sm font-semibold">
         {progress}
       </p>
 
@@ -124,12 +124,12 @@ function QuizPaper({ quiz, questions, onClose }: { quiz: QuizSummary; questions:
           const done = pick !== undefined;
           return (
             <li key={q.id} className="rounded-2xl border border-line bg-surface-2 p-4">
-              <fieldset disabled={done}>
-                <legend className="mb-2 text-sm font-semibold">
+              <fieldset disabled={done} className="min-w-0">
+                <legend className="mb-2 max-w-full break-words text-sm font-semibold">
                   {n + 1}. {q.question.split('\n')[0]}
                 </legend>
                 {q.question.includes('\n') && (
-                  <pre className="mb-2 overflow-x-auto rounded-lg border border-line bg-surface-1 p-3 font-mono text-xs">
+                  <pre className="mb-2 max-w-full overflow-x-auto rounded-lg border border-line bg-surface-1 p-3 font-mono text-xs">
                     {q.question.slice(q.question.indexOf('\n') + 1)}
                   </pre>
                 )}
@@ -140,7 +140,7 @@ function QuizPaper({ quiz, questions, onClose }: { quiz: QuizSummary; questions:
                     return (
                       <label
                         key={option}
-                        className={`flex items-start gap-2 rounded-lg border px-3 py-2 text-sm ${
+                        className={`flex min-h-11 min-w-0 touch-manipulation items-start gap-2 rounded-lg border px-3 py-2.5 text-sm ${
                           correct
                             ? 'border-green-600 bg-green-600/15 font-semibold'
                             : wrong
@@ -153,9 +153,9 @@ function QuizPaper({ quiz, questions, onClose }: { quiz: QuizSummary; questions:
                           name={q.id}
                           checked={pick === i}
                           onChange={() => pickAnswer(q.id, i)}
-                          className="mt-1"
+                          className="mt-0.5 h-4 w-4 shrink-0"
                         />
-                        <span>
+                        <span className="min-w-0 break-words">
                           {option}
                           {correct && <span className="ml-2 text-xs">✓ Correct answer</span>}
                           {wrong && <span className="ml-2 text-xs">✗ Your answer</span>}
@@ -166,7 +166,7 @@ function QuizPaper({ quiz, questions, onClose }: { quiz: QuizSummary; questions:
                 </div>
               </fieldset>
               {done && pick !== q.answer && (
-                <p aria-live="polite" className="mt-2 text-xs text-fg-muted">
+                <p aria-live="polite" className="mt-2 break-words text-xs text-fg-muted">
                   <strong className="text-fg">Correct answer: {q.options[q.answer]}.</strong> {q.explanation}
                   {q.explanation && q.explanationOrigin === 'ai' && <span className="ml-1 italic">(AI-written explanation)</span>}
                 </p>

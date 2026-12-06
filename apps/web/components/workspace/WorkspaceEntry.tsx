@@ -317,7 +317,7 @@ export function WorkspaceEntry() {
   };
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-bg text-fg">
+    <div className="flex h-dvh flex-col overflow-hidden bg-bg text-fg">
       <TopNavBar
         activeView={activeView}
         onChangeView={(view) => {

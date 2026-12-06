@@ -37,7 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`light ${newsreader.variable} ${inter.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
-      <body className="h-screen overflow-hidden antialiased bg-bg text-fg">
+      <body className="h-dvh overflow-hidden antialiased bg-bg text-fg">
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
