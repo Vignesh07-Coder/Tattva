@@ -1,0 +1,770 @@
+{
+ "exam": {
+  "slug": "reva-s3-dbms",
+  "title": "Database Management Systems (B25CS0302)",
+  "institution": "REVA University",
+  "semester": 3
+ },
+ "questions": [
+  {
+   "id": "d1",
+   "question": "Which of these best defines a database system?",
+   "options": [
+    "The DBMS software together with the stored data",
+    "The DBMS software together with the hardware",
+    "The stored data together with the query language",
+    "The stored data together with the network hardware"
+   ],
+   "answer": 0,
+   "explanation": "A database system is the DBMS software together with the data (the applications are sometimes included as well).",
+   "explanationOrigin": "ai",
+   "origin": "Unit 1 notes (course slides)"
+  },
+  {
+   "id": "d2",
+   "question": "Which DBMS function covers specifying the data types, structures and constraints for the data to be stored?",
+   "options": [
+    "Construct",
+    "Define",
+    "Manipulate",
+    "Share"
+   ],
+   "answer": 1,
+   "explanation": "Define specifies types, structures and constraints. Construct stores the data, manipulate queries and updates it, and share allows concurrent access.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 1 notes (course slides)"
+  },
+  {
+   "id": "d3",
+   "question": "Which statement about a database schema and a database state is correct?",
+   "options": [
+    "Schema changes with every update; state changes rarely",
+    "Schema is the extension; state is the intension",
+    "Schema is the snapshot; state is the description",
+    "Schema changes rarely; state changes with every update"
+   ],
+   "answer": 3,
+   "explanation": "The schema (intension) describes structure and constraints and rarely changes. The state (extension) is the data at a moment in time and changes with each update.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 1 notes (course slides)"
+  },
+  {
+   "id": "d4",
+   "question": "In the three-schema architecture, which level describes physical storage structures and access paths such as indexes?",
+   "options": [
+    "Internal level",
+    "Conceptual level",
+    "External level",
+    "Presentation level"
+   ],
+   "answer": 0,
+   "explanation": "The internal schema describes physical storage and access paths. The conceptual schema covers the whole database, and external schemas are user views.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 1 notes (course slides)"
+  },
+  {
+   "id": "d5",
+   "question": "A DBA adds a new index to speed up a slow query. The conceptual schema and all application programs keep working unchanged. Which property does this show?",
+   "options": [
+    "Logical data independence",
+    "Physical data redundancy",
+    "Physical data independence",
+    "Logical data abstraction"
+   ],
+   "answer": 2,
+   "explanation": "Changing the internal schema (for example adding an index) without changing the conceptual schema is physical data independence.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 1 notes (course slides)"
+  },
+  {
+   "id": "d6",
+   "question": "Logical data independence means the ability to:",
+   "options": [
+    "change the internal schema without changing the conceptual schema",
+    "change the conceptual schema without changing the external schemas",
+    "change the external schemas without changing the conceptual schema",
+    "change the conceptual schema without changing the internal schema"
+   ],
+   "answer": 1,
+   "explanation": "Logical data independence is the ability to change the conceptual schema without changing the external schemas or the programs that use them.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 1 notes (course slides)"
+  },
+  {
+   "id": "d7",
+   "question": "A bank teller who repeatedly runs a fixed, pre-defined 'check balance' function all day is which category of end-user?",
+   "options": [
+    "Parametric user",
+    "Casual user",
+    "Sophisticated user",
+    "Stand-alone user"
+   ],
+   "answer": 0,
+   "explanation": "Naive or parametric users work through well-defined canned transactions, such as bank tellers and reservation clerks.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 1 notes (course slides)"
+  },
+  {
+   "id": "d8",
+   "question": "Which of the following is NOT an advantage of using the database approach?",
+   "options": [
+    "It controls redundancy in stored data",
+    "It restricts unauthorized access to data",
+    "It enforces integrity constraints on data",
+    "It eliminates all redundancy in stored data"
+   ],
+   "answer": 3,
+   "explanation": "The advantage listed is controlling redundancy, not eliminating it completely. The other three are listed advantages of the database approach.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 1 notes (course slides)"
+  },
+  {
+   "id": "d9",
+   "question": "Which language do DBAs and database designers use to specify the conceptual schema of a database?",
+   "options": [
+    "Data Manipulation Language (DML)",
+    "Data Definition Language (DDL)",
+    "Storage Definition Language (SDL)",
+    "View Definition Language (VDL)"
+   ],
+   "answer": 1,
+   "explanation": "DDL specifies the conceptual schema. DML is for retrievals and updates. SDL and VDL (where they exist) cover the internal and external schemas.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 1 notes (course slides)"
+  },
+  {
+   "id": "d10",
+   "question": "What does the 'self-describing' nature of a database system mean?",
+   "options": [
+    "The catalog holds meta-data describing the database structure",
+    "The catalog holds a duplicate copy of the database's data",
+    "The catalog holds meta-data describing each user's queries",
+    "The catalog holds the application programs of the database"
+   ],
+   "answer": 0,
+   "explanation": "The catalog holds the structures, types and constraints as meta-data, which lets the DBMS software serve many different databases.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 1 notes (course slides)"
+  },
+  {
+   "id": "d11",
+   "question": "Who introduced the Entity-Relationship (ER) model in 1976?",
+   "options": [
+    "E. F. Codd",
+    "Charles Bachman",
+    "Peter Chen",
+    "Raymond Boyce"
+   ],
+   "answer": 2,
+   "explanation": "Peter Chen proposed the ER model as a standard way to visualise data requirements.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 notes (ER model slides)"
+  },
+  {
+   "id": "d12",
+   "question": "In an ER diagram, a double-outlined rectangle represents a:",
+   "options": [
+    "Strong entity",
+    "Multivalued attribute",
+    "Weak entity",
+    "Relationship set"
+   ],
+   "answer": 2,
+   "explanation": "A weak entity is drawn with a double-outline rectangle and is linked to its owner through an identifying relationship (double-outline diamond).",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 notes (ER model slides)"
+  },
+  {
+   "id": "d13",
+   "question": "An attribute Age that is computed from the stored attribute Date_of_Birth is called a:",
+   "options": [
+    "Composite attribute",
+    "Derived attribute",
+    "Multivalued attribute",
+    "Key attribute"
+   ],
+   "answer": 1,
+   "explanation": "A derived attribute is computed from another stored attribute and is not itself stored.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 notes (ER model slides)"
+  },
+  {
+   "id": "d14",
+   "question": "A minimal set of attributes that uniquely identifies each row, where no attribute can be removed without losing uniqueness, is called a:",
+   "options": [
+    "Candidate key",
+    "Super key",
+    "Foreign key",
+    "Composite attribute"
+   ],
+   "answer": 0,
+   "explanation": "A candidate key is a minimal super key.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 notes (ER model slides)"
+  },
+  {
+   "id": "d15",
+   "question": "In STUDENT(Roll_No, Email, Name), both Roll_No and Email uniquely identify a student, and the designer chooses Roll_No as the primary key. What is Email called?",
+   "options": [
+    "Composite key",
+    "Alternate key",
+    "Surrogate key",
+    "Discriminator"
+   ],
+   "answer": 1,
+   "explanation": "A candidate key that was not chosen as the primary key is an alternate key.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 notes (ER model slides)"
+  },
+  {
+   "id": "d16",
+   "question": "Relation R(A, B, C) has A as its only candidate key. How many super keys does R have?",
+   "options": [
+    "1",
+    "3",
+    "4",
+    "7"
+   ],
+   "answer": 2,
+   "explanation": "Every super key must contain A: {A}, {A,B}, {A,C} and {A,B,C}. That gives 4.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 notes (ER model slides)"
+  },
+  {
+   "id": "d17",
+   "question": "DEPENDENT is a weak entity of EMPLOYEE with discriminator Dependent_Name. What uniquely identifies a dependent?",
+   "options": [
+    "Dependent_Name plus the owner EMPLOYEE's name",
+    "Dependent_Name alone, as the discriminator",
+    "Dependent_Name plus the owner EMPLOYEE's key",
+    "The owner EMPLOYEE's key, without Dependent_Name"
+   ],
+   "answer": 2,
+   "explanation": "A weak entity has no key of its own: its discriminator combined with the owner's key identifies it.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 notes (ER model slides)"
+  },
+  {
+   "id": "d18",
+   "question": "In a clinic, one DOCTOR is assigned many PATIENTs, but each PATIENT has exactly one assigned DOCTOR. What is the cardinality ratio from DOCTOR to PATIENT?",
+   "options": [
+    "1:1",
+    "N:1",
+    "M:N",
+    "1:N"
+   ],
+   "answer": 3,
+   "explanation": "One doctor relates to many patients, so the ratio from DOCTOR to PATIENT is 1:N.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 notes (ER model slides)"
+  },
+  {
+   "id": "d19",
+   "question": "Every EMPLOYEE must work in some DEPARTMENT, but a DEPARTMENT may exist with no employees yet. What are the participation constraints of EMPLOYEE and DEPARTMENT in WORKS_IN?",
+   "options": [
+    "EMPLOYEE partial, DEPARTMENT total",
+    "EMPLOYEE total, DEPARTMENT partial",
+    "EMPLOYEE total, DEPARTMENT total",
+    "EMPLOYEE partial, DEPARTMENT partial"
+   ],
+   "answer": 1,
+   "explanation": "Total participation means every instance must take part. Partial means an instance may or may not take part.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 notes (ER model slides)"
+  },
+  {
+   "id": "d20",
+   "question": "Merging the entities CAR and TRUCK into a VEHICLE superclass that holds their shared attributes is an example of:",
+   "options": [
+    "Generalization",
+    "Specialization",
+    "Aggregation",
+    "Disjoint constraint"
+   ],
+   "answer": 0,
+   "explanation": "Generalization combines entities that share attributes into a superclass, working bottom-up. Specialization is the top-down opposite.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 notes (ER model slides)"
+  },
+  {
+   "id": "d21",
+   "question": "A PERSON can be a STUDENT and an EMPLOYEE at the same time. Which constraint on the subclasses is this?",
+   "options": [
+    "Overlapping",
+    "Disjoint",
+    "Total",
+    "Partial"
+   ],
+   "answer": 0,
+   "explanation": "Overlapping allows an entity to belong to more than one subclass at once. Disjoint allows only one.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 notes (ER model slides)"
+  },
+  {
+   "id": "d22",
+   "question": "In specialization, what does a subclass such as FACULTY (of EMPLOYEE) inherit?",
+   "options": [
+    "It inherits only the superclass key and adds its own",
+    "It inherits all superclass attributes and adds its own",
+    "It inherits no superclass attributes and defines its own",
+    "It inherits all attributes of its sibling subclasses"
+   ],
+   "answer": 1,
+   "explanation": "Attribute inheritance: each subclass inherits all superclass attributes and adds its own.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 notes (ER model slides)"
+  },
+  {
+   "id": "d23",
+   "question": "The M:N relationship ENROLLS between STUDENT and COURSE has an attribute Grade. How is it mapped to relational tables?",
+   "options": [
+    "A new table ENROLLS(Student_ID, Course_ID, Grade), keyed by Grade alone",
+    "A new table ENROLLS(Student_ID, Grade), keyed by Student_ID alone",
+    "A new table ENROLLS(Student_ID, Course_ID, Grade), keyed by both IDs",
+    "Grade is added to STUDENT with Course_ID as a foreign key"
+   ],
+   "answer": 2,
+   "explanation": "An M:N relationship needs its own table. Its key combines the participants' keys and it carries the relationship's own attributes.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 ER-to-relational mapping (course assignment and standard mapping rules)"
+  },
+  {
+   "id": "d24",
+   "question": "In a 1:1 relationship between EMPLOYEE (total participation) and PARKING_SPOT (partial participation), where should the foreign key go to avoid NULL values?",
+   "options": [
+    "In PARKING_SPOT, because every spot takes part",
+    "In EMPLOYEE, because every employee takes part",
+    "In EMPLOYEE, because few employees take part",
+    "In PARKING_SPOT, because few spots take part"
+   ],
+   "answer": 1,
+   "explanation": "The foreign key belongs on the side with total participation: every employee has a spot, so the column is never NULL. Many spots are unused, so a key there would often be NULL.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 ER-to-relational mapping (course assignment and standard mapping rules)"
+  },
+  {
+   "id": "d25",
+   "question": "STUDENT has Roll_No, a composite attribute Name(First, Last) and a multivalued attribute Phone. Which is the correct relational mapping?",
+   "options": [
+    "STUDENT(Roll_No, First, Last, Phone), several numbers per cell",
+    "STUDENT(Roll_No, First, Last); STUDENT_PHONE(Phone)",
+    "STUDENT(Roll_No, Name, Phone), one column per attribute",
+    "STUDENT(Roll_No, First, Last); STUDENT_PHONE(Roll_No, Phone)"
+   ],
+   "answer": 3,
+   "explanation": "A composite attribute becomes separate columns. A multivalued attribute becomes its own table that carries the owner's key.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 ER-to-relational mapping (course assignment and standard mapping rules)"
+  },
+  {
+   "id": "d26",
+   "question": "Which statement about WHERE and HAVING is correct?",
+   "options": [
+    "HAVING filters rows before grouping; WHERE filters groups after",
+    "WHERE filters rows after grouping; HAVING filters groups before",
+    "WHERE and HAVING both filter groups, after grouping is done",
+    "WHERE filters rows before grouping; HAVING filters groups after"
+   ],
+   "answer": 3,
+   "explanation": "WHERE applies to individual rows before they are grouped. HAVING applies conditions to the groups, such as COUNT(*) >= 3.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (nested queries, joins and views slides)"
+  },
+  {
+   "id": "d27",
+   "question": "What does this query return?\nSELECT class, COUNT(*) FROM student WHERE sex = 'M' GROUP BY class HAVING COUNT(*) >= 3;",
+   "options": [
+    "Boys per class, only for classes having at least 3 boys",
+    "Students per class, only for classes having at least 3 boys",
+    "Boys per class, only for classes having at least 3 students",
+    "Boys per class, only for classes having exactly 3 boys"
+   ],
+   "answer": 0,
+   "explanation": "WHERE keeps only the boys first, so COUNT(*) counts boys. HAVING then keeps the classes whose boy-count is at least 3.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (nested queries, joins and views slides)"
+  },
+  {
+   "id": "d28",
+   "question": "Using borrower(customer_name, loan_number) and depositor(customer_name, account_number), which query finds customers who have a loan but no account?",
+   "options": [
+    "SELECT DISTINCT customer_name FROM borrower WHERE customer_name IN (SELECT customer_name FROM depositor);",
+    "SELECT DISTINCT customer_name FROM borrower WHERE customer_name NOT IN (SELECT customer_name FROM depositor);",
+    "SELECT DISTINCT customer_name FROM depositor WHERE customer_name NOT IN (SELECT customer_name FROM borrower);",
+    "SELECT DISTINCT customer_name FROM borrower, depositor WHERE borrower.customer_name = depositor.customer_name;"
+   ],
+   "answer": 1,
+   "explanation": "NOT IN keeps borrowers who do not appear among the depositors. The IN version and the join give customers with both, and the swapped version gives depositors with no loan.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (nested queries, joins and views slides)"
+  },
+  {
+   "id": "d29",
+   "question": "In branch(branch_name, branch_city, assets), what does this query return?\nSELECT branch_name FROM branch WHERE assets > ALL (SELECT assets FROM branch WHERE branch_city = 'Brooklyn');",
+   "options": [
+    "Branches with assets greater than some Brooklyn branch",
+    "Branches with assets greater than every Brooklyn branch",
+    "Branches with assets greater than the average Brooklyn branch",
+    "Branches with assets equal to every Brooklyn branch"
+   ],
+   "answer": 1,
+   "explanation": "> ALL means greater than every value returned by the subquery, so greater than the largest Brooklyn assets.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (nested queries, joins and views slides)"
+  },
+  {
+   "id": "d30",
+   "question": "For a non-empty subquery result, the condition  assets > SOME (SELECT assets FROM branch WHERE branch_city = 'Brooklyn')  is true when assets is greater than:",
+   "options": [
+    "The largest Brooklyn assets value",
+    "The average Brooklyn assets value",
+    "The smallest Brooklyn assets value",
+    "The second-largest Brooklyn value"
+   ],
+   "answer": 2,
+   "explanation": "> SOME needs the value to be greater than at least one subquery value, which is the same as being greater than the minimum.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (nested queries, joins and views slides)"
+  },
+  {
+   "id": "d31",
+   "question": "SELECT name FROM emp WHERE dept_id NOT IN (SELECT dept_id FROM closed_dept);  The subquery result contains a NULL. What is the effect?",
+   "options": [
+    "Every row is returned: the NULL is simply ignored",
+    "No rows are returned: every test is FALSE or UNKNOWN",
+    "All rows not in the list are returned, ignoring NULL",
+    "An error is raised: NULL is not allowed in a subquery"
+   ],
+   "answer": 1,
+   "explanation": "Comparing a value with NULL gives UNKNOWN. A row that is not found among the other values therefore gets UNKNOWN, not TRUE, and is filtered out.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (nested queries, joins and views slides)"
+  },
+  {
+   "id": "d32",
+   "question": "What makes a subquery 'correlated'?",
+   "options": [
+    "It refers to a column of the outer query",
+    "It returns a column of the outer query",
+    "It is evaluated once, before the outer query",
+    "It is nested inside the outer query's FROM"
+   ],
+   "answer": 0,
+   "explanation": "A correlated subquery uses values from the outer query, so it is evaluated in the context of each outer row.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (nested queries, joins and views slides)"
+  },
+  {
+   "id": "d33",
+   "question": "Table A has 4 rows and table B has 6 rows. How many rows does  SELECT * FROM A, B;  (no WHERE condition) return?",
+   "options": [
+    "4",
+    "6",
+    "10",
+    "24"
+   ],
+   "answer": 3,
+   "explanation": "Without a condition the join is a Cartesian product: 4 x 6 = 24 rows.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (nested queries, joins and views slides)"
+  },
+  {
+   "id": "d34",
+   "question": "student has ids 1, 2, 3, 4. music has rows (id, type): (1, Piano), (2, Guitar), (2, Violin).  How many rows does  SELECT s.id, m.type FROM student s, music m WHERE s.id = m.id;  return?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "7"
+   ],
+   "answer": 1,
+   "explanation": "id 1 matches once and id 2 matches twice. ids 3 and 4 have no match, so the result has 3 rows.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (nested queries, joins and views slides)"
+  },
+  {
+   "id": "d35",
+   "question": "student has ids 1, 2, 3, 4. music has rows (id, type): (1, Piano), (2, Guitar), (2, Violin).  How many rows does  student s LEFT OUTER JOIN music m ON s.id = m.id  return?",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "7"
+   ],
+   "answer": 2,
+   "explanation": "The 3 matching rows are kept, and students 3 and 4 each add one row with NULL for the music columns: 3 + 2 = 5.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (nested queries, joins and views slides)"
+  },
+  {
+   "id": "d36",
+   "question": "What is a view in SQL?",
+   "options": [
+    "A virtual relation whose defining query is saved, not its rows",
+    "A materialised relation whose rows are saved with its query",
+    "A virtual relation whose rows are saved, not its query",
+    "A temporary relation deleted when the session ends"
+   ],
+   "answer": 0,
+   "explanation": "A view definition saves an expression. It does not create a new stored relation by evaluating the query.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (nested queries, joins and views slides)"
+  },
+  {
+   "id": "d37",
+   "question": "Which view is generally NOT updatable in most SQL implementations?",
+   "options": [
+    "A view using SELECT with a WHERE on one table",
+    "A view built with AVG(balance) and GROUP BY",
+    "A view selecting two columns of one table",
+    "A view using a column alias on one table"
+   ],
+   "answer": 1,
+   "explanation": "Most implementations allow updates only on simple views over a single relation without aggregates. An aggregate row cannot be traced back to one base row.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (nested queries, joins and views slides)"
+  },
+  {
+   "id": "d38",
+   "question": "Two UPDATE statements apply a 6% raise to accounts with balance > 10000 and a 5% raise to accounts with balance <= 10000. Why does their order matter?",
+   "options": [
+    "Running the 6% update first can lower balances under 10000, so they get 5% too",
+    "Running the 5% update first can lift balances over 10000, so they are skipped",
+    "Running the 6% update first can lift balances over 10000, so they get 6% twice",
+    "Running the 5% update first can lift balances over 10000, so they get 6% too"
+   ],
+   "answer": 3,
+   "explanation": "If the 5% update runs first, a balance such as 9,900 becomes 10,395 and then also satisfies balance > 10000, so it is raised again. Running the 6% update first avoids this.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (nested queries, joins and views slides)"
+  },
+  {
+   "id": "d39",
+   "question": "What does the functional dependency X -> Y mean?",
+   "options": [
+    "Rows with the same X value must have the same Y value",
+    "Rows with the same Y value must have the same X value",
+    "Rows with different X values must have different Y values",
+    "Rows with the same X value must have different Y values"
+   ],
+   "answer": 0,
+   "explanation": "X -> Y says that X determines Y: equal X values force equal Y values.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization worksheet and standard definitions"
+  },
+  {
+   "id": "d40",
+   "question": "A table stores students and their departments together. Deleting the last student of a department also erases that department's details. What is this problem called?",
+   "options": [
+    "Insertion anomaly",
+    "Update anomaly",
+    "Atomicity failure",
+    "Deletion anomaly"
+   ],
+   "answer": 3,
+   "explanation": "Losing facts about one entity when a row about another is deleted is a deletion anomaly. It comes from storing unrelated facts in one table.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization worksheet and standard definitions"
+  },
+  {
+   "id": "d41",
+   "question": "R(A, B, C, D) has the dependencies A -> B, B -> C and C -> D. Which single attribute is a candidate key of R?",
+   "options": [
+    "B",
+    "C",
+    "A",
+    "D"
+   ],
+   "answer": 2,
+   "explanation": "The closure of A is {A, B, C, D}, so A determines everything. B+ = {B, C, D}, C+ = {C, D} and D+ = {D} each miss A.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization worksheet and standard definitions"
+  },
+  {
+   "id": "d42",
+   "question": "GRADE_REPORT(Stud_No, Sub_Code, Stud_Name, Sub_Title, Score) has the dependencies (Stud_No, Sub_Code) -> Score, Stud_No -> Stud_Name and Sub_Code -> Sub_Title. What is the candidate key?",
+   "options": [
+    "(Stud_No, Stud_Name)",
+    "(Sub_Code, Sub_Title)",
+    "(Stud_No, Score)",
+    "(Stud_No, Sub_Code)"
+   ],
+   "answer": 3,
+   "explanation": "Only (Stud_No, Sub_Code) together determine every other attribute, and neither part alone does.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization worksheet and standard definitions"
+  },
+  {
+   "id": "d43",
+   "question": "In GRADE_REPORT from the previous question, which dependency is a partial dependency?",
+   "options": [
+    "Stud_No -> Stud_Name",
+    "Stud_Name -> Stud_No",
+    "Sub_Title -> Sub_Code",
+    "(Stud_No, Sub_Code) -> Score"
+   ],
+   "answer": 0,
+   "explanation": "Stud_Name depends on only part of the key (Stud_No), which is a partial dependency and breaks 2NF.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization worksheet and standard definitions"
+  },
+  {
+   "id": "d44",
+   "question": "Which decomposition of GRADE_REPORT(Stud_No, Sub_Code, Stud_Name, Sub_Title, Score) removes the partial dependencies and keeps the data linked?",
+   "options": [
+    "STUDENT(Stud_No, Stud_Name); SUBJECT(Sub_Code, Sub_Title); GRADE(Stud_No, Sub_Code, Score)",
+    "STUDENT(Stud_No, Stud_Name); SUBJECT(Sub_Code, Sub_Title); GRADE(Stud_No, Sub_Title, Score)",
+    "STUDENT(Stud_No, Stud_Name, Score); SUBJECT(Sub_Code, Sub_Title); GRADE(Stud_No, Sub_Code)",
+    "STUDENT(Stud_No, Stud_Name); SUBJECT(Sub_Code, Sub_Title, Score); GRADE(Stud_No, Sub_Code)"
+   ],
+   "answer": 0,
+   "explanation": "Each non-key fact moves to a table keyed by the part of the key it depends on. GRADE keeps the full key and links the others by foreign keys.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization worksheet and standard definitions"
+  },
+  {
+   "id": "d45",
+   "question": "In STAFF(Staff_ID, Staff_Name, Dept_No, Dept_Title) with Staff_ID -> Staff_Name, Dept_No and Dept_No -> Dept_Title, which is the transitive dependency?",
+   "options": [
+    "Staff_ID -> Staff_Name -> Dept_No",
+    "Dept_No -> Staff_ID -> Staff_Name",
+    "Staff_ID -> Dept_Title -> Dept_No",
+    "Staff_ID -> Dept_No -> Dept_Title"
+   ],
+   "answer": 3,
+   "explanation": "A non-key attribute (Dept_Title) depends on the key through another non-key attribute (Dept_No). That is a transitive dependency and breaks 3NF.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization worksheet and standard definitions"
+  },
+  {
+   "id": "d46",
+   "question": "Which decomposition puts STAFF(Staff_ID, Staff_Name, Dept_No, Dept_Title) in 3NF without losing the link between staff and departments?",
+   "options": [
+    "STAFF(Staff_ID, Staff_Name, Dept_Title); DEPARTMENT(Dept_No, Dept_Title)",
+    "STAFF(Staff_ID, Staff_Name); DEPARTMENT(Dept_No, Dept_Title)",
+    "STAFF(Staff_ID, Staff_Name, Dept_No); DEPARTMENT(Dept_No, Dept_Title)",
+    "STAFF(Staff_ID, Dept_No); DEPARTMENT(Dept_No, Staff_Name, Dept_Title)"
+   ],
+   "answer": 2,
+   "explanation": "Dept_Title moves to its own table keyed by Dept_No, and STAFF keeps Dept_No as a foreign key so each staff member still points to a department.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization worksheet and standard definitions"
+  },
+  {
+   "id": "d47",
+   "question": "A relation is in 1NF and every candidate key consists of a single attribute. Which normal form does it satisfy without any further change?",
+   "options": [
+    "3NF",
+    "BCNF",
+    "4NF",
+    "2NF"
+   ],
+   "answer": 3,
+   "explanation": "A partial dependency needs a composite key to depend on only part of. With single-attribute keys there is none, so the relation is already in 2NF. It could still fail 3NF.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization worksheet and standard definitions"
+  },
+  {
+   "id": "d48",
+   "question": "A relation is in BCNF if, for every non-trivial functional dependency X -> Y, X is:",
+   "options": [
+    "A prime attribute",
+    "A foreign key",
+    "A superkey",
+    "A single attribute"
+   ],
+   "answer": 2,
+   "explanation": "BCNF requires the determinant of every non-trivial dependency to be a superkey.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization worksheet and standard definitions"
+  },
+  {
+   "id": "d49",
+   "question": "Which statement about 3NF and BCNF is correct?",
+   "options": [
+    "3NF implies BCNF, but BCNF does not imply 3NF",
+    "BCNF implies 3NF, and 3NF implies BCNF as well",
+    "Neither normal form implies the other",
+    "BCNF implies 3NF, but 3NF does not imply BCNF"
+   ],
+   "answer": 3,
+   "explanation": "BCNF is stricter than 3NF, so BCNF implies 3NF. The reverse can fail.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization worksheet and standard definitions"
+  },
+  {
+   "id": "d50",
+   "question": "R(Student, Course, Instructor) has the dependencies (Student, Course) -> Instructor and Instructor -> Course. Which statement is correct?",
+   "options": [
+    "R is in BCNF, not in 3NF",
+    "R is in 2NF, not in 3NF",
+    "R is in 3NF, not in BCNF",
+    "R is in 1NF, not in 2NF"
+   ],
+   "answer": 2,
+   "explanation": "The candidate keys are (Student, Course) and (Student, Instructor), so all three attributes are prime. Instructor -> Course keeps R in 3NF because Course is prime, but Instructor is not a superkey, so BCNF fails.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization worksheet and standard definitions"
+  }
+ ],
+ "quizzes": [
+  {
+   "slug": "dbms-mock-1",
+   "title": "Mock 1: Units 1 to 4 (50 MCQs)",
+   "unit": null,
+   "status": "published",
+   "items": [
+    "d1",
+    "d2",
+    "d3",
+    "d4",
+    "d5",
+    "d6",
+    "d7",
+    "d8",
+    "d9",
+    "d10",
+    "d11",
+    "d12",
+    "d13",
+    "d14",
+    "d15",
+    "d16",
+    "d17",
+    "d18",
+    "d19",
+    "d20",
+    "d21",
+    "d22",
+    "d23",
+    "d24",
+    "d25",
+    "d26",
+    "d27",
+    "d28",
+    "d29",
+    "d30",
+    "d31",
+    "d32",
+    "d33",
+    "d34",
+    "d35",
+    "d36",
+    "d37",
+    "d38",
+    "d39",
+    "d40",
+    "d41",
+    "d42",
+    "d43",
+    "d44",
+    "d45",
+    "d46",
+    "d47",
+    "d48",
+    "d49",
+    "d50"
+   ]
+  }
+ ]
+}
