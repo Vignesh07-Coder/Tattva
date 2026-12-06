@@ -1,0 +1,2624 @@
+{
+ "exam": {
+  "slug": "reva-s3-dbms",
+  "title": "Database Management Systems (B25CS0302)",
+  "institution": "REVA University",
+  "semester": 3
+ },
+ "questions": [
+  {
+   "id": "s2-13",
+   "question": "A new COMPANY database needs DEPARTMENT and EMPLOYEE tables, where EMPLOYEE.Dno is a foreign key to DEPARTMENT. Which sequence of statements works?",
+   "options": [
+    "USE -> CREATE DATABASE -> CREATE TABLE DEPARTMENT -> CREATE TABLE EMPLOYEE -> INSERT INTO DEPARTMENT -> INSERT INTO EMPLOYEE",
+    "CREATE DATABASE -> USE -> CREATE TABLE EMPLOYEE -> CREATE TABLE DEPARTMENT -> INSERT INTO DEPARTMENT -> INSERT INTO EMPLOYEE",
+    "CREATE DATABASE -> USE -> CREATE TABLE DEPARTMENT -> CREATE TABLE EMPLOYEE -> INSERT INTO EMPLOYEE -> INSERT INTO DEPARTMENT",
+    "CREATE DATABASE -> USE -> CREATE TABLE DEPARTMENT -> CREATE TABLE EMPLOYEE -> INSERT INTO DEPARTMENT -> INSERT INTO EMPLOYEE"
+   ],
+   "answer": 3,
+   "explanation": "The database must exist and be selected first. The referenced (parent) table is created and filled before the table that refers to it.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 SQL order and workflow (course notes and assignments)"
+  },
+  {
+   "id": "d17",
+   "question": "DEPENDENT is a weak entity of EMPLOYEE with discriminator Dependent_Name. What uniquely identifies a dependent?",
+   "options": [
+    "Dependent_Name plus the owner EMPLOYEE's name",
+    "Dependent_Name alone, as the discriminator",
+    "Dependent_Name plus the owner EMPLOYEE's key",
+    "The owner EMPLOYEE's key, without Dependent_Name"
+   ],
+   "answer": 2,
+   "explanation": "A weak entity has no key of its own: its discriminator combined with the owner's key identifies it.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 notes (ER model slides)"
+  },
+  {
+   "id": "d27",
+   "question": "What does this query return?\nSELECT class, COUNT(*) FROM student WHERE sex = 'M' GROUP BY class HAVING COUNT(*) >= 3;",
+   "options": [
+    "Boys per class, only for classes having at least 3 boys",
+    "Students per class, only for classes having at least 3 boys",
+    "Boys per class, only for classes having at least 3 students",
+    "Boys per class, only for classes having exactly 3 boys"
+   ],
+   "answer": 0,
+   "explanation": "WHERE keeps only the boys first, so COUNT(*) counts boys. HAVING then keeps the classes whose boy-count is at least 3.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (nested queries, joins and views slides)"
+  },
+  {
+   "id": "d14",
+   "question": "A minimal set of attributes that uniquely identifies each row, where no attribute can be removed without losing uniqueness, is called a:",
+   "options": [
+    "Candidate key",
+    "Super key",
+    "Foreign key",
+    "Composite attribute"
+   ],
+   "answer": 0,
+   "explanation": "A candidate key is a minimal super key.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 notes (ER model slides)"
+  },
+  {
+   "id": "s2-23",
+   "question": "How many tables does the minimum relational schema need for this ER diagram?\nCOMPANY ER diagram:\n  Strong entities: EMPLOYEE, DEPARTMENT, PROJECT\n  Weak entities: DEPENDENT\n  M:N relationships: WORKS_ON\n  1:N relationships: WORKS_FOR, CONTROLS\n  Multivalued attributes: EMPLOYEE.Phone",
+   "options": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "answer": 1,
+   "explanation": "One table per entity, per M:N or ternary relationship and per multivalued attribute: 3 strong + 1 weak + 1 M:N + 1 multivalued = 6. 1:N and 1:1 relationships use foreign keys and add no table.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 ER-to-relational mapping rules (course assignments and notes)"
+  },
+  {
+   "id": "s2-20",
+   "question": "Which of these dependencies is a partial dependency?\nEMP_PROJ(Ssn, Pnumber, Hours, Ename, Pname, Plocation)\nDependencies:\n  Ssn, Pnumber -> Hours\n  Ssn -> Ename\n  Pnumber -> Pname, Plocation",
+   "options": [
+    "Hours -> Ssn",
+    "Pname -> Ssn",
+    "Ename -> Ssn",
+    "Ssn -> Ename"
+   ],
+   "answer": 3,
+   "explanation": "Ssn -> Ename makes a non-prime attribute depend on only part of the candidate key, which breaks 2NF.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization (computed from the stated dependencies, definitions as in the worksheet)"
+  },
+  {
+   "id": "s2-17",
+   "question": "Which dependency causes a transitive dependency, breaking 3NF?\nEMP_DEPT(Ssn, Ename, Bdate, Dnumber, Dname, Dmgr_ssn)\nDependencies:\n  Ssn -> Ename, Bdate, Dnumber\n  Dnumber -> Dname, Dmgr_ssn",
+   "options": [
+    "Ssn -> Ename, Bdate, Dnumber",
+    "Dnumber -> Dname, Dmgr_ssn",
+    "Dnumber -> Ssn",
+    "Dmgr_ssn -> Ssn"
+   ],
+   "answer": 1,
+   "explanation": "In Dnumber -> Dname, Dmgr_ssn the left side is a non-key attribute, so the key determines the right side only indirectly.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization (computed from the stated dependencies, definitions as in the worksheet)"
+  },
+  {
+   "id": "s2-26",
+   "question": "Which property lets you change the storage structure without rewriting application programs?",
+   "options": [
+    "Physical data independence",
+    "Logical data independence",
+    "Referential integrity",
+    "Entity integrity"
+   ],
+   "answer": 0,
+   "explanation": "Physical data independence hides changes to the internal schema from the conceptual schema.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 1 notes (introduction to DBMS and conceptual modelling)"
+  },
+  {
+   "id": "d16",
+   "question": "Relation R(A, B, C) has A as its only candidate key. How many super keys does R have?",
+   "options": [
+    "1",
+    "3",
+    "4",
+    "7"
+   ],
+   "answer": 2,
+   "explanation": "Every super key must contain A: {A}, {A,B}, {A,C} and {A,B,C}. That gives 4.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 notes (ER model slides)"
+  },
+  {
+   "id": "s2-03",
+   "question": "What does this query return?\nEMPLOYEE\n  name   dno\n  Ravi   1\n  Meena  1\n  Karan  2\n  Divya  2\n  Arun   3\n  Sneha  NULL\n\nDEPARTMENT\n  dnumber  dname\n  1        Research\n  2        Admin\n  3        HR\n  4        Sales\n\nSELECT name\nFROM EMPLOYEE\nWHERE dno NOT IN (SELECT dnumber FROM DEPARTMENT WHERE dname = 'Admin');",
+   "options": [
+    "Ravi, Meena, Arun, Sneha",
+    "Ravi, Meena, Arun",
+    "Karan, Divya, Arun",
+    "Karan, Divya"
+   ],
+   "answer": 1,
+   "explanation": "Admin is department 2. An employee whose dno is NULL gives UNKNOWN for the NOT IN test, so that row is left out. Result: Ravi, Meena, Arun.",
+   "explanationOrigin": "ai",
+   "origin": "COMPANY database practice (course Week 8 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s2-02",
+   "question": "What does this query return?\nSTUDENT\n  student_id  dept_id\n  1           10\n  2           10\n  3           20\n  4           20\n  5           30\n  6           10\n\nDEPARTMENT\n  dept_id  dept_name\n  10       CSE\n  20       ECE\n  30       Maths\n\nSELECT d.dept_name, COUNT(*)\nFROM STUDENT s JOIN DEPARTMENT d ON s.dept_id = d.dept_id\nGROUP BY d.dept_name\nHAVING COUNT(*) >= 2;",
+   "options": [
+    "(CSE, 3), (ECE, 2), (Maths, 1)",
+    "(CSE, 3)",
+    "(ECE, 2), (Maths, 1)",
+    "(CSE, 3), (ECE, 2)"
+   ],
+   "answer": 3,
+   "explanation": "Groups are formed per department first, then HAVING keeps those with at least two students. Result: (CSE, 3), (ECE, 2).",
+   "explanationOrigin": "ai",
+   "origin": "UNIVERSITY database practice (course Week 10 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s2-05",
+   "question": "Which query returns exactly this result: Latha, Pooja?\nEMPLOYEE\n  name   salary\n  Latha  70000\n  Imran  48000\n  Joel   48000\n  Nisha  36000\n  Omar   52000\n  Pooja  60000",
+   "options": [
+    "SELECT name FROM EMPLOYEE WHERE salary < 50000",
+    "SELECT name FROM EMPLOYEE WHERE salary >= 52000",
+    "SELECT name FROM EMPLOYEE WHERE salary > 60000",
+    "SELECT name FROM EMPLOYEE WHERE salary > 55000;"
+   ],
+   "answer": 3,
+   "explanation": "Only 70000 and 60000 are above 55000. The other conditions admit different rows.",
+   "explanationOrigin": "ai",
+   "origin": "COMPANY database practice (course Week 8 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s2-04",
+   "question": "What does this query return?\nSTUDENT\n  student_id  name   dept_id\n  1           Asha   10\n  2           Ben    10\n  3           Chen   20\n  4           Dina   20\n  5           Evan   30\n  6           Farah  10\n\nENROLLMENT\n  student_id  course_id\n  1           101\n  1           104\n  2           101\n  3           103\n  4           103\n  6           101\n\nSELECT s.name, e.course_id\nFROM STUDENT s LEFT JOIN ENROLLMENT e ON s.student_id = e.student_id\nWHERE s.dept_id = 30;",
+   "options": [
+    "(Evan, NULL)",
+    "(Chen, 103), (Dina, 103)",
+    "No rows",
+    "(Asha, 101), (Asha, 104), (Ben, 101), (Farah, 101)"
+   ],
+   "answer": 0,
+   "explanation": "The LEFT JOIN keeps a student with no enrollment, showing NULL for the course. An inner join would drop that student. Result: (Evan, NULL).",
+   "explanationOrigin": "ai",
+   "origin": "UNIVERSITY database practice (course Week 10 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s2-12",
+   "question": "In what order does SQL logically process the clauses of a SELECT query?",
+   "options": [
+    "FROM -> WHERE -> GROUP BY -> SELECT -> HAVING -> ORDER BY",
+    "WHERE -> FROM -> GROUP BY -> HAVING -> SELECT -> ORDER BY",
+    "FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY",
+    "FROM -> GROUP BY -> WHERE -> HAVING -> SELECT -> ORDER BY"
+   ],
+   "answer": 2,
+   "explanation": "Rows are taken from FROM, filtered by WHERE, grouped, filtered by HAVING, then projected by SELECT and finally sorted by ORDER BY.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 SQL order and workflow (course notes and assignments)"
+  },
+  {
+   "id": "s2-11",
+   "question": "Which of these queries gives an error?\nSTUDENT\n  name   dept_id  cgpa\n  Asha   10       8.5\n  Ben    10       7.2\n  Chen   20       9.1\n  Dina   20       6.8\n  Evan   30       8\n  Farah  10       9",
+   "options": [
+    "SELECT name FROM STUDENT ORDER BY cgpa WHERE dept_id = 10;",
+    "SELECT name FROM STUDENT WHERE cgpa > 8 ORDER BY name;",
+    "SELECT name FROM STUDENT WHERE dept_id = 10 ORDER BY cgpa;",
+    "SELECT DISTINCT dept_id FROM STUDENT ORDER BY dept_id;"
+   ],
+   "answer": 0,
+   "explanation": "ORDER BY must come after WHERE. Placing it before WHERE is a syntax error.",
+   "explanationOrigin": "ai",
+   "origin": "UNIVERSITY database practice (course Week 10 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s2-33",
+   "question": "Which SQL command is DDL?",
+   "options": [
+    "SELECT",
+    "INSERT",
+    "UPDATE",
+    "ALTER TABLE"
+   ],
+   "answer": 3,
+   "explanation": "ALTER changes the structure of a table, so it is DDL. The others are DML.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (data retrieval, joins, subqueries, views)"
+  },
+  {
+   "id": "s2-19",
+   "question": "What is the highest normal form of this relation?\nLECTURE(Student, Course, Instructor)\nDependencies:\n  Student, Course -> Instructor\n  Instructor -> Course",
+   "options": [
+    "1NF",
+    "2NF",
+    "3NF",
+    "BCNF"
+   ],
+   "answer": 2,
+   "explanation": "Every dependency has a superkey on the left or a prime attribute on the right, but some determinant is not a superkey, so BCNF fails.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization (computed from the stated dependencies, definitions as in the worksheet)"
+  },
+  {
+   "id": "s2-32",
+   "question": "Which MySQL data type is most suitable for storing a salary with two decimals?",
+   "options": [
+    "TINYINT",
+    "VARCHAR(10)",
+    "DECIMAL(10,2)",
+    "DATE"
+   ],
+   "answer": 2,
+   "explanation": "DECIMAL stores exact fixed-point numbers, which suits money.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 notes (ER model and MySQL fundamentals)"
+  },
+  {
+   "id": "s2-29",
+   "question": "Which of these is a weak entity key rule?",
+   "options": [
+    "Owner's key plus any key",
+    "Partial key and its own key",
+    "Owner's partial key alone",
+    "Partial key plus owner's key"
+   ],
+   "answer": 3,
+   "explanation": "A weak entity is identified by its own partial key together with the key of its owner entity.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 notes (ER model and MySQL fundamentals)"
+  },
+  {
+   "id": "d26",
+   "question": "Which statement about WHERE and HAVING is correct?",
+   "options": [
+    "HAVING filters rows before grouping; WHERE filters groups after",
+    "WHERE filters rows after grouping; HAVING filters groups before",
+    "WHERE and HAVING both filter groups, after grouping is done",
+    "WHERE filters rows before grouping; HAVING filters groups after"
+   ],
+   "answer": 3,
+   "explanation": "WHERE applies to individual rows before they are grouped. HAVING applies conditions to the groups, such as COUNT(*) >= 3.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (nested queries, joins and views slides)"
+  },
+  {
+   "id": "s2-34",
+   "question": "Which function returns the number of characters in a string?",
+   "options": [
+    "LENGTH()",
+    "COUNT()",
+    "SIZE()",
+    "TRIM()"
+   ],
+   "answer": 0,
+   "explanation": "LENGTH(str) gives the length of a string value, while COUNT is an aggregate over rows.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (data retrieval, joins, subqueries, views)"
+  },
+  {
+   "id": "s2-36",
+   "question": "Which keyword tests whether a subquery returns at least one row?",
+   "options": [
+    "ANY",
+    "EXISTS",
+    "BETWEEN",
+    "ALL"
+   ],
+   "answer": 1,
+   "explanation": "EXISTS is true when the subquery produces one or more rows.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (data retrieval, joins, subqueries, views)"
+  },
+  {
+   "id": "s2-22",
+   "question": "How many super keys does this relation have?\nR(A, B, C, D, E)\nDependencies:\n  A, B -> C\n  C -> D\n  D -> E",
+   "options": [
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "answer": 1,
+   "explanation": "A super key is any attribute set whose closure is all attributes. Counting them gives 8.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization (computed from the stated dependencies, definitions as in the worksheet)"
+  },
+  {
+   "id": "s2-07",
+   "question": "Which query returns exactly this result: Research, Admin?\nEMPLOYEE\n  name   salary  dno\n  Ravi   50000   1\n  Meena  65000   1\n  Karan  40000   2\n  Divya  65000   2\n  Arun   30000   3\n  Sneha  45000   NULL\n\nDEPARTMENT\n  dnumber  dname\n  1        Research\n  2        Admin\n  3        HR\n  4        Sales",
+   "options": [
+    "SELECT DISTINCT d.dname FROM DEPARTMENT d JOIN EMPLOYEE e ON e.dno = d.dnumber WHERE e.salary > 60000;",
+    "SELECT DISTINCT d.dname FROM DEPARTMENT d JOIN EMPLOYEE e ON e.dno = d.dnumber WHERE e.salary = 45000;",
+    "SELECT DISTINCT d.dname FROM DEPARTMENT d JOIN EMPLOYEE e ON e.dno = d.dnumber WHERE e.salary < 40000;",
+    "SELECT d.dname FROM DEPARTMENT d WHERE d.dnumber NOT IN (SELECT dno FROM EMPLOYEE WHERE dno IS NOT NULL);"
+   ],
+   "answer": 0,
+   "explanation": "Employees above 60000 work in departments 1 and 2. The other queries select different departments.",
+   "explanationOrigin": "ai",
+   "origin": "COMPANY database practice (course Week 8 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s2-28",
+   "question": "Two users see different subsets of the same database. Which level of the three-schema architecture gives this?",
+   "options": [
+    "External level",
+    "Internal level",
+    "Physical level",
+    "Conceptual level"
+   ],
+   "answer": 0,
+   "explanation": "The external level defines per-user views of the data.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 1 notes (introduction to DBMS and conceptual modelling)"
+  },
+  {
+   "id": "s2-37",
+   "question": "What does a view store?",
+   "options": [
+    "An index of the table",
+    "A saved SELECT query",
+    "A copy of the data",
+    "A backup of the schema"
+   ],
+   "answer": 1,
+   "explanation": "A view stores only its defining query and builds results when it is used.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (data retrieval, joins, subqueries, views)"
+  },
+  {
+   "id": "s2-30",
+   "question": "A multivalued attribute such as Phone of EMPLOYEE is mapped to a new table with which primary key?",
+   "options": [
+    "(Phone)",
+    "(Ssn, Phone)",
+    "(Ssn, Name)",
+    "(Ssn)"
+   ],
+   "answer": 1,
+   "explanation": "The new table holds the owner's key plus the attribute, and together they form the key.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 notes (ER model and MySQL fundamentals)"
+  },
+  {
+   "id": "s2-14",
+   "question": "What is the correct order of steps to normalise a relation?",
+   "options": [
+    "List the dependencies -> Find the candidate key -> Remove partial dependencies -> Remove transitive dependencies",
+    "List the dependencies -> Find the candidate key -> Remove transitive dependencies -> Remove partial dependencies",
+    "Find the candidate key -> List the dependencies -> Remove transitive dependencies -> Remove partial dependencies",
+    "List the dependencies -> Remove partial dependencies -> Find the candidate key -> Remove transitive dependencies"
+   ],
+   "answer": 0,
+   "explanation": "Find the dependencies first, then derive the key, then move to 2NF (partial dependencies) before 3NF (transitive dependencies).",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 SQL order and workflow (course notes and assignments)"
+  },
+  {
+   "id": "d23",
+   "question": "The M:N relationship ENROLLS between STUDENT and COURSE has an attribute Grade. How is it mapped to relational tables?",
+   "options": [
+    "A new table ENROLLS(Student_ID, Course_ID, Grade), keyed by Grade alone",
+    "A new table ENROLLS(Student_ID, Grade), keyed by Student_ID alone",
+    "A new table ENROLLS(Student_ID, Course_ID, Grade), keyed by both IDs",
+    "Grade is added to STUDENT with Course_ID as a foreign key"
+   ],
+   "answer": 2,
+   "explanation": "An M:N relationship needs its own table. Its key combines the participants' keys and it carries the relationship's own attributes.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 ER-to-relational mapping (course assignment and standard mapping rules)"
+  },
+  {
+   "id": "s2-24",
+   "question": "How many tables does the minimum relational schema need for this ER diagram?\nUNIVERSITY ER diagram:\n  Strong entities: STUDENT, COURSE, FACULTY, DEPARTMENT\n  M:N relationships: ENROLLS, TEACHES\n  1:N relationships: OFFERS\n  Multivalued attributes: STUDENT.Email",
+   "options": [
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "answer": 1,
+   "explanation": "One table per entity, per M:N or ternary relationship and per multivalued attribute: 4 strong + 2 M:N + 1 multivalued = 7. 1:N and 1:1 relationships use foreign keys and add no table.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 ER-to-relational mapping rules (course assignments and notes)"
+  },
+  {
+   "id": "d36",
+   "question": "What is a view in SQL?",
+   "options": [
+    "A virtual relation whose defining query is saved, not its rows",
+    "A materialised relation whose rows are saved with its query",
+    "A virtual relation whose rows are saved, not its query",
+    "A temporary relation deleted when the session ends"
+   ],
+   "answer": 0,
+   "explanation": "A view definition saves an expression. It does not create a new stored relation by evaluating the query.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (nested queries, joins and views slides)"
+  },
+  {
+   "id": "s2-21",
+   "question": "What is the highest normal form of this relation?\nACCOUNT(Acc_no, Cust_id, Balance)\nDependencies:\n  Acc_no -> Cust_id, Balance",
+   "options": [
+    "1NF",
+    "2NF",
+    "3NF",
+    "BCNF"
+   ],
+   "answer": 3,
+   "explanation": "Every determinant is a superkey.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization (computed from the stated dependencies, definitions as in the worksheet)"
+  },
+  {
+   "id": "d6",
+   "question": "Logical data independence means the ability to:",
+   "options": [
+    "change the internal schema without changing the conceptual schema",
+    "change the conceptual schema without changing the external schemas",
+    "change the external schemas without changing the conceptual schema",
+    "change the conceptual schema without changing the internal schema"
+   ],
+   "answer": 1,
+   "explanation": "Logical data independence is the ability to change the conceptual schema without changing the external schemas or the programs that use them.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 1 notes (course slides)"
+  },
+  {
+   "id": "s2-27",
+   "question": "In a DBMS, which component translates a DML query into low-level operations on stored data?",
+   "options": [
+    "Storage allocator",
+    "Transaction manager",
+    "Buffer manager",
+    "Query processor"
+   ],
+   "answer": 3,
+   "explanation": "The query processor parses, optimises and executes DML requests.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 1 notes (introduction to DBMS and conceptual modelling)"
+  },
+  {
+   "id": "d19",
+   "question": "Every EMPLOYEE must work in some DEPARTMENT, but a DEPARTMENT may exist with no employees yet. What are the participation constraints of EMPLOYEE and DEPARTMENT in WORKS_IN?",
+   "options": [
+    "EMPLOYEE partial, DEPARTMENT total",
+    "EMPLOYEE total, DEPARTMENT partial",
+    "EMPLOYEE total, DEPARTMENT total",
+    "EMPLOYEE partial, DEPARTMENT partial"
+   ],
+   "answer": 1,
+   "explanation": "Total participation means every instance must take part. Partial means an instance may or may not take part.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 notes (ER model slides)"
+  },
+  {
+   "id": "d28",
+   "question": "Using borrower(customer_name, loan_number) and depositor(customer_name, account_number), which query finds customers who have a loan but no account?",
+   "options": [
+    "SELECT DISTINCT customer_name FROM borrower WHERE customer_name IN (SELECT customer_name FROM depositor);",
+    "SELECT DISTINCT customer_name FROM borrower WHERE customer_name NOT IN (SELECT customer_name FROM depositor);",
+    "SELECT DISTINCT customer_name FROM depositor WHERE customer_name NOT IN (SELECT customer_name FROM borrower);",
+    "SELECT DISTINCT customer_name FROM borrower, depositor WHERE borrower.customer_name = depositor.customer_name;"
+   ],
+   "answer": 1,
+   "explanation": "NOT IN keeps borrowers who do not appear among the depositors. The IN version and the join give customers with both, and the swapped version gives depositors with no loan.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (nested queries, joins and views slides)"
+  },
+  {
+   "id": "s2-38",
+   "question": "Which clause can filter on the result of an aggregate function?",
+   "options": [
+    "HAVING",
+    "WHERE",
+    "ORDER BY",
+    "LIMIT"
+   ],
+   "answer": 0,
+   "explanation": "HAVING works on groups after aggregation, and WHERE works on rows before it.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (data retrieval, joins, subqueries, views)"
+  },
+  {
+   "id": "s2-08",
+   "question": "How many rows does this query return?\nSTUDENT\n  student_id  name\n  1           Asha\n  2           Ben\n  3           Chen\n  4           Dina\n  5           Evan\n  6           Farah\n\nENROLLMENT\n  student_id  course_id\n  1           101\n  1           104\n  2           101\n  3           103\n  4           103\n  6           101\n\nSELECT * FROM STUDENT s, ENROLLMENT e\nWHERE s.student_id = e.student_id;",
+   "options": [
+    "5",
+    "6",
+    "12",
+    "36"
+   ],
+   "answer": 1,
+   "explanation": "Each enrollment row matches exactly one student, so the join keeps one row per enrollment. The query returns 6 rows.",
+   "explanationOrigin": "ai",
+   "origin": "UNIVERSITY database practice (course Week 10 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "d35",
+   "question": "student has ids 1, 2, 3, 4. music has rows (id, type): (1, Piano), (2, Guitar), (2, Violin).  How many rows does  student s LEFT OUTER JOIN music m ON s.id = m.id  return?",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "7"
+   ],
+   "answer": 2,
+   "explanation": "The 3 matching rows are kept, and students 3 and 4 each add one row with NULL for the music columns: 3 + 2 = 5.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (nested queries, joins and views slides)"
+  },
+  {
+   "id": "s2-18",
+   "question": "What is the closure of {A} for this relation?\nR(A, B, C, D)\nDependencies:\n  A -> B\n  B -> C\n  C -> D",
+   "options": [
+    "{A, C, D}",
+    "{A, B, D}",
+    "{A, B, C, D}",
+    "{A, B, C}"
+   ],
+   "answer": 2,
+   "explanation": "Start from {A} and keep adding attributes whose determinants are already in the set. The result is {A, B, C, D}.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization (computed from the stated dependencies, definitions as in the worksheet)"
+  },
+  {
+   "id": "s2-25",
+   "question": "How many tables does the minimum relational schema need for this ER diagram?\nLIBRARY ER diagram:\n  Strong entities: BOOK, MEMBER, PUBLISHER\n  Weak entities: COPY\n  M:N relationships: BORROWS\n  1:N relationships: PUBLISHES\n  Multivalued attributes: BOOK.Author, MEMBER.Phone",
+   "options": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "answer": 2,
+   "explanation": "One table per entity, per M:N or ternary relationship and per multivalued attribute: 3 strong + 1 weak + 1 M:N + 2 multivalued = 7. 1:N and 1:1 relationships use foreign keys and add no table.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 ER-to-relational mapping rules (course assignments and notes)"
+  },
+  {
+   "id": "s2-16",
+   "question": "What is the highest normal form of this relation?\nSTUDENT_COURSE(Sid, Cid, Marks, Sname, Title)\nDependencies:\n  Sid, Cid -> Marks\n  Sid -> Sname\n  Cid -> Title",
+   "options": [
+    "1NF",
+    "2NF",
+    "3NF",
+    "BCNF"
+   ],
+   "answer": 0,
+   "explanation": "A non-prime attribute depends on only part of the candidate key, so 2NF fails.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization (computed from the stated dependencies, definitions as in the worksheet)"
+  },
+  {
+   "id": "s2-06",
+   "question": "Which query returns exactly this result: Lina?\nSTUDENT\n  student_id  name\n  11          Gita\n  12          Hari\n  13          Indu\n  14          Jay\n  15          Kavi\n  16          Lina\n\nENROLLMENT\n  student_id  course_id\n  11          301\n  11          304\n  12          301\n  13          302\n  14          302\n  15          303\n  15          301",
+   "options": [
+    "SELECT name FROM STUDENT WHERE student_id NOT IN (SELECT course_id FROM ENROLLMENT);",
+    "SELECT name FROM STUDENT WHERE student_id = (SELECT MIN(student_id) FROM ENROLLMENT);",
+    "SELECT name FROM STUDENT WHERE student_id IN (SELECT student_id FROM ENROLLMENT);",
+    "SELECT name FROM STUDENT WHERE student_id NOT IN (SELECT student_id FROM ENROLLMENT);"
+   ],
+   "answer": 3,
+   "explanation": "NOT IN keeps students whose id never appears in ENROLLMENT.",
+   "explanationOrigin": "ai",
+   "origin": "UNIVERSITY database practice (course Week 10 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s2-01",
+   "question": "What does this query return?\nEMPLOYEE\n  name   salary\n  Ravi   50000\n  Meena  65000\n  Karan  40000\n  Divya  65000\n  Arun   30000\n  Sneha  45000\n\nSELECT name, salary\nFROM EMPLOYEE\nWHERE salary > (SELECT AVG(salary) FROM EMPLOYEE);",
+   "options": [
+    "(Karan, 40000), (Arun, 30000), (Sneha, 45000)",
+    "(Ravi, 50000), (Meena, 65000), (Karan, 40000), (Divya, 65000), (Sneha, 45000)",
+    "(Meena, 65000), (Divya, 65000)",
+    "(Ravi, 50000), (Meena, 65000), (Divya, 65000)"
+   ],
+   "answer": 3,
+   "explanation": "The average salary is about 49167, so only salaries above that qualify. Result: (Ravi, 50000), (Meena, 65000), (Divya, 65000).",
+   "explanationOrigin": "ai",
+   "origin": "COMPANY database practice (course Week 8 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s2-15",
+   "question": "Which attribute set is the candidate key of this relation?\nSTUDENT_COURSE(Sid, Cid, Marks, Sname, Title)\nDependencies:\n  Sid, Cid -> Marks\n  Sid -> Sname\n  Cid -> Title",
+   "options": [
+    "{Sid, Title}",
+    "{Sid, Marks}",
+    "{Sid, Cid}",
+    "{Sid, Sname}"
+   ],
+   "answer": 2,
+   "explanation": "The closure of {Sid, Cid} contains every attribute and no smaller subset does, so it is the candidate key.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization (computed from the stated dependencies, definitions as in the worksheet)"
+  },
+  {
+   "id": "s2-35",
+   "question": "Which join returns all rows of the left table, even without a match on the right?",
+   "options": [
+    "SELF JOIN",
+    "INNER JOIN",
+    "LEFT JOIN",
+    "CROSS JOIN"
+   ],
+   "answer": 2,
+   "explanation": "A LEFT JOIN preserves unmatched rows from the left side and fills the right side with NULL.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (data retrieval, joins, subqueries, views)"
+  },
+  {
+   "id": "s2-31",
+   "question": "A 1:N relationship WORKS_FOR between DEPARTMENT and EMPLOYEE is best mapped by putting the foreign key in:",
+   "options": [
+    "EMPLOYEE, referencing DEPARTMENT",
+    "DEPARTMENT, referencing EMPLOYEE",
+    "A separate WORKS_FOR table only",
+    "Neither table"
+   ],
+   "answer": 0,
+   "explanation": "The foreign key goes on the N side, which is EMPLOYEE.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 notes (ER model and MySQL fundamentals)"
+  },
+  {
+   "id": "d5",
+   "question": "A DBA adds a new index to speed up a slow query. The conceptual schema and all application programs keep working unchanged. Which property does this show?",
+   "options": [
+    "Logical data independence",
+    "Physical data redundancy",
+    "Physical data independence",
+    "Logical data abstraction"
+   ],
+   "answer": 2,
+   "explanation": "Changing the internal schema (for example adding an index) without changing the conceptual schema is physical data independence.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 1 notes (course slides)"
+  },
+  {
+   "id": "s2-10",
+   "question": "Which of these queries gives an error?\nEMPLOYEE\n  name   salary  dno\n  Ravi   50000   1\n  Meena  65000   1\n  Karan  40000   2\n  Divya  65000   2\n  Arun   30000   3\n  Sneha  45000   NULL",
+   "options": [
+    "SELECT dno, AVG(salary) FROM EMPLOYEE GROUP BY dno HAVING AVG(salary) > 40000;",
+    "SELECT dno, AVG(salary) FROM EMPLOYEE WHERE salary > 40000 GROUP BY dno;",
+    "SELECT dno, COUNT(*) FROM EMPLOYEE GROUP BY dno HAVING COUNT(*) > 1;",
+    "SELECT dno, AVG(salary) FROM EMPLOYEE WHERE AVG(salary) > 40000 GROUP BY dno;"
+   ],
+   "answer": 3,
+   "explanation": "An aggregate such as AVG cannot appear in WHERE, because WHERE runs before groups exist. Aggregates belong in HAVING.",
+   "explanationOrigin": "ai",
+   "origin": "COMPANY database practice (course Week 8 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s2-09",
+   "question": "How many rows does this query return?\nEMPLOYEE\n  name   dno\n  Latha  10\n  Imran  10\n  Joel   20\n  Nisha  20\n  Omar   30\n  Pooja  NULL\n\nSELECT DISTINCT dno FROM EMPLOYEE;",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "answer": 1,
+   "explanation": "The distinct dno values are 10, 20, 30 and NULL. DISTINCT keeps one NULL. The query returns 4 rows.",
+   "explanationOrigin": "ai",
+   "origin": "COMPANY database practice (course Week 8 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s3-24",
+   "question": "How many tables does the minimum relational schema need for this ER diagram?\nCOMPANY ER diagram:\n  Strong entities: EMPLOYEE, PROJECT, DEPARTMENT\n  M:N relationships: WORKS_ON\n  1:N relationships: WORKS_FOR\n  1:1 relationships: MANAGES\n  Multivalued attributes: EMPLOYEE.Skill",
+   "options": [
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "answer": 1,
+   "explanation": "One table per entity, per M:N or ternary relationship and per multivalued attribute: 3 strong + 1 M:N + 1 multivalued = 5. 1:N and 1:1 relationships use foreign keys and add no table.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 ER-to-relational mapping rules (course assignments and notes)"
+  },
+  {
+   "id": "s3-04",
+   "question": "What does this query return?\nEMPLOYEE\n  ssn  name\n  101  Ravi\n  102  Meena\n  103  Karan\n  104  Divya\n  105  Arun\n  106  Sneha\n\nWORKS_ON\n  essn  pno  hours\n  101   11   10\n  101   12   20\n  102   11   15\n  104   13   8\n  105   13   12\n\nSELECT e.name, w.hours\nFROM EMPLOYEE e LEFT JOIN WORKS_ON w ON e.ssn = w.essn\nWHERE w.pno IS NULL;",
+   "options": [
+    "(Ravi, 20), (Meena, 15)",
+    "(Karan, NULL), (Sneha, NULL)",
+    "(Ravi, 20), (Meena, 15), (Arun, 12)",
+    "(Divya, 8)"
+   ],
+   "answer": 1,
+   "explanation": "A LEFT JOIN followed by IS NULL on the right side keeps only the employees with no WORKS_ON row. This is the unmatched-rows pattern. Result: (Karan, NULL), (Sneha, NULL).",
+   "explanationOrigin": "ai",
+   "origin": "COMPANY database practice (course Week 8 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s3-29",
+   "question": "In an ER diagram a double rectangle denotes:",
+   "options": [
+    "A derived attribute",
+    "A multivalued attribute",
+    "A strong entity",
+    "A weak entity"
+   ],
+   "answer": 3,
+   "explanation": "A double rectangle is the notation for a weak entity set.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 notes (ER model and MySQL fundamentals)"
+  },
+  {
+   "id": "d43",
+   "question": "In GRADE_REPORT from the previous question, which dependency is a partial dependency?",
+   "options": [
+    "Stud_No -> Stud_Name",
+    "Stud_Name -> Stud_No",
+    "Sub_Title -> Sub_Code",
+    "(Stud_No, Sub_Code) -> Score"
+   ],
+   "answer": 0,
+   "explanation": "Stud_Name depends on only part of the key (Stud_No), which is a partial dependency and breaks 2NF.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization worksheet and standard definitions"
+  },
+  {
+   "id": "s3-08",
+   "question": "How many rows does this query return?\nEMPLOYEE\n  name\n  Ravi\n  Meena\n  Karan\n  Divya\n  Arun\n  Sneha\n\nDEPARTMENT\n  dname\n  Research\n  Admin\n  HR\n  Sales\n\nSELECT e.name, d.dname\nFROM EMPLOYEE e, DEPARTMENT d;",
+   "options": [
+    "4",
+    "6",
+    "10",
+    "24"
+   ],
+   "answer": 3,
+   "explanation": "With no join condition every employee pairs with every department: 6 x 4. The query returns 24 rows.",
+   "explanationOrigin": "ai",
+   "origin": "COMPANY database practice (course Week 8 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s3-13",
+   "question": "In the COMPANY database you must remove a department that has employees and project assignments. Which delete order avoids foreign-key errors?",
+   "options": [
+    "DELETE FROM DEPARTMENT -> DELETE FROM EMPLOYEE -> DELETE FROM WORKS_ON",
+    "DELETE FROM WORKS_ON -> DELETE FROM EMPLOYEE -> DELETE FROM DEPARTMENT",
+    "DELETE FROM EMPLOYEE -> DELETE FROM WORKS_ON -> DELETE FROM DEPARTMENT",
+    "DELETE FROM WORKS_ON -> DELETE FROM DEPARTMENT -> DELETE FROM EMPLOYEE"
+   ],
+   "answer": 1,
+   "explanation": "Child rows go first: WORKS_ON refers to EMPLOYEE, and EMPLOYEE refers to DEPARTMENT.",
+   "explanationOrigin": "ai",
+   "origin": "COMPANY database practice (course Week 8 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s3-09",
+   "question": "How many rows does this query return?\nSTUDENT\n  student_id  name\n  1           Asha\n  2           Ben\n  3           Chen\n  4           Dina\n  5           Evan\n  6           Farah\n\nENROLLMENT\n  student_id  course_id\n  1           101\n  1           104\n  2           101\n  3           103\n  4           103\n  6           101\n\nSELECT s.name\nFROM STUDENT s LEFT JOIN ENROLLMENT e ON s.student_id = e.student_id;",
+   "options": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "answer": 2,
+   "explanation": "Matched students repeat once per enrollment, and unmatched students still appear once. The query returns 7 rows.",
+   "explanationOrigin": "ai",
+   "origin": "UNIVERSITY database practice (course Week 10 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s3-19",
+   "question": "What is the highest normal form of this relation?\nR(A, B, C)\nDependencies:\n  A, B -> C\n  C -> B",
+   "options": [
+    "1NF",
+    "2NF",
+    "3NF",
+    "BCNF"
+   ],
+   "answer": 2,
+   "explanation": "Every dependency has a superkey on the left or a prime attribute on the right, but some determinant is not a superkey, so BCNF fails.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization (computed from the stated dependencies, definitions as in the worksheet)"
+  },
+  {
+   "id": "s3-14",
+   "question": "What is the correct order of steps when reducing an ER diagram to tables?",
+   "options": [
+    "Map weak entities -> Map strong entities -> Map 1:N relationships -> Map M:N relationships -> Map multivalued attributes",
+    "Map strong entities -> Map 1:N relationships -> Map weak entities -> Map M:N relationships -> Map multivalued attributes",
+    "Map strong entities -> Map weak entities -> Map 1:N relationships -> Map M:N relationships -> Map multivalued attributes",
+    "Map strong entities -> Map weak entities -> Map M:N relationships -> Map 1:N relationships -> Map multivalued attributes"
+   ],
+   "answer": 2,
+   "explanation": "Strong entities come first, because weak entities need an owner's key, and the foreign keys of relationships need the entity tables to exist.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 ER-to-relational mapping (standard mapping order)"
+  },
+  {
+   "id": "s3-37",
+   "question": "Which join condition type produces a Cartesian product?",
+   "options": [
+    "A USING clause",
+    "No join condition",
+    "Equality on keys",
+    "Inequality on keys"
+   ],
+   "answer": 1,
+   "explanation": "Without a condition every row of one table pairs with every row of the other.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (data retrieval, joins, subqueries, views)"
+  },
+  {
+   "id": "s3-25",
+   "question": "How many tables does the minimum relational schema need for this ER diagram?\nUNIVERSITY ER diagram:\n  Strong entities: STUDENT, COURSE\n  Weak entities: SECTION\n  M:N relationships: ENROLLS_IN\n  Multivalued attributes: STUDENT.Phone",
+   "options": [
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "answer": 1,
+   "explanation": "One table per entity, per M:N or ternary relationship and per multivalued attribute: 2 strong + 1 weak + 1 M:N + 1 multivalued = 5. 1:N and 1:1 relationships use foreign keys and add no table.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 ER-to-relational mapping rules (course assignments and notes)"
+  },
+  {
+   "id": "s3-32",
+   "question": "Which statement removes all rows but keeps the table structure?",
+   "options": [
+    "TRUNCATE TABLE",
+    "ALTER TABLE",
+    "DROP TABLE",
+    "DROP DATABASE"
+   ],
+   "answer": 0,
+   "explanation": "TRUNCATE empties the table and leaves its definition in place.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 notes (ER model and MySQL fundamentals)"
+  },
+  {
+   "id": "s3-38",
+   "question": "Which of these updates through a view is usually NOT allowed?",
+   "options": [
+    "Update of a view selecting all columns",
+    "Update of a view with WHERE",
+    "Update of a simple one-table view",
+    "Update of a view with GROUP BY"
+   ],
+   "answer": 3,
+   "explanation": "A view with aggregation does not map each view row to one base row, so it is not updatable.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (data retrieval, joins, subqueries, views)"
+  },
+  {
+   "id": "s3-01",
+   "question": "What does this query return?\nSTUDENT\n  dept_id  cgpa\n  10       8.5\n  10       7.2\n  20       9.1\n  20       6.8\n  30       8\n  10       9\n\nSELECT dept_id, AVG(cgpa)\nFROM STUDENT\nGROUP BY dept_id\nHAVING AVG(cgpa) > 8;",
+   "options": [
+    "(20, 7.95)",
+    "(10, 8.23333)",
+    "(10, 8.23333), (30, 8)",
+    "(10, 8.23333), (20, 7.95)"
+   ],
+   "answer": 1,
+   "explanation": "Department 10 averages (8.5 + 7.2 + 9.0) / 3, about 8.23. Department 20 averages 7.95 and department 30 averages 8.0. Result: (10, 8.23333).",
+   "explanationOrigin": "ai",
+   "origin": "UNIVERSITY database practice (course Week 10 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s3-11",
+   "question": "Which of these queries gives an error?\nSTUDENT\n  name   dept_id\n  Asha   10\n  Ben    10\n  Chen   20\n  Dina   20\n  Evan   30\n  Farah  10",
+   "options": [
+    "SELECT dept_id, COUNT(*) FROM STUDENT WHERE dept_id > 10 GROUP BY dept_id;",
+    "SELECT dept_id, COUNT(*) FROM STUDENT GROUP BY dept_id ORDER BY dept_id;",
+    "SELECT dept_id, COUNT(*) FROM STUDENT GROUP BY dept_id HAVING COUNT(*) > 1;",
+    "SELECT dept_id, COUNT(*) FROM STUDENT HAVING COUNT(*) > 1 GROUP BY dept_id;"
+   ],
+   "answer": 3,
+   "explanation": "GROUP BY must come before HAVING. Writing HAVING first is a syntax error.",
+   "explanationOrigin": "ai",
+   "origin": "UNIVERSITY database practice (course Week 10 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s3-05",
+   "question": "Which query returns exactly this result: Asha, Chen, Farah?\nSTUDENT\n  name   cgpa\n  Asha   8.5\n  Ben    7.2\n  Chen   9.1\n  Dina   6.8\n  Evan   8\n  Farah  9",
+   "options": [
+    "SELECT name FROM STUDENT WHERE cgpa >= 8;",
+    "SELECT name FROM STUDENT WHERE cgpa >= 8.5;",
+    "SELECT name FROM STUDENT WHERE cgpa >= 9;",
+    "SELECT name FROM STUDENT WHERE cgpa > 8.5;"
+   ],
+   "answer": 1,
+   "explanation": "Asha has exactly 8.5, so >= includes her while > would not.",
+   "explanationOrigin": "ai",
+   "origin": "UNIVERSITY database practice (course Week 10 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "d49",
+   "question": "Which statement about 3NF and BCNF is correct?",
+   "options": [
+    "3NF implies BCNF, but BCNF does not imply 3NF",
+    "BCNF implies 3NF, and 3NF implies BCNF as well",
+    "Neither normal form implies the other",
+    "BCNF implies 3NF, but 3NF does not imply BCNF"
+   ],
+   "answer": 3,
+   "explanation": "BCNF is stricter than 3NF, so BCNF implies 3NF. The reverse can fail.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization worksheet and standard definitions"
+  },
+  {
+   "id": "s3-16",
+   "question": "Which attribute set is the candidate key of this relation?\nEMP_DEPT(Ssn, Ename, Bdate, Dnumber, Dname, Dmgr_ssn)\nDependencies:\n  Ssn -> Ename, Bdate, Dnumber\n  Dnumber -> Dname, Dmgr_ssn",
+   "options": [
+    "{Ename}",
+    "{Bdate}",
+    "{Dname}",
+    "{Ssn}"
+   ],
+   "answer": 3,
+   "explanation": "The closure of {Ssn} contains every attribute and no smaller subset does, so it is the candidate key.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization (computed from the stated dependencies, definitions as in the worksheet)"
+  },
+  {
+   "id": "d44",
+   "question": "Which decomposition of GRADE_REPORT(Stud_No, Sub_Code, Stud_Name, Sub_Title, Score) removes the partial dependencies and keeps the data linked?",
+   "options": [
+    "STUDENT(Stud_No, Stud_Name); SUBJECT(Sub_Code, Sub_Title); GRADE(Stud_No, Sub_Code, Score)",
+    "STUDENT(Stud_No, Stud_Name); SUBJECT(Sub_Code, Sub_Title); GRADE(Stud_No, Sub_Title, Score)",
+    "STUDENT(Stud_No, Stud_Name, Score); SUBJECT(Sub_Code, Sub_Title); GRADE(Stud_No, Sub_Code)",
+    "STUDENT(Stud_No, Stud_Name); SUBJECT(Sub_Code, Sub_Title, Score); GRADE(Stud_No, Sub_Code)"
+   ],
+   "answer": 0,
+   "explanation": "Each non-key fact moves to a table keyed by the part of the key it depends on. GRADE keeps the full key and links the others by foreign keys.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization worksheet and standard definitions"
+  },
+  {
+   "id": "s3-28",
+   "question": "A change in the conceptual schema that leaves user views unaffected shows:",
+   "options": [
+    "Physical data independence",
+    "Entity integrity",
+    "Logical data independence",
+    "Data redundancy"
+   ],
+   "answer": 2,
+   "explanation": "Logical data independence protects the external schema from conceptual changes.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 1 notes (introduction to DBMS and conceptual modelling)"
+  },
+  {
+   "id": "s3-23",
+   "question": "How many tables does the minimum relational schema need for this ER diagram?\nHOSPITAL ER diagram:\n  Strong entities: DOCTOR, PATIENT, DRUG, WARD\n  M:N relationships: TREATS\n  Ternary relationships: PRESCRIBES (DOCTOR, PATIENT, DRUG)\n  1:N relationships: ADMITTED_TO\n  Multivalued attributes: PATIENT.Allergy",
+   "options": [
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "answer": 1,
+   "explanation": "One table per entity, per M:N or ternary relationship and per multivalued attribute: 4 strong + 1 M:N + 1 ternary + 1 multivalued = 7. 1:N and 1:1 relationships use foreign keys and add no table.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 ER-to-relational mapping rules (course assignments and notes)"
+  },
+  {
+   "id": "d50",
+   "question": "R(Student, Course, Instructor) has the dependencies (Student, Course) -> Instructor and Instructor -> Course. Which statement is correct?",
+   "options": [
+    "R is in BCNF, not in 3NF",
+    "R is in 2NF, not in 3NF",
+    "R is in 3NF, not in BCNF",
+    "R is in 1NF, not in 2NF"
+   ],
+   "answer": 2,
+   "explanation": "The candidate keys are (Student, Course) and (Student, Instructor), so all three attributes are prime. Instructor -> Course keeps R in 3NF because Course is prime, but Instructor is not a superkey, so BCNF fails.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization worksheet and standard definitions"
+  },
+  {
+   "id": "d41",
+   "question": "R(A, B, C, D) has the dependencies A -> B, B -> C and C -> D. Which single attribute is a candidate key of R?",
+   "options": [
+    "B",
+    "C",
+    "A",
+    "D"
+   ],
+   "answer": 2,
+   "explanation": "The closure of A is {A, B, C, D}, so A determines everything. B+ = {B, C, D}, C+ = {C, D} and D+ = {D} each miss A.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization worksheet and standard definitions"
+  },
+  {
+   "id": "s3-27",
+   "question": "Which database model arranges data in tables with rows and columns?",
+   "options": [
+    "Object model",
+    "Hierarchical model",
+    "Network model",
+    "Relational model"
+   ],
+   "answer": 3,
+   "explanation": "The relational model represents data as relations (tables).",
+   "explanationOrigin": "ai",
+   "origin": "Unit 1 notes (introduction to DBMS and conceptual modelling)"
+  },
+  {
+   "id": "s3-17",
+   "question": "Which dependency causes a transitive dependency, breaking 3NF?\nEMPLOYEE(Emp_id, Emp_name, Dno, Dname, Dloc)\nDependencies:\n  Emp_id -> Emp_name, Dno\n  Dno -> Dname, Dloc",
+   "options": [
+    "Dno -> Dname, Dloc",
+    "Dloc -> Emp_id",
+    "Emp_name -> Emp_id",
+    "Dname -> Emp_id"
+   ],
+   "answer": 0,
+   "explanation": "In Dno -> Dname, Dloc the left side is a non-key attribute, so the key determines the right side only indirectly.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization (computed from the stated dependencies, definitions as in the worksheet)"
+  },
+  {
+   "id": "s3-33",
+   "question": "Which operator checks a value against a pattern?",
+   "options": [
+    "EXISTS",
+    "LIKE",
+    "IN",
+    "BETWEEN"
+   ],
+   "answer": 1,
+   "explanation": "LIKE matches a string against a pattern with % and _.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (data retrieval, joins, subqueries, views)"
+  },
+  {
+   "id": "s3-34",
+   "question": "What does the pattern LIKE '_a%' match?",
+   "options": [
+    "Strings with a as 1st character",
+    "Strings with a as last character",
+    "Strings with a as 2nd character",
+    "Strings that contain only a"
+   ],
+   "answer": 2,
+   "explanation": "_ stands for exactly one character, so a must be the second character.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (data retrieval, joins, subqueries, views)"
+  },
+  {
+   "id": "s3-12",
+   "question": "Which is the correct order in which the clauses of a query must be written?",
+   "options": [
+    "SELECT -> FROM -> GROUP BY -> WHERE -> HAVING -> ORDER BY",
+    "SELECT -> FROM -> WHERE -> GROUP BY -> HAVING -> ORDER BY",
+    "SELECT -> FROM -> WHERE -> HAVING -> GROUP BY -> ORDER BY",
+    "FROM -> SELECT -> WHERE -> GROUP BY -> HAVING -> ORDER BY"
+   ],
+   "answer": 1,
+   "explanation": "The written order is SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY. It differs from the logical processing order.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 SQL order and workflow (course notes and assignments)"
+  },
+  {
+   "id": "s3-26",
+   "question": "Which person is responsible for defining the database schema and granting access?",
+   "options": [
+    "Application programmer",
+    "End user",
+    "Database administrator",
+    "Systems analyst"
+   ],
+   "answer": 2,
+   "explanation": "The DBA defines schemas, grants access and tunes performance.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 1 notes (introduction to DBMS and conceptual modelling)"
+  },
+  {
+   "id": "s3-20",
+   "question": "Which of these dependencies is a partial dependency?\nSTUDENT_COURSE(Sid, Cid, Marks, Sname, Title)\nDependencies:\n  Sid, Cid -> Marks\n  Sid -> Sname\n  Cid -> Title",
+   "options": [
+    "Sname -> Sid",
+    "Marks -> Sid",
+    "Title -> Cid",
+    "Sid -> Sname"
+   ],
+   "answer": 3,
+   "explanation": "Sid -> Sname makes a non-prime attribute depend on only part of the candidate key, which breaks 2NF.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization (computed from the stated dependencies, definitions as in the worksheet)"
+  },
+  {
+   "id": "d45",
+   "question": "In STAFF(Staff_ID, Staff_Name, Dept_No, Dept_Title) with Staff_ID -> Staff_Name, Dept_No and Dept_No -> Dept_Title, which is the transitive dependency?",
+   "options": [
+    "Staff_ID -> Staff_Name -> Dept_No",
+    "Dept_No -> Staff_ID -> Staff_Name",
+    "Staff_ID -> Dept_Title -> Dept_No",
+    "Staff_ID -> Dept_No -> Dept_Title"
+   ],
+   "answer": 3,
+   "explanation": "A non-key attribute (Dept_Title) depends on the key through another non-key attribute (Dept_No). That is a transitive dependency and breaks 3NF.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization worksheet and standard definitions"
+  },
+  {
+   "id": "s3-07",
+   "question": "Which query returns exactly this result: Geology?\nDEPARTMENT\n  dept_id  dept_name\n  1        Physics\n  2        Biology\n  3        Chemistry\n  4        Geology\n\nSTUDENT\n  name  dept_id\n  Gita  1\n  Hari  1\n  Indu  2\n  Jay   2\n  Kavi  3\n  Lina  NULL",
+   "options": [
+    "SELECT dept_name FROM DEPARTMENT WHERE dept_id NOT IN (SELECT dept_id FROM STUDENT);",
+    "SELECT dept_name FROM DEPARTMENT WHERE dept_id IN (SELECT dept_id FROM STUDENT);",
+    "SELECT dept_name FROM DEPARTMENT WHERE dept_id NOT IN (SELECT dept_id FROM STUDENT WHERE dept_id IS NOT NULL);",
+    "SELECT d.dept_name FROM DEPARTMENT d JOIN STUDENT s ON d.dept_id = s.dept_id GROUP BY d.dept_name HAVING COUNT(*) = 1;"
+   ],
+   "answer": 2,
+   "explanation": "STUDENT.dept_id contains a NULL, so a plain NOT IN returns no rows at all. Filtering NULLs out of the subquery makes NOT IN work.",
+   "explanationOrigin": "ai",
+   "origin": "UNIVERSITY database practice (course Week 10 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s3-35",
+   "question": "Which function returns the current date in MySQL?",
+   "options": [
+    "CURDATE()",
+    "TODAY()",
+    "NOW_DATE()",
+    "DATEVAL()"
+   ],
+   "answer": 0,
+   "explanation": "CURDATE() returns the current date without the time.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (data retrieval, joins, subqueries, views)"
+  },
+  {
+   "id": "s3-15",
+   "question": "Which attribute set is the candidate key of this relation?\nEMP_PROJ(Ssn, Pnumber, Hours, Ename, Pname, Plocation)\nDependencies:\n  Ssn, Pnumber -> Hours\n  Ssn -> Ename\n  Pnumber -> Pname, Plocation",
+   "options": [
+    "{Ssn, Pnumber}",
+    "{Hours, Ename}",
+    "{Hours, Pname}",
+    "{Ename, Pname}"
+   ],
+   "answer": 0,
+   "explanation": "The closure of {Ssn, Pnumber} contains every attribute and no smaller subset does, so it is the candidate key.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization (computed from the stated dependencies, definitions as in the worksheet)"
+  },
+  {
+   "id": "s3-18",
+   "question": "What is the highest normal form of this relation?\nR(A, B, C, D)\nDependencies:\n  A -> B\n  B -> C\n  C -> D",
+   "options": [
+    "1NF",
+    "2NF",
+    "3NF",
+    "BCNF"
+   ],
+   "answer": 1,
+   "explanation": "There is no partial dependency, but a non-prime attribute depends on another non-prime attribute (a transitive dependency), so 3NF fails.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization (computed from the stated dependencies, definitions as in the worksheet)"
+  },
+  {
+   "id": "s3-21",
+   "question": "What is the closure of {Dnumber} for this relation?\nEMP_DEPT(Ssn, Ename, Bdate, Dnumber, Dname, Dmgr_ssn)\nDependencies:\n  Ssn -> Ename, Bdate, Dnumber\n  Dnumber -> Dname, Dmgr_ssn",
+   "options": [
+    "{Dnumber, Dname, Dmgr_ssn}",
+    "{Dnumber, Dmgr_ssn}",
+    "{Ssn, Dnumber, Dname, Dmgr_ssn}",
+    "{Bdate, Dnumber, Dname, Dmgr_ssn}"
+   ],
+   "answer": 0,
+   "explanation": "Start from {Dnumber} and keep adding attributes whose determinants are already in the set. The result is {Dnumber, Dname, Dmgr_ssn}.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization (computed from the stated dependencies, definitions as in the worksheet)"
+  },
+  {
+   "id": "s3-03",
+   "question": "What does this query return?\nDEPARTMENT\n  dept_id  dept_name\n  1        Physics\n  2        Biology\n  3        Chemistry\n  4        Geology\n\nSTUDENT\n  name  dept_id  cgpa\n  Gita  1        8.2\n  Hari  1        6.9\n  Indu  2        9.3\n  Jay   2        7.4\n  Kavi  3        8.8\n  Lina  NULL     7.9\n\nSELECT DISTINCT d.dept_name\nFROM DEPARTMENT d JOIN STUDENT s ON d.dept_id = s.dept_id\nWHERE s.cgpa > 8.5;",
+   "options": [
+    "Physics, Biology, Chemistry",
+    "Physics",
+    "Biology",
+    "Biology, Chemistry"
+   ],
+   "answer": 3,
+   "explanation": "Only cgpa values 9.3 (Biology) and 8.8 (Chemistry) exceed 8.5. Result: Biology, Chemistry.",
+   "explanationOrigin": "ai",
+   "origin": "UNIVERSITY database practice (course Week 10 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s3-10",
+   "question": "Which of these queries gives an error?\nEMPLOYEE\n  name   dno\n  Ravi   1\n  Meena  1\n  Karan  2\n  Divya  2\n  Arun   3\n  Sneha  NULL\n\nDEPARTMENT\n  dnumber  dname\n  1        Research\n  2        Admin\n  3        HR\n  4        Sales",
+   "options": [
+    "SELECT name FROM EMPLOYEE WHERE dno IN (SELECT dnumber, dname FROM DEPARTMENT);",
+    "SELECT name FROM EMPLOYEE WHERE dno IN (SELECT dnumber FROM DEPARTMENT);",
+    "SELECT name FROM EMPLOYEE WHERE dno NOT IN (SELECT dnumber FROM DEPARTMENT WHERE dname = 'HR');",
+    "SELECT name, dno FROM EMPLOYEE WHERE dno IN (SELECT dnumber FROM DEPARTMENT) ORDER BY name;"
+   ],
+   "answer": 0,
+   "explanation": "A subquery used with IN must return a single column. Returning two columns raises an error.",
+   "explanationOrigin": "ai",
+   "origin": "COMPANY database practice (course Week 8 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s3-36",
+   "question": "Which statement about NULL is true?",
+   "options": [
+    "NULL = 0 evaluates to TRUE",
+    "NULL = NULL evaluates to TRUE",
+    "NULL = '' evaluates to TRUE",
+    "NULL = NULL evaluates to UNKNOWN"
+   ],
+   "answer": 3,
+   "explanation": "Comparisons with NULL give UNKNOWN. IS NULL must be used to test for NULL.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (data retrieval, joins, subqueries, views)"
+  },
+  {
+   "id": "s3-06",
+   "question": "Which query returns exactly this result: Ravi?\nEMPLOYEE\n  ssn  name\n  101  Ravi\n  102  Meena\n  103  Karan\n  104  Divya\n  105  Arun\n  106  Sneha\n\nWORKS_ON\n  essn  pno  hours\n  101   11   10\n  101   12   20\n  102   11   15\n  104   13   8\n  105   13   12",
+   "options": [
+    "SELECT e.name FROM EMPLOYEE e JOIN WORKS_ON w ON e.ssn = w.essn GROUP BY e.ssn, e.name HAVING COUNT(*) >= 2;",
+    "SELECT e.name FROM EMPLOYEE e JOIN WORKS_ON w ON e.ssn = w.essn GROUP BY e.ssn, e.name HAVING COUNT(*) = 1;",
+    "SELECT e.name FROM EMPLOYEE e JOIN WORKS_ON w ON e.ssn = w.essn GROUP BY e.ssn, e.name HAVING MAX(w.hours) >= 15;",
+    "SELECT e.name FROM EMPLOYEE e JOIN WORKS_ON w ON e.ssn = w.essn GROUP BY e.ssn, e.name HAVING COUNT(*) >= 1;"
+   ],
+   "answer": 0,
+   "explanation": "Only Ravi (ssn 101) appears in two WORKS_ON rows.",
+   "explanationOrigin": "ai",
+   "origin": "COMPANY database practice (course Week 8 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s3-22",
+   "question": "How many candidate keys does this relation have?\nR(A, B, C, D)\nDependencies:\n  A -> B\n  C -> D",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 0,
+   "explanation": "Computing closures shows 1 minimal attribute set(s) that determine every attribute.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization (computed from the stated dependencies, definitions as in the worksheet)"
+  },
+  {
+   "id": "s3-30",
+   "question": "An ER diagram has a ternary relationship among three entities. It maps to:",
+   "options": [
+    "A table holding two of the keys",
+    "A foreign key in one entity",
+    "A column in one entity table",
+    "A table holding all three keys"
+   ],
+   "answer": 3,
+   "explanation": "A ternary relationship becomes a table that holds the keys of all three participants.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 notes (ER model and MySQL fundamentals)"
+  },
+  {
+   "id": "s3-31",
+   "question": "Total participation of EMPLOYEE in WORKS_FOR means:",
+   "options": [
+    "Every department has an employee",
+    "Every employee has a manager",
+    "Every employee has a department",
+    "Every department has a manager"
+   ],
+   "answer": 2,
+   "explanation": "Total participation requires each entity instance to take part in the relationship.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 notes (ER model and MySQL fundamentals)"
+  },
+  {
+   "id": "s3-02",
+   "question": "What does this query return?\nEMPLOYEE\n  name   salary  dno\n  Latha  70000   10\n  Imran  48000   10\n  Joel   48000   20\n  Nisha  36000   20\n  Omar   52000   30\n  Pooja  60000   NULL\n\nSELECT e.name\nFROM EMPLOYEE e\nWHERE e.salary > (SELECT AVG(salary) FROM EMPLOYEE WHERE dno = e.dno);",
+   "options": [
+    "Imran, Nisha",
+    "Latha, Joel",
+    "Latha, Joel, Omar",
+    "Latha, Pooja"
+   ],
+   "answer": 1,
+   "explanation": "This is a correlated subquery: each employee is compared with the average of their own department. A lone employee equals their own average, and a NULL department gives no match. Result: Latha, Joel.",
+   "explanationOrigin": "ai",
+   "origin": "COMPANY database practice (course Week 8 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s4-28",
+   "question": "Which constraint ensures a foreign key value matches an existing primary key value?",
+   "options": [
+    "Referential integrity",
+    "Relational integrity",
+    "Cardinality integrity",
+    "Participation integrity"
+   ],
+   "answer": 0,
+   "explanation": "Referential integrity requires foreign keys to refer to existing keys or be NULL.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 1 notes (introduction to DBMS and conceptual modelling)"
+  },
+  {
+   "id": "s4-17",
+   "question": "Which dependency causes a transitive dependency, breaking 3NF?\nSUPPLIER(Supplier, City, Status)\nDependencies:\n  Supplier -> City, Status\n  City -> Status",
+   "options": [
+    "City -> Supplier",
+    "City -> Status",
+    "Status -> Supplier",
+    "Supplier -> City, Status"
+   ],
+   "answer": 1,
+   "explanation": "In City -> Status the left side is a non-key attribute, so the key determines the right side only indirectly.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization (computed from the stated dependencies, definitions as in the worksheet)"
+  },
+  {
+   "id": "s4-35",
+   "question": "A self join is used to:",
+   "options": [
+    "Compare rows of the same table",
+    "Join two copies of the database",
+    "Join a table with a view only",
+    "Join without any condition"
+   ],
+   "answer": 0,
+   "explanation": "A table is joined with itself using two aliases, for example employee and supervisor.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (data retrieval, joins, subqueries, views)"
+  },
+  {
+   "id": "s4-34",
+   "question": "Which aggregate ignores NULL values?",
+   "options": [
+    "COUNT(*)",
+    "ROW_NUMBER()",
+    "NOW()",
+    "AVG()"
+   ],
+   "answer": 3,
+   "explanation": "AVG, SUM, MIN and MAX skip NULLs, while COUNT(*) counts rows.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (data retrieval, joins, subqueries, views)"
+  },
+  {
+   "id": "s4-24",
+   "question": "How many tables does the minimum relational schema need for this ER diagram?\nSCHOOL ER diagram:\n  Strong entities: STUDENT, TEACHER, SUBJECT\n  M:N relationships: TEACHES, STUDIES\n  1:N relationships: ADVISES",
+   "options": [
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "answer": 1,
+   "explanation": "One table per entity, per M:N or ternary relationship and per multivalued attribute: 3 strong + 2 M:N = 5. 1:N and 1:1 relationships use foreign keys and add no table.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 ER-to-relational mapping rules (course assignments and notes)"
+  },
+  {
+   "id": "s4-10",
+   "question": "Which of these queries gives an error?\nEMPLOYEE\n  ssn  name   salary  dno\n  101  Ravi   50000   1\n  102  Meena  65000   1\n  103  Karan  40000   2\n  104  Divya  65000   2\n  105  Arun   30000   3\n  106  Sneha  45000   NULL",
+   "options": [
+    "SELECT name FROM EMPLOYEE WHERE salary >= (SELECT MIN(salary) FROM EMPLOYEE WHERE dno = 1);",
+    "SELECT name FROM EMPLOYEE WHERE salary = (SELECT salary FROM EMPLOYEE WHERE ssn = 101);",
+    "SELECT name FROM EMPLOYEE WHERE dno = (SELECT dno FROM EMPLOYEE WHERE ssn = 101);",
+    "SELECT name FROM EMPLOYEE WHERE salary = (SELECT salary, dno FROM EMPLOYEE WHERE ssn = 101);"
+   ],
+   "answer": 3,
+   "explanation": "A scalar comparison needs a subquery that returns one column. Returning salary and dno together is an error.",
+   "explanationOrigin": "ai",
+   "origin": "COMPANY database practice (course Week 8 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s4-21",
+   "question": "What is the closure of {Sid} for this relation?\nSTUDENT_DEPT(Sid, Sname, Dept_id, Dept_name, Hod)\nDependencies:\n  Sid -> Sname, Dept_id\n  Dept_id -> Dept_name, Hod",
+   "options": [
+    "{Sid, Sname, Dept_id, Dept_name, Hod}",
+    "{Sid, Sname, Dept_name, Hod}",
+    "{Sid}",
+    "{Sid, Dept_id, Dept_name, Hod}"
+   ],
+   "answer": 0,
+   "explanation": "Start from {Sid} and keep adding attributes whose determinants are already in the set. The result is {Sid, Sname, Dept_id, Dept_name, Hod}.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization (computed from the stated dependencies, definitions as in the worksheet)"
+  },
+  {
+   "id": "s4-15",
+   "question": "Which attribute set is the candidate key of this relation?\nSTUDENT_DEPT(Sid, Sname, Dept_id, Dept_name, Hod)\nDependencies:\n  Sid -> Sname, Dept_id\n  Dept_id -> Dept_name, Hod",
+   "options": [
+    "{Sname}",
+    "{Sid}",
+    "{Hod}",
+    "{Dept_id}"
+   ],
+   "answer": 1,
+   "explanation": "The closure of {Sid} contains every attribute and no smaller subset does, so it is the candidate key.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization (computed from the stated dependencies, definitions as in the worksheet)"
+  },
+  {
+   "id": "s4-04",
+   "question": "What does this query return?\nEMPLOYEE\n  name   salary  dno\n  Latha  70000   10\n  Imran  48000   10\n  Joel   48000   20\n  Nisha  36000   20\n  Omar   52000   30\n  Pooja  60000   NULL\n\nSELECT name FROM EMPLOYEE WHERE dno = 10\nUNION\nSELECT name FROM EMPLOYEE WHERE salary > 50000\nORDER BY name;",
+   "options": [
+    "Imran, Latha, Omar, Pooja",
+    "Latha",
+    "Imran",
+    "Imran, Latha, Latha, Omar, Pooja"
+   ],
+   "answer": 0,
+   "explanation": "UNION merges the two lists and removes duplicates, so Latha (who is in both) appears once. UNION ALL would keep her twice. Result: Imran, Latha, Omar, Pooja.",
+   "explanationOrigin": "ai",
+   "origin": "COMPANY database practice (course Week 8 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s4-12",
+   "question": "An uncorrelated subquery such as WHERE salary > (SELECT AVG(salary) FROM EMPLOYEE) runs in which order?",
+   "options": [
+    "Run the inner query -> Replace it with its single value -> Test each outer row -> Return the matching rows",
+    "Replace it with its single value -> Run the inner query -> Test each outer row -> Return the matching rows",
+    "Test each outer row -> Run the inner query -> Replace it with its single value -> Return the matching rows",
+    "Run the inner query -> Test each outer row -> Replace it with its single value -> Return the matching rows"
+   ],
+   "answer": 0,
+   "explanation": "The inner query is evaluated once first, its value stands in for the subquery, and then the outer rows are tested against it.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 SQL order and workflow (course notes and assignments)"
+  },
+  {
+   "id": "s4-09",
+   "question": "How many rows does this query return?\nEMPLOYEE\n  ssn  name\n  101  Ravi\n  102  Meena\n  103  Karan\n  104  Divya\n  105  Arun\n  106  Sneha\n\nWORKS_ON\n  essn  pno  hours\n  101   11   10\n  101   12   20\n  102   11   15\n  104   13   8\n  105   13   12\n\nSELECT e.name\nFROM EMPLOYEE e JOIN WORKS_ON w ON e.ssn = w.essn;",
+   "options": [
+    "4",
+    "5",
+    "6",
+    "11"
+   ],
+   "answer": 1,
+   "explanation": "One row appears per WORKS_ON row that has a matching employee. Ravi appears twice. The query returns 5 rows.",
+   "explanationOrigin": "ai",
+   "origin": "COMPANY database practice (course Week 8 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s4-30",
+   "question": "A derived attribute such as Age is shown in an ER diagram as:",
+   "options": [
+    "An underlined ellipse",
+    "A diamond",
+    "A double ellipse",
+    "A dashed ellipse"
+   ],
+   "answer": 3,
+   "explanation": "A dashed ellipse marks an attribute that can be computed from others.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 notes (ER model and MySQL fundamentals)"
+  },
+  {
+   "id": "s4-23",
+   "question": "How many tables does the minimum relational schema need for this ER diagram?\nBANK ER diagram:\n  Strong entities: CUSTOMER, BRANCH, ACCOUNT\n  Weak entities: TRANSACTION\n  M:N relationships: DEPOSITOR\n  1:N relationships: HAS\n  Multivalued attributes: CUSTOMER.Phone",
+   "options": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "answer": 1,
+   "explanation": "One table per entity, per M:N or ternary relationship and per multivalued attribute: 3 strong + 1 weak + 1 M:N + 1 multivalued = 6. 1:N and 1:1 relationships use foreign keys and add no table.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 ER-to-relational mapping rules (course assignments and notes)"
+  },
+  {
+   "id": "s4-25",
+   "question": "How many tables does the minimum relational schema need for this ER diagram?\nAIRLINE ER diagram:\n  Strong entities: FLIGHT, PASSENGER, AIRPORT\n  Weak entities: SEAT\n  M:N relationships: BOOKS\n  1:N relationships: DEPARTS_FROM\n  Multivalued attributes: PASSENGER.Phone, PASSENGER.Meal",
+   "options": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "answer": 2,
+   "explanation": "One table per entity, per M:N or ternary relationship and per multivalued attribute: 3 strong + 1 weak + 1 M:N + 2 multivalued = 7. 1:N and 1:1 relationships use foreign keys and add no table.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 ER-to-relational mapping rules (course assignments and notes)"
+  },
+  {
+   "id": "s4-19",
+   "question": "What is the highest normal form of this relation?\nR(A, B, C)\nDependencies:\n  A -> B\n  A -> C",
+   "options": [
+    "1NF",
+    "2NF",
+    "3NF",
+    "BCNF"
+   ],
+   "answer": 3,
+   "explanation": "Every determinant is a superkey.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization (computed from the stated dependencies, definitions as in the worksheet)"
+  },
+  {
+   "id": "s4-22",
+   "question": "How many candidate keys does this relation have?\nR(A, B, C)\nDependencies:\n  A, B -> C\n  C -> B",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 1,
+   "explanation": "Computing closures shows 2 minimal attribute set(s) that determine every attribute.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization (computed from the stated dependencies, definitions as in the worksheet)"
+  },
+  {
+   "id": "s4-26",
+   "question": "A DBMS reduces redundancy mainly by:",
+   "options": [
+    "Storing shared data once",
+    "Encrypting all tables",
+    "Copying data to every user",
+    "Removing indexes"
+   ],
+   "answer": 0,
+   "explanation": "Central storage of shared data avoids repeated copies.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 1 notes (introduction to DBMS and conceptual modelling)"
+  },
+  {
+   "id": "s4-33",
+   "question": "Which clause sorts the result of a query?",
+   "options": [
+    "GROUP BY",
+    "HAVING",
+    "WHERE",
+    "ORDER BY"
+   ],
+   "answer": 3,
+   "explanation": "ORDER BY sorts the final rows.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (data retrieval, joins, subqueries, views)"
+  },
+  {
+   "id": "s4-03",
+   "question": "What does this query return?\nSTUDENT\n  name   cgpa\n  Asha   8.5\n  Ben    7.2\n  Chen   9.1\n  Dina   6.8\n  Evan   8\n  Farah  9\n\nSELECT name\nFROM STUDENT\nWHERE cgpa > (SELECT cgpa FROM STUDENT WHERE name = 'Ben')\nORDER BY name;",
+   "options": [
+    "Asha, Chen, Farah",
+    "Chen",
+    "Asha, Ben, Chen, Evan, Farah",
+    "Asha, Chen, Evan, Farah"
+   ],
+   "answer": 3,
+   "explanation": "Ben's cgpa is 7.2, so every student above 7.2 qualifies, listed alphabetically. Result: Asha, Chen, Evan, Farah.",
+   "explanationOrigin": "ai",
+   "origin": "UNIVERSITY database practice (course Week 10 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s4-31",
+   "question": "A foreign key defined with ON DELETE CASCADE means:",
+   "options": [
+    "Deleting a parent deletes its child rows",
+    "Deleting a parent is always blocked",
+    "Deleting a parent nulls its child keys",
+    "Deleting a child deletes its parent row"
+   ],
+   "answer": 0,
+   "explanation": "CASCADE propagates the delete from the parent to the referencing rows.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 notes (ER model and MySQL fundamentals)"
+  },
+  {
+   "id": "s4-18",
+   "question": "What is the highest normal form of this relation?\nR(A, B, C, D, E)\nDependencies:\n  A, B -> C\n  C -> D\n  D -> E",
+   "options": [
+    "1NF",
+    "2NF",
+    "3NF",
+    "BCNF"
+   ],
+   "answer": 1,
+   "explanation": "There is no partial dependency, but a non-prime attribute depends on another non-prime attribute (a transitive dependency), so 3NF fails.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization (computed from the stated dependencies, definitions as in the worksheet)"
+  },
+  {
+   "id": "s4-36",
+   "question": "Which operator returns rows present in both query results?",
+   "options": [
+    "EXCEPT",
+    "CROSS",
+    "INTERSECT",
+    "UNION"
+   ],
+   "answer": 2,
+   "explanation": "INTERSECT keeps only rows that appear in both result sets.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (data retrieval, joins, subqueries, views)"
+  },
+  {
+   "id": "s4-14",
+   "question": "A user's query passes through the three-schema architecture. What is the order of the mappings?",
+   "options": [
+    "External schema -> Conceptual schema -> Internal schema -> Stored data",
+    "External schema -> Internal schema -> Conceptual schema -> Stored data",
+    "Stored data -> Internal schema -> Conceptual schema -> External schema",
+    "Conceptual schema -> External schema -> Internal schema -> Stored data"
+   ],
+   "answer": 0,
+   "explanation": "A request is expressed on an external schema, mapped to the conceptual schema, then to the internal schema, and finally reaches the stored data.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 1 notes (three-schema architecture slides)"
+  },
+  {
+   "id": "s4-27",
+   "question": "Which of these is the correct sequence of languages used to create and then fill a table?",
+   "options": [
+    "DML then DDL",
+    "DCL then DML",
+    "TCL then DDL",
+    "DDL then DML"
+   ],
+   "answer": 3,
+   "explanation": "The table is defined with DDL and then populated with DML statements.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 1 notes (introduction to DBMS and conceptual modelling)"
+  },
+  {
+   "id": "s4-01",
+   "question": "What does this query return?\nCOURSE\n  course_id  title\n  301        Mechanics\n  302        Genetics\n  303        Organic\n  304        Optics\n\nENROLLMENT\n  course_id  student_id\n  301        11\n  304        11\n  301        12\n  302        13\n  302        14\n  303        15\n  301        15\n\nSELECT c.title, COUNT(*)\nFROM COURSE c JOIN ENROLLMENT e ON c.course_id = e.course_id\nGROUP BY c.title\nHAVING COUNT(*) >= 2;",
+   "options": [
+    "(Optics, 1), (Organic, 1)",
+    "(Genetics, 2), (Mechanics, 3)",
+    "(Genetics, 2), (Optics, 1), (Organic, 1)",
+    "(Mechanics, 3)"
+   ],
+   "answer": 1,
+   "explanation": "Mechanics has 3 enrollments and Genetics has 2. Optics and Organic have 1 each. Result: (Genetics, 2), (Mechanics, 3).",
+   "explanationOrigin": "ai",
+   "origin": "UNIVERSITY database practice (course Week 10 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s4-05",
+   "question": "Which query returns exactly this result: Ben, Dina?\nSTUDENT\n  name   cgpa\n  Asha   8.5\n  Ben    7.2\n  Chen   9.1\n  Dina   6.8\n  Evan   8\n  Farah  9",
+   "options": [
+    "SELECT name FROM STUDENT WHERE cgpa < 9;",
+    "SELECT name FROM STUDENT WHERE cgpa < 7.5;",
+    "SELECT name FROM STUDENT WHERE cgpa < 7;",
+    "SELECT name FROM STUDENT WHERE cgpa <= 8;"
+   ],
+   "answer": 1,
+   "explanation": "Only Ben (7.2) and Dina (6.8) are below 7.5.",
+   "explanationOrigin": "ai",
+   "origin": "UNIVERSITY database practice (course Week 10 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s4-11",
+   "question": "Which of these queries gives an error?\nEMPLOYEE\n  name   salary  dno\n  Ravi   50000   1\n  Meena  65000   1\n  Karan  40000   2\n  Divya  65000   2\n  Arun   30000   3\n  Sneha  45000   NULL",
+   "options": [
+    "SELECT AVG(salary) FROM EMPLOYEE WHERE dno IS NOT NULL;",
+    "SELECT AVG(salary) FROM EMPLOYEE GROUP BY dno;",
+    "SELECT dno, AVG(salary) FROM EMPLOYEE GROUP BY dno;",
+    "SELECT AVG(salary) FROM EMPLOYEE GROUP BY AVG(salary);"
+   ],
+   "answer": 3,
+   "explanation": "GROUP BY names the columns to group on. An aggregate such as AVG cannot be a grouping expression.",
+   "explanationOrigin": "ai",
+   "origin": "COMPANY database practice (course Week 8 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s4-37",
+   "question": "Which function removes leading and trailing spaces?",
+   "options": [
+    "REPLACE()",
+    "LTRIM() only",
+    "SUBSTRING()",
+    "TRIM()"
+   ],
+   "answer": 3,
+   "explanation": "TRIM removes spaces from both ends of a string.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (data retrieval, joins, subqueries, views)"
+  },
+  {
+   "id": "s4-07",
+   "question": "Which query returns exactly this result: Optics, Organic?\nCOURSE\n  course_id  title\n  301        Mechanics\n  302        Genetics\n  303        Organic\n  304        Optics\n\nENROLLMENT\n  course_id  student_id\n  301        11\n  304        11\n  301        12\n  302        13\n  302        14\n  303        15\n  301        15",
+   "options": [
+    "SELECT c.title FROM COURSE c JOIN ENROLLMENT e ON c.course_id = e.course_id GROUP BY c.title HAVING COUNT(*) = 1;",
+    "SELECT c.title FROM COURSE c JOIN ENROLLMENT e ON c.course_id = e.course_id GROUP BY c.title HAVING COUNT(*) >= 1;",
+    "SELECT c.title FROM COURSE c JOIN ENROLLMENT e ON c.course_id = e.course_id GROUP BY c.title HAVING COUNT(*) >= 2;",
+    "SELECT c.title FROM COURSE c JOIN ENROLLMENT e ON c.course_id = e.course_id GROUP BY c.title HAVING COUNT(*) <= 2;"
+   ],
+   "answer": 0,
+   "explanation": "Optics and Organic each have exactly one enrollment.",
+   "explanationOrigin": "ai",
+   "origin": "UNIVERSITY database practice (course Week 10 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s4-20",
+   "question": "Which of these dependencies is a partial dependency?\nR(A, B, C, D)\nDependencies:\n  A -> B\n  C -> D",
+   "options": [
+    "B -> A",
+    "D -> C",
+    "A -> B",
+    "A -> C"
+   ],
+   "answer": 2,
+   "explanation": "A -> B makes a non-prime attribute depend on only part of the candidate key, which breaks 2NF.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization (computed from the stated dependencies, definitions as in the worksheet)"
+  },
+  {
+   "id": "s4-16",
+   "question": "Which attribute set is the candidate key of this relation?\nORDER_ITEM(Order_id, Item_id, Qty, Price, Item_name)\nDependencies:\n  Order_id, Item_id -> Qty\n  Item_id -> Price, Item_name",
+   "options": [
+    "{Qty, Item_name}",
+    "{Item_id, Price}",
+    "{Order_id, Price}",
+    "{Order_id, Item_id}"
+   ],
+   "answer": 3,
+   "explanation": "The closure of {Order_id, Item_id} contains every attribute and no smaller subset does, so it is the candidate key.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization (computed from the stated dependencies, definitions as in the worksheet)"
+  },
+  {
+   "id": "s4-38",
+   "question": "Which subquery type is re-evaluated for each outer row?",
+   "options": [
+    "Derived table",
+    "Scalar subquery",
+    "Correlated subquery",
+    "Uncorrelated subquery"
+   ],
+   "answer": 2,
+   "explanation": "A correlated subquery refers to a column of the outer query, so it is evaluated per outer row.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (data retrieval, joins, subqueries, views)"
+  },
+  {
+   "id": "s4-06",
+   "question": "Which query returns exactly this result: Latha, Omar?\nEMPLOYEE\n  name   salary  dno\n  Latha  70000   10\n  Imran  48000   10\n  Joel   48000   20\n  Nisha  36000   20\n  Omar   52000   30\n  Pooja  60000   NULL\n\nDEPARTMENT\n  dnumber  dname\n  10       Design\n  20       Finance\n  30       Support\n  40       Legal",
+   "options": [
+    "SELECT e.name FROM EMPLOYEE e JOIN DEPARTMENT d ON e.dno = d.dnumber WHERE e.salary > 40000;",
+    "SELECT e.name FROM EMPLOYEE e JOIN DEPARTMENT d ON e.dno = d.dnumber WHERE e.salary > 50000;",
+    "SELECT e.name FROM EMPLOYEE e LEFT JOIN DEPARTMENT d ON e.dno = d.dnumber WHERE e.salary > 50000;",
+    "SELECT e.name FROM EMPLOYEE e JOIN DEPARTMENT d ON e.dno = d.dnumber WHERE e.salary > 60000;"
+   ],
+   "answer": 1,
+   "explanation": "Pooja earns 60000 but has no department, so the inner join drops her. A LEFT JOIN would keep her.",
+   "explanationOrigin": "ai",
+   "origin": "COMPANY database practice (course Week 8 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s4-08",
+   "question": "How many rows does this query return?\nSTUDENT\n  name\n  Gita\n  Hari\n  Indu\n  Jay\n  Kavi\n  Lina\n\nCOURSE\n  title\n  Mechanics\n  Genetics\n  Organic\n  Optics\n\nSELECT s.name, c.title\nFROM STUDENT s, COURSE c;",
+   "options": [
+    "10",
+    "16",
+    "24",
+    "36"
+   ],
+   "answer": 2,
+   "explanation": "No join condition gives a Cartesian product: 6 students x 4 courses. The query returns 24 rows.",
+   "explanationOrigin": "ai",
+   "origin": "UNIVERSITY database practice (course Week 10 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s4-29",
+   "question": "Which constraint allows NULL values but no duplicates?",
+   "options": [
+    "CHECK",
+    "NOT NULL",
+    "UNIQUE",
+    "PRIMARY KEY"
+   ],
+   "answer": 2,
+   "explanation": "UNIQUE rejects duplicates but permits NULL, unlike PRIMARY KEY.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 notes (ER model and MySQL fundamentals)"
+  },
+  {
+   "id": "s4-32",
+   "question": "Which statement adds a column to an existing table?",
+   "options": [
+    "CREATE COLUMN",
+    "INSERT COLUMN",
+    "ALTER TABLE ... ADD",
+    "UPDATE TABLE ... ADD"
+   ],
+   "answer": 2,
+   "explanation": "ALTER TABLE with ADD changes the table definition.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 notes (ER model and MySQL fundamentals)"
+  },
+  {
+   "id": "s4-13",
+   "question": "Which sequence correctly creates, uses and removes a view?",
+   "options": [
+    "CREATE VIEW -> DROP VIEW -> SELECT from the view",
+    "DROP VIEW -> CREATE VIEW -> SELECT from the view",
+    "CREATE VIEW -> SELECT from the view -> DROP VIEW",
+    "SELECT from the view -> CREATE VIEW -> DROP VIEW"
+   ],
+   "answer": 2,
+   "explanation": "A view must be created before it can be queried, and queries stop working once it is dropped.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 SQL order and workflow (course notes and assignments)"
+  },
+  {
+   "id": "s4-02",
+   "question": "What does this query return?\nEMPLOYEE\n  name   salary  dno\n  Ravi   50000   1\n  Meena  65000   1\n  Karan  40000   2\n  Divya  65000   2\n  Arun   30000   3\n  Sneha  45000   NULL\n\nSELECT dno, MAX(salary), MIN(salary)\nFROM EMPLOYEE\nGROUP BY dno\nORDER BY dno;",
+   "options": [
+    "(1, 65000, 50000), (2, 65000, 40000), (3, 30000, 30000)",
+    "(NULL, 45000, 45000), (1, 50000, 65000), (2, 40000, 65000), (3, 30000, 30000)",
+    "(NULL, 45000, 1), (1, 65000, 2), (2, 65000, 2), (3, 30000, 1)",
+    "(NULL, 45000, 45000), (1, 65000, 50000), (2, 65000, 40000), (3, 30000, 30000)"
+   ],
+   "answer": 3,
+   "explanation": "GROUP BY keeps the NULL dno as its own group, which sorts first. Each group reports its highest and lowest salary. Result: (NULL, 45000, 45000), (1, 65000, 50000), (2, 65000, 40000), (3, 30000, 30000).",
+   "explanationOrigin": "ai",
+   "origin": "COMPANY database practice (course Week 8 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s5-36",
+   "question": "A query uses WHERE salary > ALL (SELECT salary FROM ...). It selects rows whose salary is:",
+   "options": [
+    "Equal to every subquery value",
+    "Greater than every subquery value",
+    "Less than every subquery value",
+    "Greater than any one subquery value"
+   ],
+   "answer": 1,
+   "explanation": "ALL requires the comparison to hold for every value returned.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (data retrieval, joins, subqueries, views)"
+  },
+  {
+   "id": "s5-19",
+   "question": "What is the highest normal form of this relation?\nR(A, B, C, D)\nDependencies:\n  A -> B\n  C -> D",
+   "options": [
+    "1NF",
+    "2NF",
+    "3NF",
+    "BCNF"
+   ],
+   "answer": 0,
+   "explanation": "A non-prime attribute depends on only part of the candidate key, so 2NF fails.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization (computed from the stated dependencies, definitions as in the worksheet)"
+  },
+  {
+   "id": "s5-23",
+   "question": "How many tables does the minimum relational schema need for this ER diagram?\nSTORE ER diagram:\n  Strong entities: CUSTOMER, PRODUCT, ORDER\n  M:N relationships: CONTAINS\n  1:N relationships: PLACES\n  Multivalued attributes: CUSTOMER.Phone",
+   "options": [
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "answer": 1,
+   "explanation": "One table per entity, per M:N or ternary relationship and per multivalued attribute: 3 strong + 1 M:N + 1 multivalued = 5. 1:N and 1:1 relationships use foreign keys and add no table.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 ER-to-relational mapping rules (course assignments and notes)"
+  },
+  {
+   "id": "s5-06",
+   "question": "Which query returns exactly this result: Chen, Farah, Asha?\nSTUDENT\n  name   cgpa\n  Asha   8.5\n  Ben    7.2\n  Chen   9.1\n  Dina   6.8\n  Evan   8\n  Farah  9",
+   "options": [
+    "SELECT name FROM STUDENT WHERE cgpa >= 8.5 ORDER BY cgpa;",
+    "SELECT name FROM STUDENT WHERE cgpa >= 8.5 ORDER BY cgpa DESC;",
+    "SELECT name FROM STUDENT WHERE cgpa >= 8.5 ORDER BY name DESC;",
+    "SELECT name FROM STUDENT WHERE cgpa >= 8.5 ORDER BY name;"
+   ],
+   "answer": 1,
+   "explanation": "The same three students can appear in different orders. Only ORDER BY cgpa DESC puts the highest cgpa first.",
+   "explanationOrigin": "ai",
+   "origin": "UNIVERSITY database practice (course Week 10 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s5-03",
+   "question": "What does this query return?\nSTUDENT\n  name  dept_id\n  Gita  1\n  Hari  1\n  Indu  2\n  Jay   2\n  Kavi  3\n  Lina  NULL\n\nCOURSE\n  title      credits  dept_id\n  Mechanics  4        1\n  Genetics   3        2\n  Organic    4        3\n  Optics     3        1\n\nSELECT name\nFROM STUDENT\nWHERE dept_id IN (SELECT dept_id FROM COURSE WHERE credits = 4);",
+   "options": [
+    "Indu, Jay",
+    "Gita, Hari, Indu, Jay, Kavi",
+    "Gita, Hari, Indu, Jay",
+    "Gita, Hari, Kavi"
+   ],
+   "answer": 3,
+   "explanation": "4-credit courses belong to departments 1 and 3. Lina has no department, so she never matches. Result: Gita, Hari, Kavi.",
+   "explanationOrigin": "ai",
+   "origin": "UNIVERSITY database practice (course Week 10 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s5-16",
+   "question": "What is the closure of {Sid} for this relation?\nSTUDENT_COURSE(Sid, Cid, Marks, Sname, Title)\nDependencies:\n  Sid, Cid -> Marks\n  Sid -> Sname\n  Cid -> Title",
+   "options": [
+    "{Sid, Sname}",
+    "{Sid, Sname, Title}",
+    "{Cid, Title}",
+    "{Sid, Cid, Sname}"
+   ],
+   "answer": 0,
+   "explanation": "Start from {Sid} and keep adding attributes whose determinants are already in the set. The result is {Sid, Sname}.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization (computed from the stated dependencies, definitions as in the worksheet)"
+  },
+  {
+   "id": "s5-28",
+   "question": "Which statement about a candidate key is correct?",
+   "options": [
+    "It always has one attribute",
+    "It is the same as a foreign key",
+    "It is a minimal super key",
+    "It may contain NULLs freely"
+   ],
+   "answer": 2,
+   "explanation": "A candidate key is a super key with no redundant attribute.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 1 notes (introduction to DBMS and conceptual modelling)"
+  },
+  {
+   "id": "s5-09",
+   "question": "How many rows does this query return?\nEMPLOYEE\n  name   dno\n  Ravi   1\n  Meena  1\n  Karan  2\n  Divya  2\n  Arun   3\n  Sneha  NULL\n\nSELECT dno, COUNT(*)\nFROM EMPLOYEE\nGROUP BY dno;",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "answer": 1,
+   "explanation": "One row is returned per group. The groups are 1, 2, 3 and NULL. The query returns 4 rows.",
+   "explanationOrigin": "ai",
+   "origin": "COMPANY database practice (course Week 8 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s5-24",
+   "question": "How many tables does the minimum relational schema need for this ER diagram?\nHR ER diagram:\n  Strong entities: EMPLOYEE, DEPARTMENT\n  Weak entities: DEPENDENT\n  1:N relationships: WORKS_IN\n  1:1 relationships: HEADS\n  Multivalued attributes: EMPLOYEE.Skill, EMPLOYEE.Phone",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "7"
+   ],
+   "answer": 2,
+   "explanation": "One table per entity, per M:N or ternary relationship and per multivalued attribute: 2 strong + 1 weak + 2 multivalued = 5. 1:N and 1:1 relationships use foreign keys and add no table.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 ER-to-relational mapping rules (course assignments and notes)"
+  },
+  {
+   "id": "s5-15",
+   "question": "Which attribute set is the candidate key of this relation?\nSUPPLIER(Supplier, City, Status)\nDependencies:\n  Supplier -> City, Status\n  City -> Status",
+   "options": [
+    "{Status}",
+    "{Supplier}",
+    "{City}",
+    "{Supplier, City}"
+   ],
+   "answer": 1,
+   "explanation": "The closure of {Supplier} contains every attribute and no smaller subset does, so it is the candidate key.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization (computed from the stated dependencies, definitions as in the worksheet)"
+  },
+  {
+   "id": "s5-20",
+   "question": "Which of these dependencies is a partial dependency?\nORDER_ITEM(Order_id, Item_id, Qty, Price, Item_name)\nDependencies:\n  Order_id, Item_id -> Qty\n  Item_id -> Price, Item_name",
+   "options": [
+    "Qty -> Order_id, Item_name",
+    "Item_id -> Price, Item_name",
+    "Price -> Order_id, Item_id",
+    "Price -> Item_id, Item_name"
+   ],
+   "answer": 1,
+   "explanation": "Item_id -> Price, Item_name makes a non-prime attribute depend on only part of the candidate key, which breaks 2NF.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization (computed from the stated dependencies, definitions as in the worksheet)"
+  },
+  {
+   "id": "s5-02",
+   "question": "What does this query return?\nPROJECT\n  pnumber  pname\n  21       Delta\n  22       Sigma\n  23       Omega\n\nWORKS_ON\n  pno  hours\n  21   12\n  21   18\n  22   10\n  22   6\n  23   14\n  23   9\n\nSELECT p.pname, SUM(w.hours)\nFROM PROJECT p JOIN WORKS_ON w ON p.pnumber = w.pno\nGROUP BY p.pname\nORDER BY SUM(w.hours) DESC;",
+   "options": [
+    "(Sigma, 16), (Omega, 23), (Delta, 30)",
+    "(Delta, 30), (Omega, 23), (Sigma, 16)",
+    "(Delta, 15), (Omega, 11.5), (Sigma, 8)",
+    "(Delta, 18), (Omega, 14), (Sigma, 10)"
+   ],
+   "answer": 1,
+   "explanation": "Total hours per project are Delta 30, Omega 23 and Sigma 16, sorted from largest to smallest. Result: (Delta, 30), (Omega, 23), (Sigma, 16).",
+   "explanationOrigin": "ai",
+   "origin": "COMPANY database practice (course Week 8 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s5-05",
+   "question": "Which query returns exactly this result: Karan, Sneha?\nEMPLOYEE\n  ssn  name\n  101  Ravi\n  102  Meena\n  103  Karan\n  104  Divya\n  105  Arun\n  106  Sneha\n\nWORKS_ON\n  essn  pno\n  101   11\n  101   12\n  102   11\n  104   13\n  105   13",
+   "options": [
+    "SELECT name FROM EMPLOYEE WHERE ssn > (SELECT MAX(essn) FROM WORKS_ON);",
+    "SELECT name FROM EMPLOYEE WHERE ssn IN (SELECT essn FROM WORKS_ON);",
+    "SELECT name FROM EMPLOYEE WHERE ssn NOT IN (SELECT pno FROM WORKS_ON);",
+    "SELECT name FROM EMPLOYEE WHERE ssn NOT IN (SELECT essn FROM WORKS_ON);"
+   ],
+   "answer": 3,
+   "explanation": "These are the employees whose ssn never appears in WORKS_ON.",
+   "explanationOrigin": "ai",
+   "origin": "COMPANY database practice (course Week 8 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s5-17",
+   "question": "What is the highest normal form of this relation?\nORDER_ITEM(Order_id, Item_id, Qty, Price, Item_name)\nDependencies:\n  Order_id, Item_id -> Qty\n  Item_id -> Price, Item_name",
+   "options": [
+    "1NF",
+    "2NF",
+    "3NF",
+    "BCNF"
+   ],
+   "answer": 0,
+   "explanation": "A non-prime attribute depends on only part of the candidate key, so 2NF fails.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization (computed from the stated dependencies, definitions as in the worksheet)"
+  },
+  {
+   "id": "s5-30",
+   "question": "Which attribute is shown underlined in an ER diagram?",
+   "options": [
+    "Weak attribute",
+    "Simple attribute",
+    "Derived attribute",
+    "Key attribute"
+   ],
+   "answer": 3,
+   "explanation": "A key attribute is underlined.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 notes (ER model and MySQL fundamentals)"
+  },
+  {
+   "id": "s5-33",
+   "question": "Which clause groups rows that share a value?",
+   "options": [
+    "ORDER BY",
+    "DISTINCT",
+    "GROUP BY",
+    "HAVING"
+   ],
+   "answer": 2,
+   "explanation": "GROUP BY forms one group per distinct value of the listed columns.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (data retrieval, joins, subqueries, views)"
+  },
+  {
+   "id": "s5-13",
+   "question": "In a join such as FROM A JOIN B ON ... WHERE ... SELECT ..., which is the logical sequence?",
+   "options": [
+    "Keep pairs that satisfy ON -> Pair rows of A and B -> Apply WHERE -> Project the SELECT list",
+    "Pair rows of A and B -> Apply WHERE -> Keep pairs that satisfy ON -> Project the SELECT list",
+    "Pair rows of A and B -> Keep pairs that satisfy ON -> Project the SELECT list -> Apply WHERE",
+    "Pair rows of A and B -> Keep pairs that satisfy ON -> Apply WHERE -> Project the SELECT list"
+   ],
+   "answer": 3,
+   "explanation": "A join conceptually pairs rows, keeps the pairs that satisfy ON, filters with WHERE, and only then projects the selected columns.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (join as Cartesian product plus filter)"
+  },
+  {
+   "id": "s5-37",
+   "question": "What does DISTINCT do?",
+   "options": [
+    "Drops duplicate result rows",
+    "Drops the unsorted rows",
+    "Drops all the NULL rows",
+    "Drops the first few rows"
+   ],
+   "answer": 0,
+   "explanation": "DISTINCT keeps one copy of identical rows.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (data retrieval, joins, subqueries, views)"
+  },
+  {
+   "id": "s5-07",
+   "question": "Which query returns exactly this result: Gita, Kavi?\nSTUDENT\n  student_id  name\n  11          Gita\n  12          Hari\n  13          Indu\n  14          Jay\n  15          Kavi\n  16          Lina\n\nENROLLMENT\n  student_id  marks\n  11          72\n  11          66\n  12          58\n  13          91\n  14          64\n  15          85\n  15          77",
+   "options": [
+    "SELECT s.name FROM STUDENT s JOIN ENROLLMENT e ON s.student_id = e.student_id GROUP BY s.student_id, s.name HAVING SUM(e.marks) > 150;",
+    "SELECT s.name FROM STUDENT s JOIN ENROLLMENT e ON s.student_id = e.student_id GROUP BY s.student_id, s.name HAVING COUNT(*) >= 1;",
+    "SELECT s.name FROM STUDENT s JOIN ENROLLMENT e ON s.student_id = e.student_id GROUP BY s.student_id, s.name HAVING COUNT(*) = 1;",
+    "SELECT s.name FROM STUDENT s JOIN ENROLLMENT e ON s.student_id = e.student_id GROUP BY s.student_id, s.name HAVING COUNT(*) > 1;"
+   ],
+   "answer": 3,
+   "explanation": "Gita and Kavi each appear in two ENROLLMENT rows.",
+   "explanationOrigin": "ai",
+   "origin": "UNIVERSITY database practice (course Week 10 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s5-38",
+   "question": "Which keyword creates a virtual table from a query?",
+   "options": [
+    "CREATE TRIGGER",
+    "CREATE VIEW",
+    "CREATE SCHEMA",
+    "CREATE INDEX"
+   ],
+   "answer": 1,
+   "explanation": "A view is defined with CREATE VIEW ... AS SELECT.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (data retrieval, joins, subqueries, views)"
+  },
+  {
+   "id": "s5-26",
+   "question": "The collection of stored data is called:",
+   "options": [
+    "Instance",
+    "Schema",
+    "Query",
+    "Database"
+   ],
+   "answer": 3,
+   "explanation": "A database is the organised collection of data.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 1 notes (introduction to DBMS and conceptual modelling)"
+  },
+  {
+   "id": "s5-27",
+   "question": "The description of the structure of a database is called the:",
+   "options": [
+    "Snapshot",
+    "Cursor",
+    "Schema",
+    "Instance"
+   ],
+   "answer": 2,
+   "explanation": "The schema describes structure and the instance is the data at one moment.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 1 notes (introduction to DBMS and conceptual modelling)"
+  },
+  {
+   "id": "s5-22",
+   "question": "How many candidate keys does this relation have?\nLECTURE(Student, Course, Instructor)\nDependencies:\n  Student, Course -> Instructor\n  Instructor -> Course",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 1,
+   "explanation": "Computing closures shows 2 minimal attribute set(s) that determine every attribute.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization (computed from the stated dependencies, definitions as in the worksheet)"
+  },
+  {
+   "id": "s5-25",
+   "question": "How many tables does the minimum relational schema need for this ER diagram?\nCLINIC ER diagram:\n  Strong entities: DOCTOR, PATIENT, MEDICINE\n  M:N relationships: VISITS\n  Ternary relationships: PRESCRIBES (DOCTOR, PATIENT, MEDICINE)\n  Multivalued attributes: PATIENT.Phone",
+   "options": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "answer": 1,
+   "explanation": "One table per entity, per M:N or ternary relationship and per multivalued attribute: 3 strong + 1 M:N + 1 ternary + 1 multivalued = 6. 1:N and 1:1 relationships use foreign keys and add no table.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 ER-to-relational mapping rules (course assignments and notes)"
+  },
+  {
+   "id": "s5-21",
+   "question": "How many super keys does this relation have?\nR(A, B, C)\nDependencies:\n  A -> B\n  A -> C",
+   "options": [
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "answer": 0,
+   "explanation": "A super key is any attribute set whose closure is all attributes. Counting them gives 4.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization (computed from the stated dependencies, definitions as in the worksheet)"
+  },
+  {
+   "id": "s5-29",
+   "question": "Cardinality 1:N between DEPARTMENT and EMPLOYEE means:",
+   "options": [
+    "Many to many mapping",
+    "One employee has many departments",
+    "Exactly one employee per department",
+    "One department has many employees"
+   ],
+   "answer": 3,
+   "explanation": "Each department can have many employees and each employee belongs to one department.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 notes (ER model and MySQL fundamentals)"
+  },
+  {
+   "id": "s5-04",
+   "question": "What does this query return?\nEMPLOYEE\n  ssn  name\n  101  Ravi\n  102  Meena\n  103  Karan\n  104  Divya\n  105  Arun\n  106  Sneha\n\nDEPENDENT\n  essn  dep_name\n  101   Anu\n  102   Raj\n  102   Mala\n\nSELECT e.name, COUNT(d.dep_name)\nFROM EMPLOYEE e LEFT JOIN DEPENDENT d ON e.ssn = d.essn\nGROUP BY e.name\nORDER BY e.name;",
+   "options": [
+    "(Meena, 2), (Ravi, 1)",
+    "(Arun, 0), (Divya, 0), (Karan, 0), (Meena, 2), (Ravi, 1), (Sneha, 0)",
+    "(Sneha, 0), (Ravi, 1), (Meena, 2), (Karan, 0), (Divya, 0), (Arun, 0)",
+    "(Arun, 1), (Divya, 1), (Karan, 1), (Meena, 2), (Ravi, 1), (Sneha, 1)"
+   ],
+   "answer": 1,
+   "explanation": "COUNT(d.dep_name) ignores the NULLs created by the LEFT JOIN, so employees without dependents show 0. COUNT(*) would show 1 for them. Result: (Arun, 0), (Divya, 0), (Karan, 0), (Meena, 2), (Ravi, 1), (Sneha, 0).",
+   "explanationOrigin": "ai",
+   "origin": "COMPANY database practice (course Week 8 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s5-10",
+   "question": "Which of these queries gives an error?\nEMPLOYEE\n  name   salary  dno\n  Ravi   50000   1\n  Meena  65000   1\n  Karan  40000   2\n  Divya  65000   2\n  Arun   30000   3\n  Sneha  45000   NULL",
+   "options": [
+    "SELECT COUNT(*) FROM EMPLOYEE HAVING COUNT(*) > 2;",
+    "SELECT COUNT(DISTINCT dno) FROM EMPLOYEE;",
+    "SELECT COUNT(*) FROM EMPLOYEE WHERE salary > 40000;",
+    "SELECT COUNT(*) FROM EMPLOYEE WHERE COUNT(*) > 2;"
+   ],
+   "answer": 3,
+   "explanation": "Aggregates are not allowed in WHERE. Use HAVING to filter on an aggregate.",
+   "explanationOrigin": "ai",
+   "origin": "COMPANY database practice (course Week 8 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s5-11",
+   "question": "Which of these queries gives an error?\nSTUDENT\n  name   cgpa\n  Asha   8.5\n  Ben    7.2\n  Chen   9.1\n  Dina   6.8\n  Evan   8\n  Farah  9",
+   "options": [
+    "SELECT DISTINCT name FROM STUDENT;",
+    "SELECT * FROM STUDENT WHERE cgpa BETWEEN 7 AND 9;",
+    "SELECT name, FROM STUDENT WHERE cgpa > 8;",
+    "SELECT name, cgpa FROM STUDENT WHERE cgpa > 8;"
+   ],
+   "answer": 2,
+   "explanation": "A comma after the last selected column, before FROM, is a syntax error.",
+   "explanationOrigin": "ai",
+   "origin": "UNIVERSITY database practice (course Week 10 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s5-01",
+   "question": "What does this query return?\nCOURSE\n  course_id  title\n  101        Databases\n  102        Algebra\n  103        Signals\n  104        Networks\n\nENROLLMENT\n  course_id  marks\n  101        78\n  104        65\n  101        55\n  103        90\n  103        48\n  101        82\n\nSELECT c.title, AVG(e.marks)\nFROM COURSE c JOIN ENROLLMENT e ON c.course_id = e.course_id\nGROUP BY c.title\nHAVING AVG(e.marks) > 65;",
+   "options": [
+    "(Databases, 71.6667), (Networks, 65), (Signals, 69)",
+    "(Databases, 71.6667)",
+    "(Networks, 65), (Signals, 69)",
+    "(Databases, 71.6667), (Signals, 69)"
+   ],
+   "answer": 3,
+   "explanation": "Databases averages about 71.67, Signals 69, and Networks exactly 65, which is not above 65. Result: (Databases, 71.6667), (Signals, 69).",
+   "explanationOrigin": "ai",
+   "origin": "UNIVERSITY database practice (course Week 10 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s5-31",
+   "question": "A composite attribute such as Address(Street, City) is mapped to a table by:",
+   "options": [
+    "Keeping its simple components as columns",
+    "Keeping only the composite as a column",
+    "Keeping only its first component",
+    "Moving it into a separate new table"
+   ],
+   "answer": 0,
+   "explanation": "Only the simple components appear as columns in the relation.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 notes (ER model and MySQL fundamentals)"
+  },
+  {
+   "id": "s5-35",
+   "question": "Which join returns only the matching rows of both tables?",
+   "options": [
+    "FULL JOIN",
+    "RIGHT JOIN",
+    "LEFT JOIN",
+    "INNER JOIN"
+   ],
+   "answer": 3,
+   "explanation": "An inner join keeps only pairs that satisfy the join condition.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (data retrieval, joins, subqueries, views)"
+  },
+  {
+   "id": "s5-32",
+   "question": "Which command removes a table and its structure?",
+   "options": [
+    "DELETE FROM",
+    "TRUNCATE TABLE",
+    "DROP TABLE",
+    "ALTER TABLE"
+   ],
+   "answer": 2,
+   "explanation": "DROP TABLE removes the table definition and its rows.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 notes (ER model and MySQL fundamentals)"
+  },
+  {
+   "id": "s5-08",
+   "question": "How many rows does this query return?\nSTUDENT\n  name  dept_id\n  Gita  1\n  Hari  1\n  Indu  2\n  Jay   2\n  Kavi  3\n  Lina  NULL\n\nSELECT * FROM STUDENT\nWHERE dept_id <> 1;",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "answer": 0,
+   "explanation": "The NULL department makes dept_id <> 1 UNKNOWN for Lina, so she is not returned. The query returns 3 rows.",
+   "explanationOrigin": "ai",
+   "origin": "UNIVERSITY database practice (course Week 10 schema, sample data written for this quiz)"
+  },
+  {
+   "id": "s5-18",
+   "question": "Which dependency causes a transitive dependency, breaking 3NF?\nEMPLOYEE(Emp_id, Emp_name, Dno, Dname, Dloc)\nDependencies:\n  Emp_id -> Emp_name, Dno\n  Dno -> Dname, Dloc",
+   "options": [
+    "Dloc -> Emp_id",
+    "Emp_name -> Emp_id",
+    "Dname -> Emp_id",
+    "Dno -> Dname, Dloc"
+   ],
+   "answer": 3,
+   "explanation": "In Dno -> Dname, Dloc the left side is a non-key attribute, so the key determines the right side only indirectly.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 4 normalization (computed from the stated dependencies, definitions as in the worksheet)"
+  },
+  {
+   "id": "s5-14",
+   "question": "A view is queried and the DBMS replaces the view name with its definition. What is the correct sequence?",
+   "options": [
+    "Expand the view definition -> Receive the query on the view -> Run the expanded query on base tables -> Return the rows",
+    "Receive the query on the view -> Run the expanded query on base tables -> Expand the view definition -> Return the rows",
+    "Receive the query on the view -> Expand the view definition -> Run the expanded query on base tables -> Return the rows",
+    "Receive the query on the view -> Expand the view definition -> Return the rows -> Run the expanded query on base tables"
+   ],
+   "answer": 2,
+   "explanation": "A view stores only its definition: the query on it is rewritten using that definition, run on the base tables, and the rows are returned.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (view expansion slides)"
+  },
+  {
+   "id": "s5-34",
+   "question": "What does COUNT(column) count?",
+   "options": [
+    "Rows where the column is not NULL",
+    "Distinct rows only",
+    "Rows where the column is NULL",
+    "All rows"
+   ],
+   "answer": 0,
+   "explanation": "COUNT(column) skips NULLs, while COUNT(*) counts every row.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 3 notes (data retrieval, joins, subqueries, views)"
+  },
+  {
+   "id": "s5-12",
+   "question": "What is the usual order of the phases when designing a database, from the start to the end?",
+   "options": [
+    "Requirements -> ER diagram -> Relational schema -> Normalisation -> Create tables",
+    "Requirements -> ER diagram -> Relational schema -> Create tables -> Normalisation",
+    "ER diagram -> Requirements -> Relational schema -> Normalisation -> Create tables",
+    "Requirements -> Relational schema -> ER diagram -> Normalisation -> Create tables"
+   ],
+   "answer": 0,
+   "explanation": "Gather requirements, draw the ER diagram, map it to a relational schema, normalise it, and then create the tables.",
+   "explanationOrigin": "ai",
+   "origin": "Unit 2 and Unit 4 design flow (course notes)"
+  }
+ ],
+ "quizzes": [
+  {
+   "slug": "dbms-mock-2",
+   "title": "Mock 2: Units 1 to 4 (50 MCQs)",
+   "unit": null,
+   "status": "published",
+   "items": [
+    "s2-13",
+    "d17",
+    "d27",
+    "d14",
+    "s2-23",
+    "s2-20",
+    "s2-17",
+    "s2-26",
+    "d16",
+    "s2-03",
+    "s2-02",
+    "s2-05",
+    "s2-04",
+    "s2-12",
+    "s2-11",
+    "s2-33",
+    "s2-19",
+    "s2-32",
+    "s2-29",
+    "d26",
+    "s2-34",
+    "s2-36",
+    "s2-22",
+    "s2-07",
+    "s2-28",
+    "s2-37",
+    "s2-30",
+    "s2-14",
+    "d23",
+    "s2-24",
+    "d36",
+    "s2-21",
+    "d6",
+    "s2-27",
+    "d19",
+    "d28",
+    "s2-38",
+    "s2-08",
+    "d35",
+    "s2-18",
+    "s2-25",
+    "s2-16",
+    "s2-06",
+    "s2-01",
+    "s2-15",
+    "s2-35",
+    "s2-31",
+    "d5",
+    "s2-10",
+    "s2-09"
+   ]
+  },
+  {
+   "slug": "dbms-mock-3",
+   "title": "Mock 3: Units 1 to 4 (50 MCQs)",
+   "unit": null,
+   "status": "published",
+   "items": [
+    "s3-24",
+    "s3-04",
+    "s3-29",
+    "d43",
+    "s3-08",
+    "s3-13",
+    "s3-09",
+    "s3-19",
+    "d26",
+    "s3-14",
+    "s3-37",
+    "s3-25",
+    "s3-32",
+    "s3-38",
+    "d36",
+    "s3-01",
+    "d35",
+    "s3-11",
+    "s3-05",
+    "d49",
+    "s3-16",
+    "d23",
+    "d44",
+    "d28",
+    "s3-28",
+    "s3-23",
+    "d50",
+    "d41",
+    "s3-27",
+    "s3-17",
+    "s3-33",
+    "d27",
+    "s3-34",
+    "s3-12",
+    "s3-26",
+    "s3-20",
+    "d45",
+    "s3-07",
+    "s3-35",
+    "s3-15",
+    "s3-18",
+    "s3-21",
+    "s3-03",
+    "s3-10",
+    "s3-36",
+    "s3-06",
+    "s3-22",
+    "s3-30",
+    "s3-31",
+    "s3-02"
+   ]
+  },
+  {
+   "slug": "dbms-mock-4",
+   "title": "Mock 4: Units 1 to 4 (50 MCQs)",
+   "unit": null,
+   "status": "published",
+   "items": [
+    "d5",
+    "s4-28",
+    "s4-17",
+    "s4-35",
+    "s4-34",
+    "d44",
+    "s4-24",
+    "s4-10",
+    "s4-21",
+    "d16",
+    "d45",
+    "s4-15",
+    "s4-04",
+    "s4-12",
+    "s4-09",
+    "s4-30",
+    "d50",
+    "s4-23",
+    "s4-25",
+    "s4-19",
+    "s4-22",
+    "s4-26",
+    "d14",
+    "s4-33",
+    "s4-03",
+    "d43",
+    "s4-31",
+    "s4-18",
+    "s4-36",
+    "d19",
+    "d6",
+    "s4-14",
+    "s4-27",
+    "s4-01",
+    "s4-05",
+    "s4-11",
+    "s4-37",
+    "s4-07",
+    "s4-20",
+    "d41",
+    "d17",
+    "s4-16",
+    "s4-38",
+    "d49",
+    "s4-06",
+    "s4-08",
+    "s4-29",
+    "s4-32",
+    "s4-13",
+    "s4-02"
+   ]
+  },
+  {
+   "slug": "dbms-mock-5",
+   "title": "Mock 5: Units 1 to 4 (50 MCQs)",
+   "unit": null,
+   "status": "published",
+   "items": [
+    "s5-36",
+    "s5-19",
+    "s5-23",
+    "s5-06",
+    "s5-03",
+    "s5-16",
+    "s5-28",
+    "s5-09",
+    "s5-24",
+    "d27",
+    "d35",
+    "s5-15",
+    "s5-20",
+    "s5-02",
+    "s5-05",
+    "s5-17",
+    "s5-30",
+    "d19",
+    "s5-33",
+    "s5-13",
+    "d23",
+    "s5-37",
+    "s5-07",
+    "s5-38",
+    "s5-26",
+    "s5-27",
+    "d44",
+    "d16",
+    "s5-22",
+    "d26",
+    "s5-25",
+    "s5-21",
+    "s5-29",
+    "s5-04",
+    "d36",
+    "s5-10",
+    "s5-11",
+    "s5-01",
+    "s5-31",
+    "s5-35",
+    "d41",
+    "s5-32",
+    "s5-08",
+    "d43",
+    "s5-18",
+    "d17",
+    "s5-14",
+    "s5-34",
+    "d28",
+    "s5-12"
+   ]
+  }
+ ]
+}
